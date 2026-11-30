@@ -1,0 +1,34 @@
+{
+  "version": "4.7.2",
+  "release": "meshy-roster-v7",
+  "exe": {
+    "bytes": 872311952,
+    "sha256": "d5e1eed4bd83962b823f0ff3ff318a4604ddcfa167c0969fc92bcc18384759f4"
+  },
+  "zip": {
+    "bytes": 797797871,
+    "sha256": "cfa202835c73811dae84b5891bd5b0d7095ae0fe6621f747994ac8bb1433ddb5"
+  },
+  "members": [
+    "NostOnline.exe",
+    "JugarCompatible.cmd",
+    "LEEME.txt"
+  ],
+  "architecture": "Windows x86_64",
+  "embedded_pck": true,
+  "meshy_generated": 23,
+  "meshy_rigged": 23,
+  "credits_consumed": 920,
+  "playable_classes_v7": 5,
+  "monsters_v7": 18,
+  "source_qa": [
+    "5 playable classes PASS",
+    "20 playable skills PASS",
+    "both combos across classes PASS",
+    "18 monster scene headless and Forward+ PASS",
+    "class PBR texture hashes 15/15 exact"
+  ],
+  "packaged_smoke": "headless exit 0, no stderr",
+  "previous_release": "meshy-combat-v6-final",
+  "canonical_promoted": true
+}

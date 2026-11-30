@@ -1,0 +1,794 @@
+{
+  "continent": "Aurelia-Vesper",
+  "starting_map": "P01",
+  "vertical_slice": [
+    "P01",
+    "F01",
+    "F02",
+    "D01"
+  ],
+  "maps": [
+    {
+      "id": "P01",
+      "name": "Alba de Caliza",
+      "type": "city",
+      "world_position": [
+        20,
+        25
+      ],
+      "altitude_m": 18,
+      "biome": "Meseta calcarea soleada",
+      "level_range": [
+        1,
+        5
+      ],
+      "neighbors": [
+        "F01",
+        "F09"
+      ],
+      "landmark": "Gran molino de piedra blanca y plaza del reloj de sol",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Caliza pulida, hierba de alba, agua dulce",
+      "music": "Vientos suaves, arpa y flauta calida",
+      "prototype": {
+        "id": "P01",
+        "name": "Alba de Caliza",
+        "dimensions_m": [
+          240,
+          240
+        ],
+        "base_altitude_m": 18,
+        "inmutables": 0,
+        "hostiles": false
+      }
+    },
+    {
+      "id": "F01",
+      "name": "Lindes de Alba",
+      "type": "field",
+      "world_position": [
+        30,
+        25
+      ],
+      "altitude_m": 22,
+      "biome": "Pradera con afloramientos de piedra",
+      "level_range": [
+        1,
+        6
+      ],
+      "neighbors": [
+        "D01",
+        "F02",
+        "M00",
+        "P01"
+      ],
+      "landmark": "Acueducto roto y colina del vigia",
+      "creatures": [
+        "C01",
+        "C03",
+        "C05"
+      ],
+      "boss": "Vigia de Caliza",
+      "inmutables": 1,
+      "resources": "Piedra caliza, fibra vegetal, fragmentos de brisa",
+      "music": "Percusion ligera y marimba pastoral",
+      "prototype": {
+        "id": "F01",
+        "name": "Lindes de Alba",
+        "dimensions_m": [
+          360,
+          360
+        ],
+        "altitude_range_m": [
+          18,
+          26
+        ],
+        "inmutables": 1,
+        "hostiles": true
+      }
+    },
+    {
+      "id": "F02",
+      "name": "Terrazas de Brisa",
+      "type": "field",
+      "world_position": [
+        40,
+        25
+      ],
+      "altitude_m": 34,
+      "biome": "Terrazas escalonadas con viento",
+      "level_range": [
+        5,
+        10
+      ],
+      "neighbors": [
+        "F01",
+        "M00"
+      ],
+      "landmark": "Torres de senal escalonadas y puente de piedra",
+      "creatures": [
+        "C02",
+        "C04",
+        "C06"
+      ],
+      "boss": "Centinela de Brisa",
+      "inmutables": 1,
+      "resources": "Mineral de cobre, plumas de viento, resinas ligeras",
+      "music": "Vientos altos, laud y pulso ritmico",
+      "prototype": {
+        "id": "F02",
+        "name": "Terrazas de Brisa",
+        "dimensions_m": [
+          380,
+          380
+        ],
+        "altitude_range_m": [
+          26,
+          44
+        ],
+        "inmutables": 1,
+        "hostiles": true
+      }
+    },
+    {
+      "id": "D01",
+      "name": "Cripta del Reloj",
+      "type": "dungeon",
+      "world_position": [
+        30,
+        15
+      ],
+      "altitude_m": 5,
+      "biome": "Ruina subterranea de bronce",
+      "level_range": [
+        8,
+        13
+      ],
+      "neighbors": [
+        "F01"
+      ],
+      "landmark": "Pendulo gigante suspendido sobre el atrio",
+      "creatures": [
+        "C07",
+        "C09",
+        "C11"
+      ],
+      "boss": "Guardian del Pendulo",
+      "inmutables": 1,
+      "resources": "Lingotes viejos, aceite de engranaje, esquirlas de reloj",
+      "music": "Campanas graves y pulso mecanico",
+      "prototype": {
+        "id": "D01",
+        "name": "Cripta del Reloj",
+        "dimensions_m": [
+          180,
+          180
+        ],
+        "altitude_range_m": [
+          -5,
+          18
+        ],
+        "inmutables": 1,
+        "hostiles": true
+      }
+    },
+    {
+      "id": "M00",
+      "name": "Ciudadela Solis",
+      "type": "city",
+      "world_position": [
+        50,
+        50
+      ],
+      "altitude_m": 45,
+      "biome": "Ciudadela fortificada en meseta",
+      "level_range": [
+        1,
+        55
+      ],
+      "neighbors": [
+        "F01",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "landmark": "Torre del Sol y plaza central de gremios",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Monedas, planos, insumos alquimicos",
+      "music": "Metales nobles y coro solemne moderado"
+    },
+    {
+      "id": "F03",
+      "name": "Pradera de Ceniza",
+      "type": "field",
+      "world_position": [
+        50,
+        65
+      ],
+      "altitude_m": 38,
+      "biome": "Llanura de ceniza y pasto gris",
+      "level_range": [
+        14,
+        22
+      ],
+      "neighbors": [
+        "M00",
+        "P02"
+      ],
+      "landmark": "Obelisco de ceniza negra y pozo frio",
+      "creatures": [
+        "C02",
+        "C08",
+        "C10"
+      ],
+      "boss": "Caminante de Ceniza",
+      "inmutables": 1,
+      "resources": "Ceniza densa, carbon vegetal, raices grises",
+      "music": "Cuerdas graves y viento seco"
+    },
+    {
+      "id": "F04",
+      "name": "Valle de Cristal",
+      "type": "field",
+      "world_position": [
+        65,
+        50
+      ],
+      "altitude_m": 62,
+      "biome": "Canon con formaciones de cuarzo",
+      "level_range": [
+        16,
+        25
+      ],
+      "neighbors": [
+        "M00",
+        "R01"
+      ],
+      "landmark": "Aguja de cristal translucido y puente natural",
+      "creatures": [
+        "C04",
+        "C12",
+        "C14"
+      ],
+      "boss": "Prismatico del Valle",
+      "inmutables": 1,
+      "resources": "Cuarzo en bruto, polvo cristalino, musgo mineral",
+      "music": "Campanas cristalinas y arpegios limpios"
+    },
+    {
+      "id": "P02",
+      "name": "Paso del Humo",
+      "type": "city",
+      "world_position": [
+        50,
+        80
+      ],
+      "altitude_m": 30,
+      "biome": "Garganta con fumarolas templadas",
+      "level_range": [
+        18,
+        26
+      ],
+      "neighbors": [
+        "D02",
+        "F03",
+        "F05"
+      ],
+      "landmark": "Arcos de basalto y campana de caravana",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Azufre suave, madera seca, raciones",
+      "music": "Percusion calida y viento grave"
+    },
+    {
+      "id": "R01",
+      "name": "Puerto Celesta",
+      "type": "city",
+      "world_position": [
+        80,
+        50
+      ],
+      "altitude_m": 95,
+      "biome": "Puerto elevado sobre acantilados",
+      "level_range": [
+        20,
+        45
+      ],
+      "neighbors": [
+        "F04",
+        "F06",
+        "F07"
+      ],
+      "landmark": "Faro de cristal y darsena de muelles altos",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Madera de altura, sal marina, cordaje",
+      "music": "Brisa marina, viento y cuerdas abiertas"
+    },
+    {
+      "id": "R02",
+      "name": "Bastion de Ocre",
+      "type": "city",
+      "world_position": [
+        12,
+        60
+      ],
+      "altitude_m": 55,
+      "biome": "Fortaleza de arcilla y roca roja",
+      "level_range": [
+        20,
+        45
+      ],
+      "neighbors": [
+        "F09",
+        "P04"
+      ],
+      "landmark": "Muralla de ocre y patio de armas",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Arcilla roja, hierro bruto, cuero curtido",
+      "music": "Tambores marciales lentos y viento"
+    },
+    {
+      "id": "F05",
+      "name": "Barro de Escoria",
+      "type": "field",
+      "world_position": [
+        35,
+        80
+      ],
+      "altitude_m": 20,
+      "biome": "Humedal lodoso con restos de fundicion",
+      "level_range": [
+        22,
+        30
+      ],
+      "neighbors": [
+        "P02"
+      ],
+      "landmark": "Grua oxidada y laguna de escoria",
+      "creatures": [
+        "C06",
+        "C08",
+        "C13"
+      ],
+      "boss": "Coloso de Escoria",
+      "inmutables": 1,
+      "resources": "Escoria pesada, lodo denso, chatarra util",
+      "music": "Bajo pesado y goteo metalico"
+    },
+    {
+      "id": "F06",
+      "name": "Cumbres de Mica",
+      "type": "field",
+      "world_position": [
+        80,
+        35
+      ],
+      "altitude_m": 140,
+      "biome": "Picos rocosos reflectantes",
+      "level_range": [
+        30,
+        40
+      ],
+      "neighbors": [
+        "D03",
+        "F12",
+        "R01"
+      ],
+      "landmark": "Ruinas del observatorio y pico de mica",
+      "creatures": [
+        "C10",
+        "C12",
+        "C15"
+      ],
+      "boss": "Vigia de Mica",
+      "inmutables": 1,
+      "resources": "Laminas de mica, nieve dura, piedra de cumbre",
+      "music": "Vientos agudos y campanas lejanas"
+    },
+    {
+      "id": "P03",
+      "name": "Vado de Marea",
+      "type": "city",
+      "world_position": [
+        65,
+        85
+      ],
+      "altitude_m": 6,
+      "biome": "Costa de bancos de arena y canales",
+      "level_range": [
+        32,
+        42
+      ],
+      "neighbors": [
+        "F07",
+        "F08"
+      ],
+      "landmark": "Cabana del vigia y piedras del vado",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Sal refinada, conchas, aceite de pescado",
+      "music": "Oleaje suave y flauta grave"
+    },
+    {
+      "id": "P04",
+      "name": "Mirador del Canon",
+      "type": "city",
+      "world_position": [
+        25,
+        70
+      ],
+      "altitude_m": 72,
+      "biome": "Cornisa rocosa sobre barranco",
+      "level_range": [
+        22,
+        32
+      ],
+      "neighbors": [
+        "F10",
+        "R02"
+      ],
+      "landmark": "Atalaya oeste y puente colgante",
+      "creatures": [],
+      "boss": null,
+      "inmutables": 0,
+      "resources": "Piedra arenisca, resinas, cuerda reforzada",
+      "music": "Viento de canon y cuerdas pausadas"
+    },
+    {
+      "id": "F07",
+      "name": "Manglar de Sal",
+      "type": "field",
+      "world_position": [
+        80,
+        70
+      ],
+      "altitude_m": 8,
+      "biome": "Bosque costero sobre agua salada",
+      "level_range": [
+        28,
+        38
+      ],
+      "neighbors": [
+        "D04",
+        "P03",
+        "R01"
+      ],
+      "landmark": "Raices gigantes de sal y embarcadero viejo",
+      "creatures": [
+        "C09",
+        "C11",
+        "C14"
+      ],
+      "boss": "Guardian del Manglar",
+      "inmutables": 1,
+      "resources": "Madera salina, corteza fibrosa, perlas menores",
+      "music": "Marimba humeda y pulso de agua"
+    },
+    {
+      "id": "F08",
+      "name": "Arrecife de Espuma",
+      "type": "field",
+      "world_position": [
+        50,
+        95
+      ],
+      "altitude_m": 2,
+      "biome": "Costa abierta con rompientes y rocas",
+      "level_range": [
+        36,
+        46
+      ],
+      "neighbors": [
+        "P03"
+      ],
+      "landmark": "Arco de coral y farallon sur",
+      "creatures": [
+        "C13",
+        "C15",
+        "C16"
+      ],
+      "boss": "Senor del Arrecife",
+      "inmutables": 1,
+      "resources": "Coral duro, espuma cristalizada, escamas marinas",
+      "music": "Rompientes ritmicas y vientos tensos"
+    },
+    {
+      "id": "F09",
+      "name": "Bosque de Resina",
+      "type": "field",
+      "world_position": [
+        12,
+        35
+      ],
+      "altitude_m": 48,
+      "biome": "Bosque denso con savia dorada",
+      "level_range": [
+        7,
+        14
+      ],
+      "neighbors": [
+        "P01",
+        "R02"
+      ],
+      "landmark": "Arbol de ambar gigante y claro central",
+      "creatures": [
+        "C01",
+        "C05",
+        "C07"
+      ],
+      "boss": "Espiritu de Resina",
+      "inmutables": 1,
+      "resources": "Resina ambar, madera viva, hojas aromaticas",
+      "music": "Madera percusiva y flauta boscosa"
+    },
+    {
+      "id": "F10",
+      "name": "Estepa de Obsidiana",
+      "type": "field",
+      "world_position": [
+        25,
+        90
+      ],
+      "altitude_m": 58,
+      "biome": "Llanura volcanica de vidrio negro",
+      "level_range": [
+        28,
+        38
+      ],
+      "neighbors": [
+        "F11",
+        "P04"
+      ],
+      "landmark": "Columna de obsidiana y campo de vidrio",
+      "creatures": [
+        "C08",
+        "C14",
+        "C17"
+      ],
+      "boss": "Forjador de Obsidiana",
+      "inmutables": 1,
+      "resources": "Obsidiana afilada, ceniza vitrea, escoria negra",
+      "music": "Cuerdas tensas y percusion seca"
+    },
+    {
+      "id": "F11",
+      "name": "Pantano de Esporas",
+      "type": "field",
+      "world_position": [
+        10,
+        85
+      ],
+      "altitude_m": 14,
+      "biome": "Humedal brumoso de esporas bioluminiscentes",
+      "level_range": [
+        34,
+        44
+      ],
+      "neighbors": [
+        "D05",
+        "F10"
+      ],
+      "landmark": "Arboles de espora y pozas luminosas",
+      "creatures": [
+        "C11",
+        "C16",
+        "C18"
+      ],
+      "boss": "Tejedor de Esporas",
+      "inmutables": 1,
+      "resources": "Esporas luminosas, savia espesa, turba fertil",
+      "music": "Sintetizadores suaves y gotas graves"
+    },
+    {
+      "id": "F12",
+      "name": "Tundra de Escarcha",
+      "type": "field",
+      "world_position": [
+        65,
+        20
+      ],
+      "altitude_m": 120,
+      "biome": "Meseta helada y ventisqueros",
+      "level_range": [
+        42,
+        52
+      ],
+      "neighbors": [
+        "D06",
+        "F06"
+      ],
+      "landmark": "Aguja de hielo y refugio helado",
+      "creatures": [
+        "C12",
+        "C17",
+        "C18"
+      ],
+      "boss": "Soberano de Escarcha",
+      "inmutables": 1,
+      "resources": "Hielo perenne, piel de tundra, mineral frio",
+      "music": "Viento gelido y campanas metalicas"
+    },
+    {
+      "id": "D02",
+      "name": "Horno Hundido",
+      "type": "dungeon",
+      "world_position": [
+        65,
+        80
+      ],
+      "altitude_m": -10,
+      "biome": "Fundicion subterranea con calor residual",
+      "level_range": [
+        24,
+        32
+      ],
+      "neighbors": [
+        "P02"
+      ],
+      "landmark": "Caldera central y pasarelas de hierro",
+      "creatures": [
+        "C08",
+        "C13",
+        "C17"
+      ],
+      "boss": "Maestro del Horno",
+      "inmutables": 1,
+      "resources": "Lingotes de hierro, carbon denso, escoria fundida",
+      "music": "Golpes de yunque y grave profundo"
+    },
+    {
+      "id": "D03",
+      "name": "Campanario del Viento",
+      "type": "dungeon",
+      "world_position": [
+        90,
+        35
+      ],
+      "altitude_m": 165,
+      "biome": "Torre vertical abierta en la cumbre",
+      "level_range": [
+        34,
+        44
+      ],
+      "neighbors": [
+        "F06"
+      ],
+      "landmark": "Campana mayor suspendida y escaleras de viento",
+      "creatures": [
+        "C12",
+        "C15",
+        "C16"
+      ],
+      "boss": "Guardian del Campanario",
+      "inmutables": 1,
+      "resources": "Bronce antiguo, plumas de tormenta, nucleo de aire",
+      "music": "Campanas resonantes y viento en altura"
+    },
+    {
+      "id": "D04",
+      "name": "Fosa de Coral",
+      "type": "dungeon",
+      "world_position": [
+        92,
+        70
+      ],
+      "altitude_m": -18,
+      "biome": "Caverna abisal inundada con bolsas de aire",
+      "level_range": [
+        38,
+        48
+      ],
+      "neighbors": [
+        "F07"
+      ],
+      "landmark": "Boveda de coral y fosa central",
+      "creatures": [
+        "C13",
+        "C14",
+        "C18"
+      ],
+      "boss": "Leviatan de Fosa",
+      "inmutables": 1,
+      "resources": "Coral abisal, perlas oscuras, conchas gruesas",
+      "music": "Resonancia acuatica grave y pulso"
+    },
+    {
+      "id": "D05",
+      "name": "Templo de Raiz",
+      "type": "dungeon",
+      "world_position": [
+        8,
+        95
+      ],
+      "altitude_m": -12,
+      "biome": "Santuario subterraneo entrelazado con raices",
+      "level_range": [
+        40,
+        50
+      ],
+      "neighbors": [
+        "F11"
+      ],
+      "landmark": "Altar de savia y salon de raices",
+      "creatures": [
+        "C11",
+        "C16",
+        "C18"
+      ],
+      "boss": "Anciano de Raiz",
+      "inmutables": 1,
+      "resources": "Savia ancestral, madera sagrada, esporas puras",
+      "music": "Coro grave y madera resonante"
+    },
+    {
+      "id": "D06",
+      "name": "Fragua de Hierro",
+      "type": "dungeon",
+      "world_position": [
+        55,
+        10
+      ],
+      "altitude_m": -25,
+      "biome": "Subterraneo industrial de forja profunda",
+      "level_range": [
+        46,
+        55
+      ],
+      "neighbors": [
+        "F12"
+      ],
+      "landmark": "Yunque de hierro y nucleo de forja",
+      "creatures": [
+        "C15",
+        "C17",
+        "C18"
+      ],
+      "boss": "Gran Herrero de Hierro",
+      "inmutables": 1,
+      "resources": "Acero templado, mineral raro, nucleo de forja",
+      "music": "Percusion metalica pesada y grave"
+    }
+  ],
+  "priority_creatures": [
+    {
+      "id": "C01",
+      "name": "Litóptero de Alba",
+      "prompt": "Small bipedal stone elemental creature, rounded limestone torso, broad shoulders, short sturdy legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C02",
+      "name": "Zancudo de Brisa",
+      "prompt": "Medium bipedal avian beast humanoid, slender torso, folded wing-like arms, tall articulated legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C03",
+      "name": "Brote Caminante",
+      "prompt": "Small bipedal plant creature, bulb-like bark torso with top leaf sprouts, root legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C04",
+      "name": "Rescoldo Errante",
+      "prompt": "Medium spirit humanoid creature, smoky indigo and warm amber torso, floating arms, wispy lower body, neutral pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C05",
+      "name": "Escarabajo de Coraza",
+      "prompt": "Small-medium bipedal insectoid creature, glossy dark emerald carapace torso, four distinct limbs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C06",
+      "name": "Autómata de Relojería",
+      "prompt": "Medium-large bipedal clockwork construct, beveled bronze and brass torso, visible gears, sturdy mechanical legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    }
+  ]
+}

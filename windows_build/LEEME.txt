@@ -1,0 +1,50 @@
+NOSTONLINE - CINCO PERSONAJES Y HABILIDADES - WINDOWS 64 BITS
+
+1. Extrae todos los archivos del ZIP en una carpeta.
+2. Abre NostOnline.exe. No requiere instalar Godot.
+3. Si hay problemas graficos, cierra el juego y usa JugarCompatible.cmd.
+
+COMO JUGAR
+C o CAMBIAR PERSONAJE: elige Monje del Eclipse, Impulso, Espectro,
+Arcanista o Centinela. Dentro del selector usa clic o las teclas 1 a 5.
+
+U o EDITAR HABILIDADES: elige personaje y una habilidad, pulsa Probar
+efecto y asigna a 4, 5 o 6. Pulsa Jugar con esta clase para volver al
+juego con el personaje seleccionado. Las elecciones se guardan por clase.
+4/5/6: usar las habilidades. Tambien se pueden pulsar las tarjetas de
+la barra inferior. La vista previa no consume Alma ni activa recargas.
+
+L: laboratorio simplificado. Elige personaje y movimiento, pulsa Usar
+este movimiento para asignarlo a una accion. Correr/Sprint/Planear son
+pruebas rapidas. Avanzado abre las herramientas de revision anteriores.
+V: lista completa de movimientos asignables.
+
+WASD: mover. Shift: sprint. Espacio/F: vuelo. J/K: combos de fantasia.
+1/2/3: acciones de Alma anteriores. G: proteccion. H: controles.
+Z: vista de detalle. F9: calidad. F8: FPS. F11: pantalla completa.
+
+El Monje usa el nuevo modelo proporcionado por el usuario, con texturas
+originales conservadas y la malla optimizada para animacion.
+Las clases retiradas se conservan como recursos archivados, no jugables.
+Los guardados previos por clase permanecen compatibles.
+
+Motor: Godot Engine 4.7.2. Version de desarrollo portable.
+
+MESHY COMBAT V6
+J: Combo 1 2 de Meshy. K: Pata combo Matrix de Meshy.
+Los clips de combate se reproducen completos, con sus eventos sincronizados.
+L: laboratorio de animaciones Meshy; V: asignaciones compatibles por clase.
+El catalogo publico solo contiene animaciones de procedencia Meshy comprobada.
+Las animaciones tecnicas necesarias sin equivalente Meshy no aparecen en el catalogo.
+Los efectos de movilidad originales mantienen sus fuentes editables en Blender.
+WASD: carrera natural de Meshy (postura apropiada para movimiento normal).
+Shift en suelo: RunFast del usuario. Ambos son reasignables en L y V.
+Los movimientos sin una fuente Meshy comprobada no se muestran.
+El jugador ya no mantiene los pies anclados al dejar de correr.
+
+MESHY ROSTER V7 (30 NOV 2026)
+Cinco clases renovadas y dieciocho monstruos humanoides de fantasia mecanica.
+Modelos generados y riggeados en Meshy; clases PBR 4K, monstruos optimizados PBR 2K.
+Todos los originales de alta calidad se conservan aparte en el proyecto.
+Animaciones de movilidad, combate, selector de clases y laboratorio conservados.
+Esta carpeta contiene la nueva version portable; no modifica los guardados anteriores.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs>
+ <g id="flame" fill="none" stroke="#75e5d7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 -10 C6 -3 9 1 5 7 C2 11 -4 11 -7 6 C-10 1 -4 -2 -2 -6 C-3 1 4 0 0 -10Z"/>
+ </g>
+ <g id="star" fill="none" stroke="#f4d489" stroke-width="2">
+  <circle r="7"/><path d="M-12 0H12M0 -12V12M-5 -5L5 5M5 -5L-5 5"/>
+ </g>
+ <g id="lotus" fill="none" stroke="#c28fd8" stroke-width="2" stroke-linejoin="round">
+  <path d="M0 8Q-10 0 0 -11Q10 0 0 8ZM0 8Q-13 7 -14 -3Q-3 -5 0 8ZM0 8Q13 7 14 -3Q3 -5 0 8Z"/>
+ </g>
+ <g id="spiral" fill="none" stroke="#c3a3f3" stroke-width="2" stroke-linecap="round">
+  <path d="M0 -10 C-12 -12 -14 6 -2 9 C11 12 14 -3 5 -7 C-2 -10 -7 -2 -3 2 C1 6 6 0 3 -2"/>
+ </g>
+ <g id="twin" fill="none" stroke="#7ce5d6" stroke-width="2" stroke-linecap="round">
+  <path d="M-3 -11 C-9 -3 -11 2 -5 9 M3 -11 C9 -3 11 2 5 9 M0 -7 C3 -2 -4 2 0 8"/>
+ </g>
+ <g id="meditate" fill="none" stroke="#e8c983" stroke-width="2" stroke-linecap="round">
+  <circle cy="-8" r="3"/><path d="M-5 4L-3 -3 3 -3 5 4M-5 4L-12 9 0 8 12 9 5 4M-7 0L-11 4M7 0L11 4"/>
+ </g>
+</defs>
+<g transform="translate(128 128)" fill="none">
+ <circle r="119" stroke="#b59e6a" stroke-width="2"/>
+ <circle r="113" stroke="#f2d17f" stroke-width="3" stroke-dasharray="12 4 2 4"/>
+ <circle r="105" stroke="#81e5d8" stroke-width="2"/>
+ <circle r="82" stroke="#f0ce7a" stroke-width="2"/>
+ <circle r="73" stroke="#6ac9bf" stroke-width="2" stroke-dasharray="4 3"/>
+ <circle r="45" stroke="#d7c18c" stroke-width="2"/>
+ <path d="M0 -74L64 -37 64 37 0 74 -64 37 -64 -37Z M0 -45L39 22 -39 22Z M0 45L39 -22 -39 -22Z" stroke="#71c6be" stroke-opacity=".7" stroke-width="1.8"/>
+ <path d="M-118 0H-82M82 0H118M0 -118V-82M0 82V118" stroke="#f6d990" stroke-width="2"/>
+ <g transform="translate(0 -93)"><circle r="15" stroke="#af986a"/><use href="#flame"/></g>
+ <g transform="translate(81 -46)"><circle r="15" stroke="#af986a"/><use href="#star"/></g>
+ <g transform="translate(81 46)"><circle r="15" stroke="#af986a"/><use href="#lotus"/></g>
+ <g transform="translate(0 93)"><circle r="15" stroke="#af986a"/><use href="#spiral"/></g>
+ <g transform="translate(-81 46)"><circle r="15" stroke="#af986a"/><use href="#twin"/></g>
+ <g transform="translate(-81 -46)"><circle r="15" stroke="#af986a"/><use href="#meditate"/></g>
+ <path d="M-6 -118L0 -126 6 -118 0 -110Z M-6 118L0 126 6 118 0 110Z M118 -6L126 0 118 6 110 0Z M-118 -6L-126 0 -118 6 -110 0Z" fill="#f6d990"/>
+</g>
+</svg>

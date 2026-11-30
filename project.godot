@@ -1,0 +1,11 @@
+; NostOnline prototype
+config_version=5
+[application]
+config/name="NostOnline - Eclipse Arena"
+run/main_scene="res://arcade_view.tscn"
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.nost_windows="forward_plus"

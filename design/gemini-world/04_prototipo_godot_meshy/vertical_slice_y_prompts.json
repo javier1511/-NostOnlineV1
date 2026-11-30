@@ -1,0 +1,90 @@
+{
+  "engine": "Godot 4.7.2",
+  "vertical_slice_maps": [
+    {
+      "id": "P01",
+      "name": "Alba de Caliza",
+      "dimensions_m": [
+        240,
+        240
+      ],
+      "base_altitude_m": 18,
+      "inmutables": 0,
+      "hostiles": false
+    },
+    {
+      "id": "F01",
+      "name": "Lindes de Alba",
+      "dimensions_m": [
+        360,
+        360
+      ],
+      "altitude_range_m": [
+        18,
+        26
+      ],
+      "inmutables": 1,
+      "hostiles": true
+    },
+    {
+      "id": "F02",
+      "name": "Terrazas de Brisa",
+      "dimensions_m": [
+        380,
+        380
+      ],
+      "altitude_range_m": [
+        26,
+        44
+      ],
+      "inmutables": 1,
+      "hostiles": true
+    },
+    {
+      "id": "D01",
+      "name": "Cripta del Reloj",
+      "dimensions_m": [
+        180,
+        180
+      ],
+      "altitude_range_m": [
+        -5,
+        18
+      ],
+      "inmutables": 1,
+      "hostiles": true
+    }
+  ],
+  "priority_creatures_meshy_prompts": [
+    {
+      "id": "C01",
+      "name": "Litóptero de Alba",
+      "prompt": "Small bipedal stone elemental creature, rounded limestone torso, broad shoulders, short sturdy legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C02",
+      "name": "Zancudo de Brisa",
+      "prompt": "Medium bipedal avian beast humanoid, slender torso, folded wing-like arms, tall articulated legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C03",
+      "name": "Brote Caminante",
+      "prompt": "Small bipedal plant creature, bulb-like bark torso with top leaf sprouts, root legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C04",
+      "name": "Rescoldo Errante",
+      "prompt": "Medium spirit humanoid creature, smoky indigo and warm amber torso, floating arms, wispy lower body, neutral pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C05",
+      "name": "Escarabajo de Coraza",
+      "prompt": "Small-medium bipedal insectoid creature, glossy dark emerald carapace torso, four distinct limbs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    },
+    {
+      "id": "C06",
+      "name": "Autómata de Relojería",
+      "prompt": "Medium-large bipedal clockwork construct, beveled bronze and brass torso, visible gears, sturdy mechanical legs, neutral A-pose facing forward, clear separated limbs, no weapons, stylized anime RPG art."
+    }
+  ]
+}
