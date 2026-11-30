@@ -1,0 +1,2428 @@
+{
+  "frames": [
+    {
+      "animation": "meshy_mobility/walk",
+      "duration": 1.21666666666667,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "walk",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Stage_Walk.fbx",
+      "name": "01_caminar",
+      "phase": 0.0829590002695727,
+      "source": "meshy_mobility/walk",
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 6,
+        "active_motes": 2,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "name": "02_correr",
+      "phase": 0.296605267127355,
+      "source": "meshy_mobility/run",
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 9,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "name": "03_runfast",
+      "phase": 0.563700301448504,
+      "source": "style/runfast",
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/sprint",
+      "duration": 0.9,
+      "fx": {
+        "active_dust": 13,
+        "active_motes": 15,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "sprint",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_Sprint.fbx",
+      "name": "04_sprint",
+      "phase": 0.369999901453654,
+      "source": "meshy_mobility/sprint",
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "animation": "class_motion/7af689a086d085632626ff0b",
+      "duration": 1.41666666666667,
+      "fx": {
+        "active_dust": 18,
+        "active_motes": 10,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "stop",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Detenerse.fbx",
+      "name": "05_frenar",
+      "phase": 0.209876537322998,
+      "source": "meshy_mobility/stop",
+      "speed": 9.51911598443985,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 8,
+        "active_motes": 3,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 1.14466666666666,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "name": "06_planear",
+      "phase": 0.933333333333335,
+      "source": "meshy_mobility/glide",
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 11,
+        "active_motes": 23,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 0.869666666666667,
+      "meshy_source": "",
+      "name": "07_sprint_aereo",
+      "phase": 0.916666666666668,
+      "source": "v4_monk_flight_boost",
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    }
+  ],
+  "preferences_unchanged": true,
+  "transitions": [
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 6,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.0349999984105428,
+      "source": "meshy_mobility/run",
+      "speed": 51.8034267425537,
+      "state": "style/normal"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 6,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0000143051147460938,
+      "state": "Idle"
+    },
+    {
+      "animation": "meshy_mobility/walk",
+      "duration": 1.21666666666667,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "walk",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Stage_Walk.fbx",
+      "phase": 0.00542900760968526,
+      "source": "meshy_mobility/walk",
+      "speed": 0.466625858098269,
+      "state": "style/walk"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.00821541746457418,
+      "source": "meshy_mobility/run",
+      "speed": 1.66671764105558,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 10,
+        "active_motes": 3,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "phase": 0.0129826625188192,
+      "source": "style/runfast",
+      "speed": 5.03327831625938,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 12,
+        "active_motes": 5,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.0195328811804454,
+      "source": "meshy_mobility/run",
+      "speed": 3.96276846528053,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 14,
+        "active_motes": 3,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "phase": 0.0122358421484629,
+      "source": "style/runfast",
+      "speed": 4.74374189972878,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/sprint",
+      "duration": 0.9,
+      "fx": {
+        "active_dust": 12,
+        "active_motes": 8,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "sprint",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_Sprint.fbx",
+      "phase": 0.0349999984105428,
+      "source": "meshy_mobility/sprint",
+      "speed": 8.582544028759,
+      "state": "style/sprint"
+    },
+    {
+      "animation": "class_motion/7af689a086d085632626ff0b",
+      "duration": 1.41666666666667,
+      "fx": {
+        "active_dust": 20,
+        "active_motes": 20,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "stop",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Detenerse.fbx",
+      "phase": 0.0262345671653748,
+      "source": "meshy_mobility/stop",
+      "speed": 11.6825366020203,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 3,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "animation": "class_motion/2c1a3b465c86092c24c32e09",
+      "duration": 0.52,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0180555562178294,
+      "source": "monk_flight_takeoff",
+      "speed": 0.183333191089332,
+      "state": "style/takeoff"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 7,
+        "active_motes": 4,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 1.34633333333333,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "phase": 0.0166666666666667,
+      "source": "meshy_mobility/glide",
+      "speed": 5.49999743700027,
+      "state": "style/glide"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 13,
+        "active_motes": 6,
+        "active_ribbons": 2,
+        "active_waves": 3,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 1.13966666666666,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "v4_monk_flight_boost",
+      "speed": 5.89999169111252,
+      "state": "style/boost_entry"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 14,
+        "active_motes": 23,
+        "active_ribbons": 2,
+        "active_waves": 4,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 1.04466666666667,
+      "meshy_source": "",
+      "phase": 0.333333333333333,
+      "source": "v4_monk_flight_boost",
+      "speed": 13.4999987483025,
+      "state": "style/boost"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 13,
+        "active_motes": 22,
+        "active_ribbons": 2,
+        "active_waves": 7,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 0.860777777777779,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "phase": 0.0166666666666667,
+      "source": "meshy_mobility/glide",
+      "speed": 14.8250564932823,
+      "state": "style/boost_exit"
+    },
+    {
+      "animation": "style/land_prepare",
+      "duration": 0.34,
+      "fx": {
+        "active_dust": 11,
+        "active_motes": 17,
+        "active_ribbons": 2,
+        "active_waves": 5,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 0.549666666666668,
+      "meshy_source": "",
+      "phase": 0.0349999984105428,
+      "source": "style/land_prepare",
+      "speed": 13.6000066995621,
+      "state": "style/land_prepare"
+    },
+    {
+      "animation": "class_motion/4ed427e69fcd8587cdf7921b",
+      "duration": 0.4,
+      "fx": {
+        "active_dust": 9,
+        "active_motes": 6,
+        "active_ribbons": 2,
+        "active_waves": 5,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.048078203411386,
+      "meshy_source": "",
+      "phase": 0.0158730159203211,
+      "source": "monk_flight_land",
+      "speed": 9.64996308088303,
+      "state": "style/land_run"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 6,
+        "active_motes": 0,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0,
+      "state": "Idle"
+    }
+  ],
+  "video_frames": [
+    {
+      "height": 0.0,
+      "index": 0,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 1,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 2,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 3,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 4,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 5,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 6,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 7,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 8,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 9,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 10,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 11,
+      "speed": 0.11662871344015,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 12,
+      "speed": 0.466625858098269,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 13,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 14,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 15,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 16,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 17,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 18,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 19,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 20,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 21,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 22,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 23,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 24,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 25,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 26,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 27,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 28,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 29,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 30,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 31,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 32,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 33,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 34,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 35,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 36,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 37,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 38,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 39,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 40,
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "height": 0.0,
+      "index": 41,
+      "speed": 1.66671764105558,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 42,
+      "speed": 2.76662953197956,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 43,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 44,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 45,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 46,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 47,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 48,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 49,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 50,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 51,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 52,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 53,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 54,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 55,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 56,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 57,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 58,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 59,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 60,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 61,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 62,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 63,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 64,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 65,
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 66,
+      "speed": 3.5666897892952,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 67,
+      "speed": 4.6667169034481,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 68,
+      "speed": 5.51060110330582,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 69,
+      "speed": 6.24004170298576,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 70,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 71,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 72,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 73,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 74,
+      "speed": 3.96276846528053,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 75,
+      "speed": 4.02371093630791,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 76,
+      "speed": 4.13885504007339,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 77,
+      "speed": 4.30108800530434,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 78,
+      "speed": 4.50424209237099,
+      "state": "style/normal"
+    },
+    {
+      "height": 0.0,
+      "index": 79,
+      "speed": 4.74374189972878,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 80,
+      "speed": 4.92230370640755,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 81,
+      "speed": 5.13656884431839,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 82,
+      "speed": 5.38603037595749,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 83,
+      "speed": 5.67067712545395,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 84,
+      "speed": 5.99184572696686,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 85,
+      "speed": 6.35328724980354,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 86,
+      "speed": 6.76874130964279,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 87,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 88,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 89,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 90,
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 91,
+      "speed": 7.23954185843468,
+      "state": "style/fast_run"
+    },
+    {
+      "height": 0.0,
+      "index": 92,
+      "speed": 8.582544028759,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 93,
+      "speed": 9.83100056648254,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 94,
+      "speed": 10.8690896630287,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 95,
+      "speed": 11.6739240288734,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 96,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 97,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 98,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 99,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 100,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 101,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 102,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 103,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 104,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 105,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 106,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 107,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 108,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 109,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 110,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 111,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 112,
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "height": 0.0,
+      "index": 113,
+      "speed": 11.373485326767,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 114,
+      "speed": 10.4463002085686,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 115,
+      "speed": 9.51911598443985,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 116,
+      "speed": 8.59192460775375,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 117,
+      "speed": 7.66474038362503,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 118,
+      "speed": 6.73755615949631,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 119,
+      "speed": 5.8103683590889,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 120,
+      "speed": 4.88318368792534,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 121,
+      "speed": 3.95599767565727,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 122,
+      "speed": 3.02881143987179,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 123,
+      "speed": 2.1016252040863,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 124,
+      "speed": 1.17444008588791,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 125,
+      "speed": 0.247254827991128,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 126,
+      "speed": 0.0,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 127,
+      "speed": 0.0,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 128,
+      "speed": 0.0,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 129,
+      "speed": 0.0,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 130,
+      "speed": 0.0,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "height": 0.0,
+      "index": 131,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 132,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 133,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 134,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 135,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 136,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 137,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 138,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 139,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 140,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 141,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 142,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 143,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 144,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 145,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 146,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 147,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 148,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 149,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 150,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 151,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 152,
+      "speed": 0.183333191089332,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.01427498121713,
+      "index": 153,
+      "speed": 0.733333881944418,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.108676512021037,
+      "index": 154,
+      "speed": 1.28333307802677,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.27122464312547,
+      "index": 155,
+      "speed": 1.83333422988653,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.478147304658152,
+      "index": 156,
+      "speed": 2.38333381712437,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.705672426746807,
+      "index": 157,
+      "speed": 2.93333418667316,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 0.930027939519158,
+      "index": 158,
+      "speed": 3.48333187401295,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 1.12744177310293,
+      "index": 159,
+      "speed": 4.03333425521851,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 1.27414185762585,
+      "index": 160,
+      "speed": 4.58333730697632,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 1.34635612321563,
+      "index": 161,
+      "speed": 5.13333588838577,
+      "state": "style/takeoff"
+    },
+    {
+      "height": 1.34266666666667,
+      "index": 162,
+      "speed": 5.49999743700027,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.33166666666667,
+      "index": 163,
+      "speed": 5.49999743700027,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.32066666666667,
+      "index": 164,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.30966666666667,
+      "index": 165,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.29866666666667,
+      "index": 166,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.28766666666667,
+      "index": 167,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.27666666666667,
+      "index": 168,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.26566666666667,
+      "index": 169,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.25466666666667,
+      "index": 170,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.24366666666667,
+      "index": 171,
+      "speed": 5.50000458955765,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.23266666666667,
+      "index": 172,
+      "speed": 5.49999073147774,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.22166666666667,
+      "index": 173,
+      "speed": 5.49999073147774,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.21066666666667,
+      "index": 174,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.19966666666667,
+      "index": 175,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.18866666666667,
+      "index": 176,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.17766666666666,
+      "index": 177,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.16666666666666,
+      "index": 178,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.15566666666666,
+      "index": 179,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.14466666666666,
+      "index": 180,
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "height": 1.12966666666666,
+      "index": 181,
+      "speed": 6.69999584555626,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.11466666666667,
+      "index": 182,
+      "speed": 7.90000140666962,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.09966666666667,
+      "index": 183,
+      "speed": 9.10000652074814,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.08466666666667,
+      "index": 184,
+      "speed": 10.2999839186668,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.06966666666667,
+      "index": 185,
+      "speed": 11.5000185370445,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.05466666666667,
+      "index": 186,
+      "speed": 12.6999950408936,
+      "state": "style/boost_entry"
+    },
+    {
+      "height": 1.03966666666667,
+      "index": 187,
+      "speed": 13.8999724388123,
+      "state": "style/boost"
+    },
+    {
+      "height": 1.02466666666667,
+      "index": 188,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 1.00966666666667,
+      "index": 189,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.994666666666667,
+      "index": 190,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.979666666666667,
+      "index": 191,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.964666666666667,
+      "index": 192,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.949666666666667,
+      "index": 193,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.934666666666667,
+      "index": 194,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.919666666666667,
+      "index": 195,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.904666666666667,
+      "index": 196,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.889666666666667,
+      "index": 197,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.874666666666667,
+      "index": 198,
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    },
+    {
+      "height": 0.843000000000001,
+      "index": 199,
+      "speed": 14.650000333786,
+      "state": "style/boost_exit"
+    },
+    {
+      "height": 0.736333333333334,
+      "index": 200,
+      "speed": 14.1249462962151,
+      "state": "style/boost_exit"
+    },
+    {
+      "height": 0.549666666666668,
+      "index": 201,
+      "speed": 13.6000066995621,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.356466666666667,
+      "index": 202,
+      "speed": 13.0749526619911,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.232046597530865,
+      "index": 203,
+      "speed": 12.5500121712685,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.151053740674166,
+      "index": 204,
+      "speed": 12.0249581336975,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.098330390595894,
+      "index": 205,
+      "speed": 11.5000185370445,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.0640094424116086,
+      "index": 206,
+      "speed": 10.6500390172005,
+      "state": "style/land_prepare"
+    },
+    {
+      "height": 0.0416677762898679,
+      "index": 207,
+      "speed": 9.14998233318329,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0271241791137303,
+      "index": 208,
+      "speed": 7.6500391960144,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.017656836003812,
+      "index": 209,
+      "speed": 6.14998251199722,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 210,
+      "speed": 4.65003937482834,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 211,
+      "speed": 3.14998291432858,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 212,
+      "speed": 1.65003944188356,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 213,
+      "speed": 0.149982813745737,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 214,
+      "speed": 0.0,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 215,
+      "speed": 0.0,
+      "state": "style/land_run"
+    },
+    {
+      "height": 0.0,
+      "index": 216,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 217,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 218,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 219,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 220,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 221,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 222,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 223,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 224,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 225,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 226,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 227,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 228,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 229,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 230,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 231,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 232,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 233,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 234,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 235,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 236,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 237,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 238,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 239,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 240,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 241,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 242,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 243,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 244,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 245,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 246,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 247,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 248,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 249,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 250,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 251,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 252,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 253,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 254,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 255,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 256,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 257,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 258,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 259,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 260,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 261,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 262,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 263,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 264,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 265,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 266,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 267,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 268,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 269,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 270,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 271,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 272,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 273,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 274,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 275,
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "height": 0.0,
+      "index": 276,
+      "speed": 0.0,
+      "state": "Idle"
+    }
+  ]
+}

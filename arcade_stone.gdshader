@@ -17,6 +17,23 @@ uniform float soul_ground_opacity=1.0;
 uniform float focus_weight : hint_range(0.0,1.0) = 0.0;
 varying vec3 wpos;
 varying vec3 wnorm;
+// Match the clearance-tested stations in arena.gd (three staggered rows).
+// Choose the nearest station by row/column rather than evaluating 18 distances
+// per ground fragment. Inlays have a radius below 2 m, leaving all row and
+// column boundaries outside the engraved arcs.
+vec2 bestiary_inlay_local(vec2 p) {
+	if (p.y < 16.0) {
+		float x = -15.0 + clamp(floor((p.x+18.0)/6.0),0.0,5.0)*6.0;
+		return p-vec2(x,13.5);
+	}
+	if (p.y < 20.75) {
+		float x = p.x < -15.5 ? -18.0 : (p.x < -8.0 ? -13.0 : (p.x < 0.0 ? -3.0 : (p.x < 7.25 ? 3.0 : (p.x < 14.75 ? 11.5 : 18.0))));
+		return p-vec2(x,18.5);
+	}
+	float x = p.x < -13.25 ? -19.0 : (p.x < -4.75 ? -7.5 : (p.x < 0.5 ? -2.0 : (p.x < 5.0 ? 3.0 : (p.x < 12.0 ? 7.0 : 17.0))));
+	float z = (x == -7.5 || x == 7.0) ? 23.0 : 24.5;
+	return p-vec2(x,z);
+}
 float hash21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 void vertex(){wpos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz; wnorm=normalize(MODEL_NORMAL_MATRIX*NORMAL);}
 void fragment(){
@@ -79,16 +96,16 @@ void fragment(){
 		float inner_lawn=1.0-smoothstep(2.87,3.02,r);
 		stone=mix(stone,stone*vec3(1.05,1.025,0.96),inner_lawn*0.35);
 		// The bestiary court is carved with ground-level medallions, not floating rings.
-		float court=step(8.8,axes.y)*(1.0-step(27.2,axes.y))*step(-17.9,axes.x)*(1.0-step(17.9,axes.x));
-		vec2 local=mod(axes-vec2(-15.0,12.0)+vec2(3.0),vec2(6.0))-vec2(3.0);
+		float court=step(11.2,axes.y)*(1.0-step(26.8,axes.y))*step(-21.2,axes.x)*(1.0-step(20.2,axes.x));
+		vec2 local=bestiary_inlay_local(axes);
 		float rr=length(local);
-		float ring1=1.0-smoothstep(0.027,0.044,abs(rr-1.78));
-		float ring2=1.0-smoothstep(0.022,0.036,abs(rr-1.96));
+		float ring1=1.0-smoothstep(0.022,0.036,abs(rr-1.78));
+		float ring2=1.0-smoothstep(0.017,0.029,abs(rr-1.96));
 		float angle=atan(local.y,local.x);
 		float rune=step(0.91,abs(cos(angle*8.0)))*step(1.64,rr)*(1.0-step(1.82,rr));
 		float inner=1.0-smoothstep(1.62,1.80,rr);
-		stone=mix(stone,stone*vec3(0.79,0.89,0.94),inner*court*0.35);
-		stone=mix(stone,vec3(0.49,0.40,0.25),max(max(ring1,ring2*0.65),rune)*court*0.62);
+		stone=mix(stone,stone*vec3(0.79,0.89,0.94),inner*court*0.20);
+		stone=mix(stone,vec3(0.49,0.40,0.25),max(max(ring1,ring2*0.65),rune)*court*0.47);
 	}
 	float l=dot(normalize(wnorm),normalize(vec3(-0.53,0.82,0.34)));
 	float face=l>0.35?1.0:(l>0.0?0.84:0.65);

@@ -1,0 +1,26 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "inputs": [
+    {
+      "file": "luna_030.png",
+      "sha256": "f70de1f7c67aa91253fe936733b693a1ef7aef460b4463e7a65cab3daab25a6a"
+    },
+    {
+      "file": "luna_060.png",
+      "sha256": "e628545c3bf9fcaeead22b533ac9799d2bdea064776ec8012be9665ecc14e756"
+    },
+    {
+      "file": "luna_085.png",
+      "sha256": "5a12c13ab5de92d555b4b2f96b2a9fdb0fbdff271cfa47058a2858fb867559b2"
+    },
+    {
+      "file": "luna_en_juego.png",
+      "sha256": "3a1dd43c80e3e3b9d103e68a615780d1e036bfcc61f2e49ca11d66a4b2d86eaf"
+    },
+    {
+      "file": "laboratorio_luna.png",
+      "sha256": "90fd63cfa2b82d420c1e7abbbef71c165b9727860ca23db8d274e20f0695b233"
+    }
+  ],
+  "review": "Evaluación técnica de los VFX para \"Monje de Luna II\":\n\n### Puntuación (0–10)\n*   **Calidad visual:** 7/10 (Acabado limpio, pero con texturas algo genéricas).\n*   **Lectura de silueta:** 8/10 (El arco lunar es icónico y legible).\n*   **Contraste:** 6/10 (El azul sobre el fondo oscuro es correcto, pero falta \"punch\" en los tonos claros).\n*   **Halo emisivo:** 5/10 (Demasiado difuso, pierde definición en el centro).\n*   **Partículas:** 6/10 (Las formas de diamante son coherentes, pero carecen de variación en escala).\n*   **Jerarquía del destello:** 5/10 (El destello central compite con el arco, falta foco).\n*   **Claridad de UI:** 9/10 (Excelente integración con el entorno de laboratorio).\n\n### Defectos observables\n1.  **Ruido visual:** En `luna_en_juego.png`, el resplandor blanco (bloom) satura el centro, ocultando la pose del personaje y la conexión entre el monje y el efecto.\n2.  **Falta de profundidad:** Las partículas de diamante flotan de forma estática y plana; no parecen interactuar con el espacio 3D del escenario.\n3.  **Desequilibrio cromático:** El azul eléctrico es dominante y monótono. Falta un color secundario (quizás un cian más claro o un toque de blanco puro) para dar volumen al arco lunar.\n\n### Mejoras priorizadas\n1.  **Ajuste de Bloom y Emisivos:** Reducir la intensidad del resplandor central en el punto de origen (manos/pecho) para que el personaje no se \"queme\" visualmente. El arco debe ser el elemento más brillante, no el centro.\n2.  **Jerarquía de partículas:** Introducir un sistema de partículas secundario con variaciones de tamaño y opacidad (más pequeñas y rápidas) para crear una sensación de \"polvo estelar\" o energía residual que dé tridimensionalidad al efecto.\n3.  **Refuerzo de silueta:** Añadir un *rim light* (borde de luz) sutil en el personaje cuando se activa la habilidad. Esto separará al monje del fondo y del propio VFX, mejorando la legibilidad en situaciones de combate intenso.\n\n**Nota:** El diseño es sólido y funcional, pero requiere mayor refinamiento en la composición de capas para evitar la saturación lumínica en el centro."
+}

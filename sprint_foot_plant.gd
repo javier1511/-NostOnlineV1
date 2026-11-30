@@ -12,6 +12,7 @@ var rig: Skeleton3D
 var legs: Array[PackedInt32Array] = []
 var anchors := [Vector3.ZERO,Vector3.ZERO]
 var weights := [0.0,0.0]
+var authored_planted := [false,false]
 var spine := -1
 var waist := -1
 var hips := -1
@@ -105,25 +106,38 @@ func jog_entry_phase(sprint_phase: float) -> float:
 		return 0.89
 	return 0.32 if sprint_phase < 0.5 else 0.82
 
-func apply(active: bool, ground: float, corner: float, recovery: float, long_support: bool, settled: bool, arc_contacts:Array[float]=[], preserve_authored:=false) -> void:
+func apply(active: bool, ground: float, corner: float, recovery: float, long_support: bool, settled: bool, arc_contacts:Array[float]=[], preserve_authored:=false, gentle_contact:=false) -> void:
 	if legs.is_empty():
 		return
 	if not active:
 		weights.fill(0.0)
+		authored_planted.fill(false)
 		return
 	if preserve_authored:
 		# Imported loops already contain their own support and swing. Retain
-		# their joint trajectories; only prevent actual sole penetration.
-		# World anchors from the old pilot were deforming the new leg poses.
+		# their joint trajectories; prevent sole penetration. The new walk/run
+		# alone may keep a tiny, bounded horizontal correction in stable support.
+		# Never use the older large world anchors on fast or aerial authored poses.
 		for i in range(legs.size()):
 			var leg:=legs[i]
 			var sole:=outsole_world(i)
 			weights[i]=1.0-smoothstep(0.03,0.12,sole.y-ground)
-			anchors[i]=toe_world(i)
+			var toe:=toe_world(i)
+			var contact:=gentle_contact and absf(corner)<0.18 and not long_support and (sole.y-ground)<(0.058 if authored_planted[i] else 0.026)
+			if not authored_planted[i] or not contact:anchors[i]=toe
+			authored_planted[i]=contact
+			var shift:=Vector3.ZERO
+			if contact:
+				shift=anchors[i]-toe
+				shift.y=0.0
+				shift=shift.limit_length(0.06)*weights[i]
 			var floor_error:=ground+0.003-sole.y
-			if floor_error>0.003:
-				_solve_leg(leg,rig.get_bone_global_pose(leg[2]).origin+rig.global_basis.inverse()*Vector3.UP*minf(floor_error,0.12))
+			if floor_error>0.003:shift.y=minf(floor_error,0.12)
+			if shift.length_squared()>0.000009:
+				_solve_leg(leg,rig.get_bone_global_pose(leg[2]).origin+rig.global_basis.inverse()*shift)
+				rig.force_update_all_bone_transforms()
 		return
+	authored_planted.fill(false)
 	if hips >= 0 and absf(corner) > 0.001:
 		var parent_index := rig.get_bone_parent(hips)
 		var parent_basis := rig.get_bone_global_pose(parent_index).basis if parent_index >= 0 else Basis.IDENTITY

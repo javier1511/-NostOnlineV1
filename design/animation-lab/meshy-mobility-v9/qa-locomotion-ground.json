@@ -1,0 +1,402 @@
+[
+  {
+    "boost": true,
+    "brake": [
+      {
+        "frame": 0,
+        "phase": 0.0185185179990881,
+        "speed": 11.6825294494629,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 8,
+        "phase": 0.166666661991793,
+        "speed": 9.21003341674805,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 30,
+        "phase": 0.57407405797173,
+        "speed": 2.41069793701172,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 38,
+        "phase": 0.722222201964434,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 53,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 59,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "Idle"
+      }
+    ],
+    "class": 3,
+    "fast_run": {
+      "clip": "style/runfast",
+      "logical": "style/fast_run",
+      "outsole_max": 0.0852296352386475,
+      "outsole_min": 0.00499995052814484,
+      "rate": 1.05237996578217,
+      "speed": 6.8,
+      "supported_frames": 54
+    },
+    "glide": true,
+    "interrupt_brake": true,
+    "run": {
+      "clip": "meshy_mobility/run",
+      "logical": "style/normal",
+      "outsole_max": 0.00500189745798707,
+      "outsole_min": 0.00499995797872543,
+      "rate": 0.946386218070984,
+      "speed": 3.2,
+      "supported_frames": 55
+    },
+    "sprint": {
+      "clip": "meshy_mobility/sprint",
+      "logical": "style/sprint",
+      "outsole_max": 0.0050000473856926,
+      "outsole_min": 0.00499995052814484,
+      "rate": 2.09999990463257,
+      "speed": 12.0,
+      "supported_frames": 55
+    },
+    "walk": {
+      "clip": "meshy_mobility/walk",
+      "logical": "style/walk",
+      "outsole_max": 0.00500280968844891,
+      "outsole_min": 0.00500089442357421,
+      "rate": 0.907493352890015,
+      "speed": 1.3,
+      "supported_frames": 55
+    }
+  },
+  {
+    "boost": true,
+    "brake": [
+      {
+        "frame": 0,
+        "phase": 0.0185185179990881,
+        "speed": 11.6825294494629,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 8,
+        "phase": 0.166666661991793,
+        "speed": 9.21003341674805,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 30,
+        "phase": 0.57407405797173,
+        "speed": 2.41069793701172,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 38,
+        "phase": 0.722222201964434,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 53,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 59,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "Idle"
+      }
+    ],
+    "class": 4,
+    "fast_run": {
+      "clip": "style/runfast",
+      "logical": "style/fast_run",
+      "outsole_max": 0.0852305218577385,
+      "outsole_min": 0.00500078080222011,
+      "rate": 1.05237996578217,
+      "speed": 6.8,
+      "supported_frames": 54
+    },
+    "glide": true,
+    "interrupt_brake": true,
+    "run": {
+      "clip": "meshy_mobility/run",
+      "logical": "style/normal",
+      "outsole_max": 0.00500013586133718,
+      "outsole_min": 0.00499877240508795,
+      "rate": 0.946386218070984,
+      "speed": 3.2,
+      "supported_frames": 55
+    },
+    "sprint": {
+      "clip": "meshy_mobility/sprint",
+      "logical": "style/sprint",
+      "outsole_max": 0.00500161712989211,
+      "outsole_min": 0.00500055588781834,
+      "rate": 2.09999990463257,
+      "speed": 12.0,
+      "supported_frames": 55
+    },
+    "walk": {
+      "clip": "meshy_mobility/walk",
+      "logical": "style/walk",
+      "outsole_max": 0.00500079244375229,
+      "outsole_min": 0.00500012654811144,
+      "rate": 0.907493352890015,
+      "speed": 1.3,
+      "supported_frames": 55
+    }
+  },
+  {
+    "boost": true,
+    "brake": [
+      {
+        "frame": 0,
+        "phase": 0.0185185179990881,
+        "speed": 11.6825294494629,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 8,
+        "phase": 0.166666661991793,
+        "speed": 9.21003341674805,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 30,
+        "phase": 0.57407405797173,
+        "speed": 2.41069793701172,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 38,
+        "phase": 0.722222201964434,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 53,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 59,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "Idle"
+      }
+    ],
+    "class": 5,
+    "fast_run": {
+      "clip": "style/runfast",
+      "logical": "style/fast_run",
+      "outsole_max": 0.0852297097444534,
+      "outsole_min": 0.00499993562698364,
+      "rate": 1.05237996578217,
+      "speed": 6.8,
+      "supported_frames": 54
+    },
+    "glide": true,
+    "interrupt_brake": true,
+    "run": {
+      "clip": "meshy_mobility/run",
+      "logical": "style/normal",
+      "outsole_max": 0.0050012725405395,
+      "outsole_min": 0.00499992072582245,
+      "rate": 0.946386218070984,
+      "speed": 3.2,
+      "supported_frames": 55
+    },
+    "sprint": {
+      "clip": "meshy_mobility/sprint",
+      "logical": "style/sprint",
+      "outsole_max": 0.00500008463859558,
+      "outsole_min": 0.00499992072582245,
+      "rate": 2.09999990463257,
+      "speed": 12.0,
+      "supported_frames": 55
+    },
+    "walk": {
+      "clip": "meshy_mobility/walk",
+      "logical": "style/walk",
+      "outsole_max": 0.00500233052298427,
+      "outsole_min": 0.00500080874189734,
+      "rate": 0.907493352890015,
+      "speed": 1.3,
+      "supported_frames": 55
+    }
+  },
+  {
+    "boost": true,
+    "brake": [
+      {
+        "frame": 0,
+        "phase": 0.0185185179990881,
+        "speed": 11.6825294494629,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 8,
+        "phase": 0.166666661991793,
+        "speed": 9.21003341674805,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 30,
+        "phase": 0.57407405797173,
+        "speed": 2.41069793701172,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 38,
+        "phase": 0.722222201964434,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 53,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 59,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "Idle"
+      }
+    ],
+    "class": 6,
+    "fast_run": {
+      "clip": "style/runfast",
+      "logical": "style/fast_run",
+      "outsole_max": 0.0852303728461266,
+      "outsole_min": 0.00500092189759016,
+      "rate": 1.05237996578217,
+      "speed": 6.8,
+      "supported_frames": 54
+    },
+    "glide": true,
+    "interrupt_brake": true,
+    "run": {
+      "clip": "meshy_mobility/run",
+      "logical": "style/normal",
+      "outsole_max": 0.00500057777389884,
+      "outsole_min": 0.00499928090721369,
+      "rate": 0.946386218070984,
+      "speed": 3.2,
+      "supported_frames": 55
+    },
+    "sprint": {
+      "clip": "meshy_mobility/sprint",
+      "logical": "style/sprint",
+      "outsole_max": 0.00500101875513792,
+      "outsole_min": 0.00500050047412515,
+      "rate": 2.09999990463257,
+      "speed": 12.0,
+      "supported_frames": 55
+    },
+    "walk": {
+      "clip": "meshy_mobility/walk",
+      "logical": "style/walk",
+      "outsole_max": 0.00500086322426796,
+      "outsole_min": 0.00500033097341657,
+      "rate": 0.907493352890015,
+      "speed": 1.3,
+      "supported_frames": 55
+    }
+  },
+  {
+    "boost": true,
+    "brake": [
+      {
+        "frame": 0,
+        "phase": 0.0185185179990881,
+        "speed": 11.6825294494629,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 8,
+        "phase": 0.166666661991793,
+        "speed": 9.21003341674805,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 30,
+        "phase": 0.57407405797173,
+        "speed": 2.41069793701172,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 38,
+        "phase": 0.722222201964434,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 53,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "style/brake_sprint_left"
+      },
+      {
+        "frame": 59,
+        "phase": 1.0,
+        "speed": 0.0,
+        "state": "Idle"
+      }
+    ],
+    "class": 7,
+    "fast_run": {
+      "clip": "style/runfast",
+      "logical": "style/fast_run",
+      "outsole_max": 0.0852302610874176,
+      "outsole_min": 0.00500073190778494,
+      "rate": 1.05237996578217,
+      "speed": 6.8,
+      "supported_frames": 54
+    },
+    "glide": true,
+    "interrupt_brake": true,
+    "run": {
+      "clip": "meshy_mobility/run",
+      "logical": "style/normal",
+      "outsole_max": 0.00500086648389697,
+      "outsole_min": 0.00499898474663496,
+      "rate": 0.946386218070984,
+      "speed": 3.2,
+      "supported_frames": 55
+    },
+    "sprint": {
+      "clip": "meshy_mobility/sprint",
+      "logical": "style/sprint",
+      "outsole_max": 0.00500157289206982,
+      "outsole_min": 0.00500044319778681,
+      "rate": 2.09999990463257,
+      "speed": 12.0,
+      "supported_frames": 55
+    },
+    "walk": {
+      "clip": "meshy_mobility/walk",
+      "logical": "style/walk",
+      "outsole_max": 0.0050023659132421,
+      "outsole_min": 0.00500029511749744,
+      "rate": 0.907493352890015,
+      "speed": 1.3,
+      "supported_frames": 55
+    }
+  }
+]

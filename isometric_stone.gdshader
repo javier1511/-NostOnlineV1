@@ -34,6 +34,24 @@ uniform float pbr_strength : hint_range(0.0,1.0)=0.65;
 varying vec3 wpos;
 varying vec3 wnorm;
 
+// Match the clearance-tested stations in arena.gd (three staggered rows).
+// Choose the nearest station by row/column rather than evaluating 18 distances
+// per ground fragment. Inlays have a radius below 2 m, leaving all row and
+// column boundaries outside the engraved arcs.
+vec2 bestiary_inlay_local(vec2 p) {
+	if (p.y < 16.0) {
+		float x = -15.0 + clamp(floor((p.x+18.0)/6.0),0.0,5.0)*6.0;
+		return p-vec2(x,13.5);
+	}
+	if (p.y < 20.75) {
+		float x = p.x < -15.5 ? -18.0 : (p.x < -8.0 ? -13.0 : (p.x < 0.0 ? -3.0 : (p.x < 7.25 ? 3.0 : (p.x < 14.75 ? 11.5 : 18.0))));
+		return p-vec2(x,18.5);
+	}
+	float x = p.x < -13.25 ? -19.0 : (p.x < -4.75 ? -7.5 : (p.x < 0.5 ? -2.0 : (p.x < 5.0 ? 3.0 : (p.x < 12.0 ? 7.0 : 17.0))));
+	float z = (x == -7.5 || x == 7.0) ? 23.0 : 24.5;
+	return p-vec2(x,z);
+}
+
 float hash21(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * 0.1031);
 	q += dot(q,q.yzx + 33.33);
@@ -173,17 +191,17 @@ void fragment() {
 		float inner_lawn = 1.0-smoothstep(2.87,3.02,r);
 		stone = mix(stone,stone*vec3(1.05,1.025,0.96),inner_lawn*0.35*slab_mask);
 
-		float court = step(8.8,axes.y)*(1.0-step(27.2,axes.y))*step(-17.9,axes.x)*(1.0-step(17.9,axes.x));
-		vec2 local = mod(axes-vec2(-15.0,12.0)+vec2(3.0),vec2(6.0))-vec2(3.0);
+		float court = step(11.2,axes.y)*(1.0-step(26.8,axes.y))*step(-21.2,axes.x)*(1.0-step(20.2,axes.x));
+		vec2 local = bestiary_inlay_local(axes);
 		float rr = length(local);
-		float ring1 = engraved_line(abs(rr-1.78),0.035,world_aa);
-		float ring2 = engraved_line(abs(rr-1.96),0.029,world_aa);
+		float ring1 = engraved_line(abs(rr-1.78),0.027,world_aa);
+		float ring2 = engraved_line(abs(rr-1.96),0.022,world_aa);
 		float angle = atan(local.y,local.x);
 		float rune = smoothstep(0.89,0.94,abs(cos(angle*8.0)))*step(1.64,rr)*(1.0-step(1.82,rr));
 		float inner = 1.0-smoothstep(1.62,1.80,rr);
-		stone = mix(stone,stone*vec3(0.79,0.89,0.94),inner*court*0.35*slab_mask);
-		stone = mix(stone,vec3(0.24,0.18,0.10),max(max(ring1,ring2*0.65),rune)*court*0.62*slab_mask);
-		metal_mask=max(metal_mask,max(max(ring1,ring2*0.65),rune)*court*slab_mask*0.72);
+		stone = mix(stone,stone*vec3(0.79,0.89,0.94),inner*court*0.20*slab_mask);
+		stone = mix(stone,vec3(0.24,0.18,0.10),max(max(ring1,ring2*0.65),rune)*court*0.47*slab_mask);
+		metal_mask=max(metal_mask,max(max(ring1,ring2*0.65),rune)*court*slab_mask*0.52);
 		if(pbr_enabled){
 			vec2 muv=axes/0.75;
 			metal_orm=texture(inlay_orm,muv).rgb;

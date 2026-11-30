@@ -1,0 +1,764 @@
+{
+  "frames": [
+    {
+      "animation": "meshy_mobility/walk",
+      "duration": 1.21666666666667,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "walk",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Stage_Walk.fbx",
+      "name": "01_caminar",
+      "phase": 0.0829590002695727,
+      "source": "meshy_mobility/walk",
+      "speed": 1.30004234611988,
+      "state": "style/walk"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 7,
+        "active_motes": 2,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "name": "02_correr",
+      "phase": 0.296605267127355,
+      "source": "meshy_mobility/run",
+      "speed": 3.20001438260078,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 9,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "name": "03_runfast",
+      "phase": 0.563700301448504,
+      "source": "style/runfast",
+      "speed": 6.79994657635689,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/sprint",
+      "duration": 0.9,
+      "fx": {
+        "active_dust": 13,
+        "active_motes": 12,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "sprint",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_Sprint.fbx",
+      "name": "04_sprint",
+      "phase": 0.369999901453654,
+      "source": "meshy_mobility/sprint",
+      "speed": 11.9999983906746,
+      "state": "style/sprint"
+    },
+    {
+      "animation": "class_motion/4706fbc4cd9a3a3365480e60",
+      "duration": 0.47,
+      "fx": {
+        "active_dust": 10,
+        "active_motes": 4,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Detenerse.fbx",
+      "name": "05_frenar",
+      "phase": 0.0696296294530233,
+      "source": "meshy_mobility/stop",
+      "speed": 2.37436629831791,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 9,
+        "active_motes": 3,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 1.14466666666666,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "name": "06_planear",
+      "phase": 0.933333333333335,
+      "source": "meshy_mobility/glide",
+      "speed": 5.4999902844429,
+      "state": "style/glide"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 12,
+        "active_motes": 23,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 0.869666666666667,
+      "meshy_source": "",
+      "name": "07_sprint_aereo",
+      "phase": 0.916666666666668,
+      "source": "v4_monk_flight_boost",
+      "speed": 14.9999991059303,
+      "state": "style/boost"
+    }
+  ],
+  "preferences_unchanged": true,
+  "transitions": [
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 10,
+        "active_motes": 3,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "sprint",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.0349999984105428,
+      "source": "meshy_mobility/run",
+      "speed": 51.8034267425537,
+      "state": "style/normal"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 15,
+        "active_motes": 9,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0000143051147460938,
+      "state": "Idle"
+    },
+    {
+      "animation": "meshy_mobility/walk",
+      "duration": 1.21666666666667,
+      "fx": {
+        "active_dust": 2,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "walk",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Stage_Walk.fbx",
+      "phase": 0.00542900760968526,
+      "source": "meshy_mobility/walk",
+      "speed": 0.466625858098269,
+      "state": "style/walk"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 2,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "walk",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.00821541746457418,
+      "source": "meshy_mobility/run",
+      "speed": 1.66671764105558,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 8,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "phase": 0.0129826625188192,
+      "source": "style/runfast",
+      "speed": 5.03327831625938,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/run",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 11,
+        "active_motes": 5,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Run.fbx",
+      "phase": 0.0195328811804454,
+      "source": "meshy_mobility/run",
+      "speed": 3.96276846528053,
+      "state": "style/normal"
+    },
+    {
+      "animation": "style/runfast",
+      "duration": 0.866666666666667,
+      "fx": {
+        "active_dust": 12,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+      "phase": 0.0122358421484629,
+      "source": "style/runfast",
+      "speed": 4.74374189972878,
+      "state": "style/fast_run"
+    },
+    {
+      "animation": "meshy_mobility/sprint",
+      "duration": 0.9,
+      "fx": {
+        "active_dust": 8,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_Sprint.fbx",
+      "phase": 0.0349999984105428,
+      "source": "meshy_mobility/sprint",
+      "speed": 8.582544028759,
+      "state": "style/sprint"
+    },
+    {
+      "animation": "class_motion/4706fbc4cd9a3a3365480e60",
+      "duration": 0.47,
+      "fx": {
+        "active_dust": 11,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "run",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.0,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Detenerse.fbx",
+      "phase": 0.00870370368162791,
+      "source": "meshy_mobility/stop",
+      "speed": 5.69603338837624,
+      "state": "style/brake_sprint_left"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0,
+      "state": "Idle"
+    },
+    {
+      "animation": "class_motion/2c1a3b465c86092c24c32e09",
+      "duration": 0.52,
+      "fx": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0180555562178294,
+      "source": "monk_flight_takeoff",
+      "speed": 0.183334085159004,
+      "state": "style/takeoff"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 5,
+        "active_motes": 5,
+        "active_ribbons": 1,
+        "active_waves": 2,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 1.34633333333333,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "phase": 0.0166666666666667,
+      "source": "meshy_mobility/glide",
+      "speed": 5.5000014603138,
+      "state": "style/glide"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 15,
+        "active_motes": 7,
+        "active_ribbons": 2,
+        "active_waves": 3,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 1.13966666666666,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "v4_monk_flight_boost",
+      "speed": 5.89999169111252,
+      "state": "style/boost_entry"
+    },
+    {
+      "animation": "v4_monk_flight_boost",
+      "duration": 1.96666669845581,
+      "fx": {
+        "active_dust": 14,
+        "active_motes": 20,
+        "active_ribbons": 2,
+        "active_waves": 5,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "air_boost",
+        "pool_nodes": 91,
+        "tier": 3
+      },
+      "height": 1.04466666666667,
+      "meshy_source": "",
+      "phase": 0.333333333333333,
+      "source": "v4_monk_flight_boost",
+      "speed": 13.4999987483025,
+      "state": "style/boost"
+    },
+    {
+      "animation": "meshy_mobility/glide",
+      "duration": 3.11666666666667,
+      "fx": {
+        "active_dust": 14,
+        "active_motes": 24,
+        "active_ribbons": 2,
+        "active_waves": 7,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 0.860777777777779,
+      "meshy_source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_without_skin_60fps_Planear.fbx",
+      "phase": 0.0166666666666667,
+      "source": "meshy_mobility/glide",
+      "speed": 14.8250564932823,
+      "state": "style/boost_exit"
+    },
+    {
+      "animation": "style/land_prepare",
+      "duration": 0.34,
+      "fx": {
+        "active_dust": 12,
+        "active_motes": 17,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "glide",
+        "pool_nodes": 91,
+        "tier": 2
+      },
+      "height": 0.549666666666668,
+      "meshy_source": "",
+      "phase": 0.0349999984105428,
+      "source": "style/land_prepare",
+      "speed": 13.6000066995621,
+      "state": "style/land_prepare"
+    },
+    {
+      "animation": "class_motion/4ed427e69fcd8587cdf7921b",
+      "duration": 0.4,
+      "fx": {
+        "active_dust": 10,
+        "active_motes": 6,
+        "active_ribbons": 2,
+        "active_waves": 5,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "runfast",
+        "pool_nodes": 91,
+        "tier": 1
+      },
+      "height": 0.048078203411386,
+      "meshy_source": "",
+      "phase": 0.0158730159203211,
+      "source": "monk_flight_land",
+      "speed": 9.64996308088303,
+      "state": "style/land_run"
+    },
+    {
+      "animation": "Idle",
+      "duration": 4.0,
+      "fx": {
+        "active_dust": 6,
+        "active_motes": 0,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "motion_mode": "idle",
+        "pool_nodes": 91,
+        "tier": 0
+      },
+      "height": 0.0,
+      "meshy_source": "",
+      "phase": 0.0166666666666667,
+      "source": "Idle",
+      "speed": 0.0,
+      "state": "Idle"
+    }
+  ]
+}

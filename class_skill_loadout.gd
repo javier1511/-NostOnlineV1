@@ -10,6 +10,10 @@ const FANTASY=preload("res://fantasy_combat_state_library.gd")
 const STYLE=preload("res://class_style_fantasy_library.gd")
 const IMPACTS=preload("res://class_impact_library.gd")
 const ALIASES=preload("res://fantasy_runtime_aliases.gd")
+const MESHY_SKILL=preload("res://meshy_skill_runtime.gd")
+const MESHY_CATALOG=preload("res://meshy_animation_catalog.gd")
+const LUNAR_ID:="eclipse_luna_2"
+const LUNAR_CLIMAX:=0.60
 const DEFAULT_PATH:="user://class_skill_loadouts_v1.cfg"
 const VISUAL_LIBRARY:="class_skill_visual"
 const CLASS_IDS:=[3,4,5,6,7]
@@ -24,7 +28,8 @@ const CATALOGUE:={
 		{"id":"eclipse_lucero","label":"Comunión de lucero","summary":"Restaura hasta 16 de Vida con una flor de luz.","effect":"heal","amount":16.0,"cost":18.0,"cooldown":8.0,"duration":0.0,"cast_time":1.20,"visual":"soul_restore","animation":"class_style_fantasy/soul_bloom"},
 		{"id":"eclipse_mandala","label":"Mandala sereno","summary":"Recupera una carga de protección (máximo 2).","effect":"guard","amount":1.0,"cost":18.0,"cooldown":9.0,"duration":0.0,"cast_time":1.20,"visual":"shield_appear","animation":"class_style_fantasy/seal_radiance"},
 		{"id":"eclipse_claridad","label":"Pulso de meditación","summary":"Recupera hasta 20 de Alma, sin gasto de Alma.","effect":"soul","amount":20.0,"cost":0.0,"cooldown":12.0,"duration":0.0,"cast_time":1.25,"visual":"soul_gather","animation":"fantasy_combat/soul_gather"},
-		{"id":"eclipse_orbita","label":"Órbita del presente","summary":"Añade hasta 18 al medidor temporal Q/T.","effect":"meter","amount":18.0,"cost":14.0,"cooldown":8.0,"duration":0.0,"cast_time":1.25,"visual":"class_impact/nebula_wreath","animation":"class_impact/nebula_wreath"}
+		{"id":"eclipse_orbita","label":"Órbita del presente","summary":"Añade hasta 18 al medidor temporal Q/T.","effect":"meter","amount":18.0,"cost":14.0,"cooldown":8.0,"duration":0.0,"cast_time":1.25,"visual":"class_impact/nebula_wreath","animation":"class_impact/nebula_wreath"},
+		{"id":"eclipse_luna_2","label":"Monje de Luna II","summary":"Canaliza un eclipse lunar durante 7,2 s. En el clímax recupera hasta 30 de Ritmo; la canalización reduce el daño recibido de entrenamiento.","effect":"meter","amount":30.0,"cost":25.0,"cooldown":18.0,"duration":0.0,"cast_time":7.2,"visual":"meshy_skill/monje_luna_2","animation":"meshy_skill/monje_luna_2"}
 	],
 	4:[
 		{"id":"spark_aurora","label":"Impulso de aurora","summary":"Aumenta la velocidad de viaje un 18% durante 4,5 s.","effect":"speed","amount":1.18,"cost":14.0,"cooldown":9.0,"duration":4.5,"cast_time":0.84,"visual":"class_impact/lumen_spark","animation":"class_impact/lumen_spark"},
@@ -58,10 +63,11 @@ var cooldowns:Dictionary={}
 var active_effects:Dictionary={}
 var cast_remaining:=0.0
 var last_cast:Dictionary={}
+var _pending_meter:=0.0
 
 func setup(path:String=DEFAULT_PATH)->void:
 	storage_path=path
-	cooldowns.clear();active_effects.clear();cast_remaining=0.0;last_cast.clear()
+	cooldowns.clear();active_effects.clear();cast_remaining=0.0;last_cast.clear();_pending_meter=0.0
 	load_assignments()
 
 func _valid_class(id:int)->bool:
@@ -79,6 +85,7 @@ func get_class_choices()->Array[Dictionary]:
 func get_catalogue(class_id:int)->Array[Dictionary]:
 	var results:Array[Dictionary]=[]
 	for item in CATALOGUE.get(class_id,[]):
+		if MESHY_CATALOG.is_hidden(String(item.animation)):continue
 		var spec:Dictionary=item.duplicate(true)
 		spec.class_id=class_id
 		results.append(spec)
@@ -93,6 +100,11 @@ func get_skill(skill_id:String)->Dictionary:
 				spec.class_id=class_id
 				return spec
 	return {}
+
+## Keep archived assignments in storage; only their availability changes.
+func is_skill_available(skill_id:String)->bool:
+	var spec:=get_skill(skill_id)
+	return not spec.is_empty() and not MESHY_CATALOG.is_hidden(String(spec.animation))
 
 func _default_slots(class_id:int)->Array[String]:
 	var result:Array[String]=[]
@@ -115,7 +127,7 @@ func slot_for_key(key:int)->int:
 
 func assign(class_id:int,slot:int,skill_id:String)->bool:
 	if not _valid_class(class_id) or not _valid_slot(slot):return false
-	if not skill_id.is_empty() and int(get_skill(skill_id).get("class_id",-1))!=class_id:return false
+	if not skill_id.is_empty() and (int(get_skill(skill_id).get("class_id",-1))!=class_id or not is_skill_available(skill_id)):return false
 	var old:=get_slots(class_id)
 	if old[slot]==skill_id:return true
 	var updated:=old.duplicate()
@@ -180,6 +192,12 @@ func save_assignments()->bool:
 func is_casting()->bool:
 	return cast_remaining>0.000001
 
+func is_lunar_casting()->bool:
+	return is_casting() and String(last_cast.get("id",""))==LUNAR_ID
+
+func cast_phase()->float:
+	return clampf(1.0-cast_remaining/maxf(0.001,float(last_cast.get("cast_time",0.001))),0.0,1.0)
+
 func get_slot_status(class_id:int,slot:int,soul:float=100.0)->Dictionary:
 	var id:=get_assignment(class_id,slot)
 	var spec:=get_skill(id)
@@ -188,7 +206,8 @@ func get_slot_status(class_id:int,slot:int,soul:float=100.0)->Dictionary:
 	spec.remaining=remain
 	spec.active_remaining=float(active_effects.get(id,0.0))
 	spec.key=SLOT_LABELS[slot]
-	spec.ready=remain<=0.0 and soul>=float(spec.cost) and not is_casting()
+	spec.archived=not is_skill_available(id)
+	spec.ready=not spec.archived and remain<=0.0 and soul>=float(spec.cost) and not is_casting()
 	return spec
 
 func get_cooldown(skill_id:String)->float:
@@ -198,6 +217,7 @@ func activate(class_id:int,slot:int,available_soul:float,allowed:bool=true)->Dic
 	var id:=get_assignment(class_id,slot)
 	var spec:=get_skill(id)
 	if spec.is_empty():return _denied("empty","No hay habilidad asignada a esa ranura.")
+	if not is_skill_available(id):return _denied("archived","Movimiento archivado. Puedes restaurarlo en L.",spec)
 	if not allowed or is_casting():return _denied("busy","Espera a terminar la acción actual.",spec)
 	var remaining:=get_cooldown(id)
 	if remaining>0.0:return _denied("cooldown","%s · recarga %.1f s"%[spec.label,remaining],spec,remaining)
@@ -214,6 +234,10 @@ func activate(class_id:int,slot:int,available_soul:float,allowed:bool=true)->Dic
 		"guard":result.guard_delta=int(amount)
 		"soul":result.soul_delta+=amount
 		"meter":result.meter_delta=amount
+	_pending_meter=0.0
+	if id==LUNAR_ID:
+		_pending_meter=float(result.meter_delta)
+		result.meter_delta=0.0
 	result.speed_multiplier=get_speed_multiplier(class_id)
 	last_cast=result.duplicate(true)
 	cast_started.emit(class_id,slot,id)
@@ -226,9 +250,12 @@ func _denied(reason:String,message:String,spec:Dictionary={},remaining:float=0.0
 ## emit their resource additions while their class is actively being played.
 ## This method does not access arena state; the caller clamps deltas to HUD max.
 func advance(delta:float,class_id:int)->Dictionary:
-	var result:Dictionary={"soul_delta":0.0,"health_delta":0.0,"speed_multiplier":get_speed_multiplier(class_id)}
+	var result:Dictionary={"soul_delta":0.0,"health_delta":0.0,"meter_delta":0.0,"speed_multiplier":get_speed_multiplier(class_id)}
 	if not is_finite(delta) or delta<=0.0:return result
 	cast_remaining=maxf(0.0,cast_remaining-delta)
+	if _pending_meter>0.0 and cast_phase()>=LUNAR_CLIMAX-0.000001:
+		if int(last_cast.get("class_id",-1))==class_id:result.meter_delta=_pending_meter
+		_pending_meter=0.0
 	for id in cooldowns.keys():
 		var remaining:=maxf(0.0,float(cooldowns[id])-delta)
 		if remaining<=0.000001:cooldowns.erase(id)
@@ -259,7 +286,7 @@ func get_speed_multiplier(class_id:int)->float:
 ## and catalogue clips are untouched; only a new private library is retained.
 func resolve_animation(player:AnimationPlayer,skill_id:String)->String:
 	var spec:=get_skill(skill_id)
-	if not is_instance_valid(player) or spec.is_empty():return ""
+	if not is_instance_valid(player) or spec.is_empty() or not is_skill_available(skill_id):return ""
 	var alias_id:=VISUAL_LIBRARY+"/"+skill_id
 	if player.has_animation(alias_id):return alias_id
 	var source_id:=String(spec.animation)
@@ -270,9 +297,10 @@ func resolve_animation(player:AnimationPlayer,skill_id:String)->String:
 			"fantasy_combat":FANTASY.install(player)
 			"class_style_fantasy":STYLE.install(player)
 			"class_impact":IMPACTS.install(player)
+			"meshy_skill":MESHY_SKILL.install(player)
 	if not player.has_animation(source_id):return ""
 	var source:=player.get_animation(source_id)
-	var alias:=ALIASES._retime(source,float(spec.cast_time),Animation.LOOP_NONE)
+	var alias:Animation=source.duplicate(true) if source_id.begins_with("meshy_skill/") else ALIASES._retime(source,float(spec.cast_time),Animation.LOOP_NONE)
 	alias.resource_name=skill_id
 	alias.set_meta("class_skill_source",source_id)
 	alias.set_meta("presentation_only",true)

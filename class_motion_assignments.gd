@@ -13,7 +13,12 @@ const PRIVATE_LIBRARY := "class_motion"
 const DEFAULT_PATH := "user://class_motion_assignments_v1.cfg"
 
 const SLOTS = CATALOG.SLOTS
-const DIRECT_LOOPS := ["idle", "ground", "sprint", "glide", "hover", "boost"]
+const DIRECT_LOOPS := ["idle", "walk", "ground", "fast_run", "sprint", "glide", "hover", "boost"]
+const RUNNING_PACK := {
+	"walk":"meshy_mobility/walk", "ground":"meshy_mobility/run",
+	"fast_run":"style/runfast", "sprint":"meshy_mobility/sprint",
+	"brake":"meshy_mobility/stop", "glide":"meshy_mobility/glide",
+}
 # Generated transition takes are nearly two seconds long. The playable
 # controller's transitions last only .22-.52 seconds, so preserve the
 # relevant portion of each real take instead of accelerating it by 4-9x.
@@ -56,7 +61,7 @@ func _ensure_sources() -> void:
 		return
 	# Never create procedural candidates when opening the player's selector.
 	# Only authenticated downloaded Meshy entries already installed in the rig.
-	for name in CATALOG.available(player):
+	for name in CATALOG.available(player,true):
 		source_bank[name] = player.get_animation(name)
 	sources_ready = true
 
@@ -72,7 +77,7 @@ func get_slot_choices() -> Array:
 	for slot in SLOTS:
 		var available := []
 		for id in slot.choices:
-			if source_bank.has(id):
+			if source_bank.has(id) and not CATALOG.is_hidden(id):
 				available.append(id)
 		if available.is_empty():
 			continue
@@ -91,7 +96,7 @@ func get_clip_choices(slot_id: String) -> Array:
 	if slot.is_empty():
 		return result
 	for id in slot.choices:
-		if not source_bank.has(id):
+		if not source_bank.has(id) or CATALOG.is_hidden(id):
 			continue
 		var clip: Animation = source_bank[id]
 		result.append({"id":String(id), "label":_label(id), "description":"%.2f s · %s · %s" % [clip.length, "Bucle" if clip.loop_mode != Animation.LOOP_NONE else "Una toma", CATALOG.provenance(id)]})
@@ -104,14 +109,23 @@ func get_assignment(class_id: int, slot_id: String) -> String:
 
 func get_effective_clip(class_id: int, slot_id: String) -> String:
 	if not _valid_class(class_id):return ""
+	_ensure_sources()
 	var assigned := get_assignment(class_id, slot_id)
-	return assigned if not assigned.is_empty() else String(_slot(slot_id).get("default_clip", ""))
+	if not assigned.is_empty() and not CATALOG.is_hidden(assigned):return assigned
+	var slot:=_slot(slot_id)
+	var fallback:=String(slot.get("default_clip",""))
+	if fallback.is_empty():return fallback
+	if source_bank.has(fallback) and not CATALOG.is_hidden(fallback):return fallback
+	for id in slot.get("choices",[]):
+		if source_bank.has(id) and not CATALOG.is_hidden(id):return String(id)
+	# Required gameplay states retain a technical fallback, not a public listing.
+	return fallback
 
 func _is_allowed(slot_id: String, id: String) -> bool:
 	if id.is_empty():
 		return true
 	_ensure_sources()
-	return _slot(slot_id).get("choices", []).has(id) and source_bank.has(id)
+	return _slot(slot_id).get("choices", []).has(id) and source_bank.has(id) and not CATALOG.is_hidden(id)
 
 func assign(class_id: int, slot_id: String, clip_id: String) -> bool:
 	if not _valid_class(class_id) or _slot(slot_id).is_empty() or not _is_allowed(slot_id, clip_id):
@@ -142,6 +156,23 @@ func reset_class(class_id: int) -> bool:
 		mappings = previous
 		return false
 	assignment_changed.emit(class_id, "", "")
+	return true
+
+func apply_running_pack(class_id:int)->bool:
+	# This is an intentional opt-in on one selected class. Preserve all combat,
+	# launch/landing and other class assignments, and write once atomically.
+	if not _valid_class(class_id):return false
+	for slot_id in RUNNING_PACK:
+		if not _is_allowed(slot_id,RUNNING_PACK[slot_id]):return false
+	var previous:=mappings.duplicate(true)
+	var key:=str(class_id)
+	var choices:Dictionary=mappings.get(key,{}).duplicate(true)
+	for slot_id in RUNNING_PACK:choices[slot_id]=RUNNING_PACK[slot_id]
+	mappings[key]=choices
+	if not save_assignments():
+		mappings=previous
+		return false
+	assignment_changed.emit(class_id,"","")
 	return true
 
 func load_assignments() -> void:
@@ -211,7 +242,9 @@ func save_assignments() -> bool:
 
 func slot_for_motion(logical_clip: String) -> String:
 	if logical_clip == "Idle": return "idle"
+	if logical_clip == "style/walk": return "walk"
 	if logical_clip == "style/normal" or logical_clip.begins_with("style/running_arc"): return "ground"
+	if logical_clip == "style/fast_run": return "fast_run"
 	if logical_clip == "style/sprint": return "sprint"
 	if logical_clip == "style/step_start" or logical_clip.begins_with("style/arc_start"): return "start"
 	if logical_clip.begins_with("style/brake") or logical_clip.begins_with("style/arc_brake"): return "brake"
@@ -247,10 +280,16 @@ func resolve_clip(class_id: int, slot_id: String, base_clip: String) -> String:
 		else:
 			library = AnimationLibrary.new()
 			player.add_animation_library(PRIVATE_LIBRARY, library)
-	var window: Vector2 = TRANSITION_WINDOWS.get(slot_id, Vector2(0.0, 1.0))
-	var cache_key := (slot_id + "|" + choice + "|" + base_clip + "|" + str(canonical.length) + "|" + str(canonical.loop_mode) + "|" + str(window)).sha256_text().substr(0,24)
+	# Detenerse is a dedicated authored brake, not a generic transition.
+	# Use its complete motion; old transitions retain their curated windows.
+	var window: Vector2 = Vector2(0.0, 1.0) if choice=="meshy_mobility/stop" else TRANSITION_WINDOWS.get(slot_id, Vector2(0.0, 1.0))
+	var preserve_full_clock:=choice=="meshy_mobility/stop"
+	var duration:=source.length if preserve_full_clock else canonical.length
+	var cache_key := (slot_id + "|" + choice + "|" + base_clip + "|" + str(duration) + "|" + str(canonical.loop_mode) + "|" + str(window)).sha256_text().substr(0,24)
 	if not library.has_animation(cache_key):
-		var alias: Animation = _retime_window(source, canonical.length, canonical.loop_mode, window)
+		# Full original 60fps samples: braking's animation clock is adjusted by
+		# the controller to its measured physical stop, not downsampled here.
+		var alias: Animation = source.duplicate(true) if preserve_full_clock else _retime_window(source, duration, canonical.loop_mode, window)
 		for meta in source.get_meta_list():
 			alias.set_meta(meta, source.get_meta(meta))
 		alias.set_meta("meshy_provenance", CATALOG.provenance(choice))

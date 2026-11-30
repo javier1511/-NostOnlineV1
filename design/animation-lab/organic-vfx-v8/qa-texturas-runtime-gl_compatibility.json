@@ -1,0 +1,780 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "initial_render": {
+    "buffer_mem_mb": 129.774257659912,
+    "draw_calls": 630,
+    "primitives": 476324,
+    "texture_mem_mb": 781.348913192749,
+    "video_mem_mb": 911.123170852661
+  },
+  "maps": {
+    "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_0.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/class_models/roster_v7/arcanista_Image_0.jpg": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/class_models/roster_v7/arcanista_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/class_models/roster_v7/arcanista_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/class_models/roster_v7/centinela_Image_0.jpg": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/class_models/roster_v7/centinela_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/class_models/roster_v7/centinela_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/class_models/roster_v7/espectro_Image_0.jpg": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/class_models/roster_v7/espectro_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/class_models/roster_v7/espectro_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/class_models/roster_v7/impulso_Image_0.jpg": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/class_models/roster_v7/impulso_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/class_models/roster_v7/impulso_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "normal"
+    },
+    "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_0.jpg": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "albedo"
+    },
+    "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_1.png": {
+      "compressed": true,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "format": "BC7_BPTC",
+      "gpu_readback_bytes": 5592432,
+      "mipmaps": true,
+      "role": "metallic_roughness"
+    },
+    "assets/demo-almas/class_models/roster_v7/monje_eclipse_normal.png": {
+      "compressed": true,
+      "dimensions": [
+        4096,
+        4096
+      ],
+      "format": "BC5_RGTC",
+      "gpu_readback_bytes": 22369648,
+      "mipmaps": true,
+      "role": "normal"
+    }
+  },
+  "material_map_count": 69,
+  "profile": "Alto",
+  "ready_ms": 1650.599,
+  "renderer": "gl_compatibility",
+  "sum_gpu_readback_mb_all_23_models": 528.001754760742,
+  "viewport": [
+    1280,
+    720
+  ]
+}

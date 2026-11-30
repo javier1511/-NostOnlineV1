@@ -3,7 +3,7 @@ extends SceneTree
 const VIEW := preload("res://arcade_view.tscn")
 const CATALOG := preload("res://meshy_animation_catalog.gd")
 const CLASSES := preload("res://demo_classes.gd")
-const OUT := "res://design/animation-lab/meshy-catalogue-qa"
+const OUT := "res://design/animation-lab/meshy-mobility-v9/lab-catalogue"
 var capture := false
 var out := ""
 var profile := ""
@@ -60,9 +60,9 @@ func run() -> void:
 	assert(not controller.assign(3,"ground","meshy_combat/pata_combo_matrix"))
 	assert(FileAccess.get_file_as_bytes(profile)==original)
 	var available := CATALOG.available(arena.anim)
-	assert(available.size()==22,"Missing real Meshy sources: "+str(available))
+	assert(available.size()==28,"Missing real Meshy sources: "+str(available))
 	var slots: Array = controller.get_slot_choices()
-	assert(slots.size()==13)
+	assert(slots.size()==15)
 	var verified_choices := 0
 	for slot in slots:
 		var rows: Array = controller.get_clip_choices(slot.id)
@@ -96,10 +96,15 @@ func run() -> void:
 		assert(controller.resolve_full_clip(class_id,"light","combo/echo1")=="meshy_combat/combo_1_2")
 		assert(controller.resolve_full_clip(class_id,"heavy","combo/heavy1")=="meshy_combat/pata_combo_matrix")
 		assert(controller.reset_class(class_id))
-		assert(controller.get_effective_clip(class_id,"ground")=="v4_monk_run_normal")
-		assert(controller.resolve_motion(class_id,"style/normal","style/normal")=="v4_monk_run_normal")
-		assert(controller.resolve_motion(class_id,"style/sprint","style/sprint")=="style/runfast")
-		assert(controller.resolve_motion(class_id,"style/glide","style/glide")=="monk_flight_glide")
+		assert(controller.get_effective_clip(class_id,"ground")=="meshy_mobility/run")
+		assert(controller.resolve_motion(class_id,"style/walk","style/walk")=="meshy_mobility/walk")
+		assert(controller.resolve_motion(class_id,"style/normal","style/normal")=="meshy_mobility/run")
+		assert(controller.resolve_motion(class_id,"style/fast_run","style/fast_run")=="style/runfast")
+		assert(controller.resolve_motion(class_id,"style/sprint","style/sprint")=="meshy_mobility/sprint")
+		assert(controller.resolve_motion(class_id,"style/glide","style/glide")=="meshy_mobility/glide")
+		var brake: String=controller.resolve_motion(class_id,"style/brake_sprint_left","style/brake_sprint_left")
+		assert(arena.anim.get_animation(brake).get_meta("motion_assignment_source")=="meshy_mobility/stop")
+		assert(is_equal_approx(arena.anim.get_animation(brake).length,arena.anim.get_animation("meshy_mobility/stop").length))
 		var trans: String = controller.resolve_motion(class_id,"style/step_start","style/step_start")
 		assert(trans.begins_with("class_motion/"))
 		var anim: Animation = arena.anim.get_animation(trans)
@@ -109,10 +114,19 @@ func run() -> void:
 	game._open_animation_lab()
 	await process_frame
 	var lab = game.animation_lab
-	assert(is_instance_valid(lab) and lab.clips.size()==22 and lab.player.get_animation_list().size()==22)
-	assert(lab.class_choices.item_count==5 and lab.groups.item_count==5)
+	assert(is_instance_valid(lab) and lab.clips.size()==28 and lab.player.get_animation_list().size()==28)
+	assert(lab.class_choices.item_count==5 and lab.groups.item_count==6)
 	for id in available:
 		assert(lab.clips.has(id) and lab.player.has_animation(id))
+	for id in ["meshy_mobility/walk","meshy_mobility/run","style/runfast","meshy_mobility/sprint","meshy_mobility/stop","meshy_mobility/glide","meshy_skill/monje_luna_2"]:
+		assert(lab.quick_buttons.has(id) and lab.quick_buttons[id].visible)
+		lab.quick_buttons[id].pressed.emit()
+		assert(lab.selected_clip==id and not lab.assign_button.disabled and lab.fx_toggle.visible)
+		lab._seek(0.45)
+		if id=="meshy_mobility/sprint" and capture:
+			lab.playing=false
+			for i in range(16):await process_frame
+			await screenshot("04-laboratorio-sprint.png")
 	assert(not lab.player.has_animation("combo/echo1") and not lab.player.has_animation("windstride_motion/run_breeze"))
 	lab.select_clip("style/runfast")
 	lab.select_clip("combo/echo1")
@@ -125,7 +139,7 @@ func run() -> void:
 	lab._seek(0.35)
 	await screenshot("01-laboratorio-combo.png")
 	lab.advanced_toggle.button_pressed=true
-	assert(lab.clips.size()==22 and not lab.player.has_animation("class_impact/lumen_spark"))
+	assert(lab.clips.size()==28 and not lab.player.has_animation("class_impact/lumen_spark"))
 	lab.select_clip("meshy_combat/pata_combo_matrix")
 	lab._seek(0.50)
 	await screenshot("02-laboratorio-avanzado.png")
@@ -133,6 +147,28 @@ func run() -> void:
 	lab.assign_slot.select(1)
 	lab.assign_button.pressed.emit()
 	assert(controller.get_assignment(6,String(lab.assign_slot.get_selected_metadata()))=="meshy_combat/pata_combo_matrix")
+	var combat_slot:=String(lab.assign_slot.get_selected_metadata())
+	var original_combat: String=controller.get_assignment(6,combat_slot)
+	var other_preferences:Dictionary=controller.mappings.get("3",{}).duplicate(true)
+	lab.pack_button.pressed.emit()
+	for slot_id in controller.RUNNING_PACK:
+		assert(controller.get_assignment(6,slot_id)==controller.RUNNING_PACK[slot_id])
+	assert(controller.get_assignment(6,combat_slot)==original_combat and controller.mappings.get("3",{})==other_preferences)
+	controller.load_assignments()
+	for slot_id in controller.RUNNING_PACK:assert(controller.get_assignment(6,slot_id)==controller.RUNNING_PACK[slot_id])
+	# A removed clip leaves both public selectors, survives config reload, and
+	# remains safely recoverable. Existing assignments use compatible fallback.
+	lab.select_clip("style/runfast")
+	lab.remove_button.pressed.emit()
+	assert(CATALOG.is_hidden("style/runfast") and not lab.clips.has("style/runfast"))
+	assert(not controller.assign(3,"ground","style/runfast"))
+	assert(controller.get_effective_clip(3,"sprint")!="style/runfast")
+	lab.archive_toggle.button_pressed=true
+	assert(lab.clips.has("style/runfast"))
+	lab.select_clip("style/runfast");lab.remove_button.pressed.emit()
+	assert(not CATALOG.is_hidden("style/runfast"))
+	lab.archive_toggle.button_pressed=false
+	assert(lab.clips.size()==28)
 	game._close_animation_lab()
 	game._open_motion_picker(3,"light")
 	await process_frame
@@ -146,10 +182,10 @@ func run() -> void:
 	var renderer := "headless" if DisplayServer.get_name()=="headless" else RenderingServer.get_current_rendering_method()
 	var report := FileAccess.open(out.path_join("qa-"+renderer+".json"),FileAccess.WRITE)
 	assert(report!=null)
-	report.store_string(JSON.stringify({"mesh_sources":22,"slots":slots.size(),"verified_choices":verified_choices,"classes":5,"legacy_archive_exact":true,"valid_choices_preserved":true,"hidden_prototypes":true,"lab_advanced_filtered":true,"ui_captures":screenshot_paths},"  "))
+	report.store_string(JSON.stringify({"mesh_sources":28,"slots":slots.size(),"verified_choices":verified_choices,"classes":5,"legacy_archive_exact":true,"valid_choices_preserved":true,"hidden_prototypes":true,"lab_advanced_filtered":true,"ui_captures":screenshot_paths},"  "))
 	report.close()
 	for path in backups:
 		assert(DirAccess.remove_absolute(path)==OK)
 	assert(DirAccess.remove_absolute(ProjectSettings.globalize_path(profile))==OK)
-	print("MESHY CATALOGUE PASS | 22 sources | 13 slots | 5 classes | legacy migrated safely | L/V filtered")
+	print("MESHY CATALOGUE PASS | 28 sources | 15 slots | 5 classes | legacy migrated safely | L/V filtered | all Running.zip quick previews")
 	quit(0)

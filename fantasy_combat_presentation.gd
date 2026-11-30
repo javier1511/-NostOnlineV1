@@ -9,17 +9,17 @@ const STATES := [
 	"time_frozen", "time_frozen_enter", "time_frozen_exit",
 	"light_reaction", "soul_fade", "soul_restore"
 ]
-# Original arcade-only spell accents. These are decorative geometry around
-# the avatar, not physical attack sequences or game-state changes.
+# Original spell accents, each with a different colour, flow and silhouette.
+# Presentation only: this script never changes timing, hit rules or stats.
 const IMPACTS := {
 	"class_impact/lumen_spark": {"mode":0,"color":Color("f8ca72"),"glint":Color("fff0bb"),"radius":0.65},
 	"class_impact/prism_ripple": {"mode":1,"color":Color("70dee6"),"glint":Color("e4ffed"),"radius":0.90},
 	"class_impact/moon_shards": {"mode":2,"color":Color("b8b4f7"),"glint":Color("f6e9ff"),"radius":0.82},
-	"class_impact/eclipse_flower": {"mode":3,"color":Color("e1a064"),"glint":Color("fff0bb"),"radius":1.15},
+	"class_impact/eclipse_flower": {"mode":3,"color":Color("ef9650"),"glint":Color("ffedb2"),"radius":1.34},
 	"class_impact/aurora_pillars": {"mode":4,"color":Color("7bdd9c"),"glint":Color("d5ffbc"),"radius":1.15},
-	"class_impact/gravity_chime": {"mode":5,"color":Color("d696e6"),"glint":Color("f9dfff"),"radius":1.14},
+	"class_impact/gravity_chime": {"mode":5,"color":Color("c47be9"),"glint":Color("f9dcff"),"radius":1.23},
 	"class_impact/nebula_wreath": {"mode":6,"color":Color("91b7ff"),"glint":Color("f1dbff"),"radius":1.45},
-	"class_impact/celestial_gate": {"mode":7,"color":Color("e7c27d"),"glint":Color("e0fff6"),"radius":1.42},
+	"class_impact/celestial_gate": {"mode":7,"color":Color("f3c46e"),"glint":Color("fff4c6"),"radius":1.42},
 }
 const ALIASES := {
 	"soul_charge": "soul_gather", "guard_ready": "shield_hold",
@@ -45,6 +45,25 @@ var active_charges := -1
 var _mesh: ImmediateMesh
 var _instance: MeshInstance3D
 var _material: StandardMaterial3D
+var _lunar_light: OmniLight3D
+var _lunar_floor:MeshInstance3D
+var _lunar_floor_mat:ShaderMaterial
+var _lunar_flare:MeshInstance3D
+var _lunar_flare_mat:StandardMaterial3D
+var _lunar_motes:Array[MeshInstance3D]=[]
+var _lunar_mote_mat:StandardMaterial3D
+var _organic_floor: MeshInstance3D
+var _organic_floor_mat: ShaderMaterial
+var _organic_shell: MeshInstance3D
+var _organic_shell_mat: ShaderMaterial
+var _mist: MultiMeshInstance3D
+var _sparks: MultiMeshInstance3D
+var _organic_light: OmniLight3D
+var _organic_flash: MeshInstance3D
+var _organic_flash_mat: StandardMaterial3D
+const SPARK_LIMIT := 38
+const MIST_LIMIT := 16
+const LUNAR_SKILL := "meshy_skill/monje_luna_2"
 
 
 func _ready() -> void:
@@ -61,6 +80,26 @@ func show_state(state: String, phase: float, charges: int = -1) -> void:
 	active_phase = p
 	active_charges = charges
 	_mesh.clear_surfaces()
+	_lunar_light.visible=false
+	_lunar_floor.hide();_lunar_flare.hide()
+	for mote in _lunar_motes:mote.hide()
+	_organic_floor.hide()
+	_organic_shell.hide()
+	_mist.hide()
+	_sparks.hide()
+	_organic_light.hide()
+	_organic_flash.hide()
+	if resolved==LUNAR_SKILL:
+		if p<=0.001 or p>=0.995:
+			_instance.hide();return
+		_instance.show()
+		_lunar_light.visible=true
+		_lunar_light.light_energy=0.42*sin(PI*p)+1.32*exp(-pow((p-0.60)/0.065,2.0))
+		_update_lunar_glow(p)
+		_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,_material)
+		_lunar_skill(p)
+		_mesh.surface_end()
+		return
 	if not resolved in STATES and not IMPACTS.has(resolved):
 		_instance.hide()
 		return
@@ -138,72 +177,51 @@ func _impact_glyph(id: String, p: float, opacity: float) -> void:
 	var spec: Dictionary = IMPACTS[id]
 	var tint: Color = spec.color
 	var glint: Color = spec.glint
-	var r: float = spec.radius * lerpf(0.58, 1.02, _smooth(p))
-	var a := opacity * 0.76
-	var spin := TAU * p * 0.28
+	var r: float = spec.radius
 	var mode: int = spec.mode
-	var floor_center := Vector3(0, FLOOR_Y, 0)
-	# A clear contact glyph grounds every effect; the remainder of each
-	# silhouette is differentiated by spatially separate ornamental motifs.
-	_etched_ring(floor_center, r, 0.023, tint, glint, a * 0.72)
+	var burst := pow(maxf(0.0, sin(PI * p)), 0.62)
+	var opening := _smooth(p)
+	var spin := p * 1.75
+	# All effects have a soft, irregular contact light. Their silhouette and
+	# motion differ by family, rather than stacking ornamental rings.
+	_ground_flow(p, burst, r * (0.66 + opening * 0.36), tint, glint, opening, 1.0)
+	_contact_light(p, r, tint, 0.52 if mode == 0 else 0.77 if mode < 3 else 1.0)
 	match mode:
-		0: # lucero: small gold stars in a compact crown
-			for i in range(5):
-				var angle := TAU * float(i) / 5.0 + spin
-				_crystal(_radial(angle, r * 0.78, 0.48 + 0.53 * opacity), 0.09 * opacity + 0.024, _ink(glint, a), 1.5)
-				_ground_diamond(_radial(angle, r, FLOOR_Y + 0.009), angle, 0.07, _ink(tint, a))
-		1: # prisma: three cyan concentric segmented echoes
+		0: # A compact cluster of warm embers, rising from two broken sweeps.
+			_organic_particles(Motion.ASCEND, p, burst, r, tint, glint, 0.90, 22, 7)
 			for i in range(3):
-				_etched_arc(floor_center + Vector3.UP * (0.14 + 0.18 * i), r * (0.56 + 0.20 * i), 0.025, spin + TAU * i / 3.0, TAU * 0.71, tint, glint, a, 32)
-			for i in range(6):
-				var angle := TAU * i / 6.0 - spin
-				_ground_diamond(_radial(angle, r * 1.03, FLOOR_Y + 0.012), angle, 0.11, _ink(glint,a))
-		2: # luna: pale half-moons and luminous crystal fragments
-			for i in range(2):
-				_arc(Vector3(0, 0.83 + i * 0.29, 0), Vector3.RIGHT, Vector3.BACK, r, 0.045, spin + PI * i, PI * 0.81, _ink(tint,a), 24)
-			for i in range(5):
-				var angle := TAU * i / 5.0 + spin
-				_hollow_crystal(_radial(angle, r * 1.0, 0.60 + 0.34 * sin(angle + p * TAU)), 0.12, _ink(glint,a))
-		3: # eclipse: gold petal rosette around the platform
-			for i in range(6):
-				var angle := TAU * i / 6.0 + spin * 0.4
-				var c := _radial(angle, r * 0.63, FLOOR_Y + 0.025)
-				_etched_arc(c, r * 0.29, 0.033, angle - PI/2.0, TAU * 0.80, tint, glint, a, 24)
-				_crystal(_radial(angle, r, 0.30 + 0.48 * opacity), 0.095, _ink(tint,a*0.82), 1.7)
-			_etched_ring(floor_center, r*0.42,0.035,tint,glint,a)
-		4: # aurora: four translucent vertical pillars and high green halo
+				_energy_filament(_seed(i, 4.0) * TAU + spin, 0.45 + _seed(i, 5.0), r * 0.42, r * 0.92, 0.20, 0.73 + 0.35 * _seed(i, 2.0), 0.16, 0.088, tint, glint, burst * 0.87, float(i) + 0.2)
+		1: # Cyan refraction: thin moving wakes of different lengths.
+			_organic_particles(Motion.BURST, p, burst, r, tint, glint, 0.74, 30, 10)
 			for i in range(4):
-				var angle := TAU * i / 4.0 + PI/4.0 + spin*0.25
-				var bottom := _radial(angle, r * 0.94, FLOOR_Y + 0.02)
-				var top := bottom + Vector3.UP * (0.45 + 0.87 * opacity)
-				var tangent := Vector3(-sin(angle),0,cos(angle))
-				_ribbon(bottom,top,0.12,tangent,_ink(tint,a*0.33))
-				_ribbon(bottom,top,0.025,tangent,_ink(glint,a))
-				_hollow_crystal(top,0.10,_ink(glint,a))
-			_arc(Vector3(0,1.23,0),Vector3.RIGHT,Vector3.BACK,r,0.026,spin,TAU,_ink(tint,a),48)
-		5: # campanas: three suspended violet circles, different sizes
+				var a := _seed(i, 4.0) * TAU + spin
+				_energy_filament(a, 1.19 + _seed(i, 3.0), r * (0.40 + 0.26 * opening), r * (0.89 + 0.33 * opening), FLOOR_Y + 0.015 + i * 0.035, 0.21 + 0.24 * _seed(i, 1.0), 0.03, 0.123, tint, glint, burst * 0.85, float(i) + 2.1)
+		2: # Moon fragments: cool, sweeping trails with a drifting luminous mist.
+			_organic_particles(Motion.DRIFT, p, burst, r, tint, glint, 1.27, 26, 12)
 			for i in range(3):
-				var h := 0.26 + 0.38*i + 0.17*opacity
-				_arc(Vector3(0,h,0),Vector3.RIGHT,Vector3.BACK,r*(1.0-0.22*i),0.048,spin,TAU,_ink(tint,a),40)
-			for i in range(3):
-				var angle := TAU*i/3.0+spin
-				_hollow_crystal(_radial(angle,r*0.82,0.96),0.12,_ink(glint,a))
-		6: # nebulosa: a ring of floating stars and two tilted celestial traces
-			for i in range(10):
-				var angle := TAU*i/10.0+spin
-				var h := 0.62 + 0.42 * sin(angle*2.0+p*TAU)
-				_crystal(_radial(angle,r*0.93,h),0.075+0.03*opacity,_ink(glint if i%2==0 else tint,a),1.15)
-			_arc(Vector3(0,0.74,0),Vector3.RIGHT,Vector3(0,0.38,0.925).normalized(),r*0.86,0.038,0,TAU,_ink(tint,a),48)
-			_arc(Vector3(0,0.74,0),Vector3.RIGHT,Vector3(0,-0.38,0.925).normalized(),r*0.86,0.025,0,TAU,_ink(glint,a*0.76),48)
-		7: # portal: a wide gold arch and four orbiting teal sigils
-			for i in range(2):
-				_arc(Vector3(0,0.65,0),Vector3.RIGHT if i==0 else Vector3.BACK,Vector3.UP,r*0.73,0.042,0,PI,_ink(tint,a),32)
+				_energy_filament(_seed(i, 6.0) * TAU + spin, -1.55 + _seed(i, 4.0) * 0.48, r * 1.02, r * 0.62, 0.27 + _seed(i, 3.0) * 0.20, 1.11 + 0.25 * _seed(i, 2.0), 0.22, 0.12, tint, glint, burst * 0.86, float(i) + 4.5)
+		3: # Eclipse bloom: sparks and asymmetric orange tongues expand and cool.
+			_organic_particles(Motion.BURST, p, burst, r * 1.25, tint, glint, 1.15, 38, 15)
+			for i in range(6):
+				_energy_filament(_seed(i, 4.0) * TAU + spin * 0.3, 0.19 + 0.49 * _seed(i, 3.0), r * 0.34, r * (0.86 + 0.43 * opening), 0.11, 0.12 + _seed(i, 5.0) * 0.42, 0.20 + 0.60 * _seed(i, 1.0), 0.12 + _seed(i, 0.0) * 0.07, tint, glint, burst * 0.94, float(i) + 5.9)
+		4: # Aurora: climbing green veils, not straight architectural columns.
+			_organic_particles(Motion.ASCEND, p, burst, r, tint, glint, 1.95, 34, 15)
 			for i in range(4):
-				var angle := TAU*i/4.0+PI/4.0+spin
-				var center := _radial(angle,r*0.80,0.63+0.38*opacity)
-				_hollow_crystal(center,0.16,_ink(glint,a))
-				_ground_diamond(_radial(angle,r, FLOOR_Y+0.014),angle,0.13,_ink(tint,a))
-			_etched_ring(floor_center,r*0.74,0.035,tint,glint,a*0.9)
+				var a := _seed(i, 7.0) * TAU + spin * 0.4
+				_energy_filament(a, -0.38 + _seed(i, 5.0) * 0.84, r * 1.04, r * 0.86, 0.06, 1.30 + 0.78 * _seed(i, 3.0), 0.24, 0.19, tint, glint, burst * 0.86, float(i) + 6.7)
+		5: # Gravity: violet wisps fold inward and dissolve downward.
+			_organic_particles(Motion.GATHER, p, burst, r, tint, glint, 0.65, 30, 12)
+			for i in range(4):
+				_energy_filament(_seed(i, 5.0) * TAU - spin, -1.37 - _seed(i, 4.0) * 0.69, r * 1.21, r * 0.43, 0.19 + 0.24 * _seed(i, 6.0), 0.08, 0.19 + 0.08 * _seed(i, 1.0), 0.14, tint, glint, burst * 0.95, float(i) + 7.2)
+		6: # Nebula: spacious blue clouds and bent current lines, no full halo.
+			_organic_particles(Motion.DRIFT, p, burst, r * 0.98, tint, glint, 1.23, 38, 16)
+			for i in range(5):
+				var color := Color("7bd9f5") if i % 2 == 0 else Color("a18cff")
+				_energy_filament(_seed(i, 5.0) * TAU + spin, 1.36 + _seed(i, 6.0) * 1.26, r * 0.44, r * (0.84 + 0.30 * _seed(i, 1.0)), 0.26 + _seed(i, 2.0) * 0.34, 0.46 + 0.59 * _seed(i, 3.0), 0.24 * sin(float(i) * 2.2), 0.14, color, glint, burst * 0.90, float(i) + 9.1)
+		7: # Celestial threshold: two unequal golden and ivory currents converge.
+			_organic_particles(Motion.GATHER, p, burst, r * 0.96, tint, glint, 1.80, 37, 14)
+			for i in range(4):
+				_energy_filament(-1.20 + float(i) * 1.42 + spin * 0.2, (1.0 if i % 2 == 0 else -1.0) * (0.76 + 0.48 * _seed(i, 5.0)), r * 1.08, r * 0.67, 0.05 + 0.05 * i, 1.52 + 0.57 * _seed(i, 6.0), 0.37, 0.13 + 0.04 * _seed(i, 2.0), tint, glint, burst * 0.92, float(i) + 10.3)
 
 
 func clear() -> void:
@@ -231,359 +249,499 @@ func _initialize_mesh() -> void:
 	_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_instance.hide()
 	add_child(_instance)
+	_lunar_light=OmniLight3D.new()
+	_lunar_light.name="LunarSurgeLight";_lunar_light.position=Vector3(0,1.35,0)
+	_lunar_light.light_color=Color("b2a5ff");_lunar_light.omni_range=3.45
+	_lunar_light.shadow_enabled=false;_lunar_light.hide();add_child(_lunar_light)
+	_lunar_floor=MeshInstance3D.new();var plane:=PlaneMesh.new();plane.size=Vector2(6.45,6.45);_lunar_floor.mesh=plane
+	_lunar_floor.position=Vector3(0,FLOOR_Y+0.012,0);_lunar_floor.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lunar_floor_mat=ShaderMaterial.new();_lunar_floor_mat.shader=preload("res://lunar_skill_floor.gdshader");_lunar_floor.material_override=_lunar_floor_mat
+	add_child(_lunar_floor);_lunar_floor.hide()
+	var image:=Image.create(128,128,false,Image.FORMAT_RGBA8)
+	for yy in range(128):
+		for xx in range(128):
+			var uv:=Vector2(float(xx)/63.5-1.0,float(yy)/63.5-1.0)
+			var r:=uv.length();var core:=exp(-r*r*18.0);var halo:=exp(-r*r*4.5)*(1.0-smoothstep(0.72,1.0,r))
+			image.set_pixel(xx,yy,Color(1,1,1,clampf(core+halo*0.32,0.0,1.0)))
+	var tex:=ImageTexture.create_from_image(image)
+	_lunar_flare_mat=_lunar_sprite_material(tex,Color("ffe1a1"))
+	_lunar_mote_mat=_lunar_sprite_material(tex,Color("b5b6ff"))
+	_lunar_flare=_lunar_sprite(_lunar_flare_mat)
+	for i in range(24):_lunar_motes.append(_lunar_sprite(_lunar_mote_mat))
+	# One reusable floor surface, one optional shield, and two particle batches.
+	# All are phase-driven; no timers, spawning/deleting or screen-space passes.
+	_organic_floor = MeshInstance3D.new()
+	_organic_floor.name = "FlowingAstralResidue"
+	var ground_mesh := PlaneMesh.new()
+	ground_mesh.size = Vector2(3.2, 3.2)
+	_organic_floor.mesh = ground_mesh
+	_organic_floor.position.y = FLOOR_Y + 0.007
+	_organic_floor.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_organic_floor_mat = ShaderMaterial.new()
+	_organic_floor_mat.shader = preload("res://organic_combat_ground.gdshader")
+	_organic_floor.material_override = _organic_floor_mat
+	add_child(_organic_floor)
+	_organic_floor.hide()
+	_organic_shell = MeshInstance3D.new()
+	_organic_shell.name = "ShieldMembrane"
+	var globe := SphereMesh.new()
+	globe.radius = 1.0
+	globe.height = 2.0
+	globe.radial_segments = 48
+	globe.rings = 24
+	_organic_shell.mesh = globe
+	_organic_shell.position.y = 0.86
+	_organic_shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_organic_shell_mat = ShaderMaterial.new()
+	_organic_shell_mat.shader = preload("res://organic_combat_shell.gdshader")
+	_organic_shell.material_override = _organic_shell_mat
+	add_child(_organic_shell)
+	_organic_shell.hide()
+	_mist = _particle_batch("AstralVeil", MIST_LIMIT, true)
+	_sparks = _particle_batch("AstralEmbers", SPARK_LIMIT, false)
+	_organic_light = OmniLight3D.new()
+	_organic_light.name = "TransientContactLight"
+	_organic_light.position = Vector3(0, 0.20, 0)
+	_organic_light.shadow_enabled = false
+	add_child(_organic_light)
+	_organic_light.hide()
+	_organic_flash_mat = _lunar_sprite_material(_soft_particle_texture(false), Color.WHITE)
+	_organic_flash = _lunar_sprite(_organic_flash_mat)
+	_organic_flash.name = "TransientGroundGlow"
+
+func _lunar_sprite_material(tex:Texture2D,tint:Color)->StandardMaterial3D:
+	var mat:=StandardMaterial3D.new();mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA;mat.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	mat.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_DISABLED;mat.billboard_mode=BaseMaterial3D.BILLBOARD_ENABLED
+	# Required in Godot: otherwise a one-metre billboard ignores every mote's scale.
+	mat.billboard_keep_scale=true
+	mat.albedo_texture=tex;mat.albedo_color=tint
+	mat.emission_enabled=false
+	return mat
+
+func _lunar_sprite(mat:Material)->MeshInstance3D:
+	var node:=MeshInstance3D.new();var quad:=QuadMesh.new();quad.size=Vector2(1,1);node.mesh=quad
+	node.material_override=mat;node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;add_child(node);node.hide();return node
+
+
+enum Motion { GATHER, BURST, DRIFT, ASCEND, SUSPEND, SHELL }
+
+
+func _particle_batch(label: String, limit: int, cloud: bool) -> MultiMeshInstance3D:
+	var batch := MultiMeshInstance3D.new()
+	batch.name = label
+	var multi := MultiMesh.new()
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	multi.use_colors = true
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE
+	multi.mesh = quad
+	multi.instance_count = limit
+	multi.visible_instance_count = 0
+	batch.multimesh = multi
+	batch.custom_aabb = AABB(Vector3(-4.4, -0.12, -4.4), Vector3(8.8, 4.4, 8.8))
+	batch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := _lunar_sprite_material(_soft_particle_texture(cloud), Color.WHITE)
+	mat.vertex_color_use_as_albedo = true
+	batch.material_override = mat
+	add_child(batch)
+	batch.hide()
+	return batch
+
+
+func _soft_particle_texture(cloud: bool) -> Texture2D:
+	var bitmap := Image.create(96, 96, false, Image.FORMAT_RGBA8)
+	# A soft, irregular luminance mask, not a geometric decal or sprite asset.
+	for yy in range(96):
+		for xx in range(96):
+			var uv := Vector2(float(xx) / 47.5 - 1.0, float(yy) / 47.5 - 1.0)
+			var radial := uv.length()
+			var azimuth := atan2(uv.y, uv.x)
+			# Irregular domain warp prevents the fine nebula mask from reading as
+			# a repeating dot lattice at close laboratory distances.
+			var bent:=uv+Vector2(0.17*sin(uv.y*5.1+uv.x*1.7),0.15*sin(uv.x*4.9-uv.y*2.3))
+			var turbulent := 0.72 + 0.12*sin(bent.x*10.7+bent.y*7.8+radial*3.2) + 0.065*sin(bent.x*17.1-bent.y*13.4+azimuth) + 0.04*cos(bent.y*8.2-bent.x*3.3)
+			var opacity: float
+			if cloud:
+				var warped := radial * (1.0 + 0.15 * sin(azimuth * 3.0 + radial * 5.2) + 0.08 * sin(azimuth * 6.0 - radial * 4.7))
+				opacity = exp(-warped * warped * 3.7) * turbulent * (1.0 - smoothstep(0.59, 0.99, radial))
+			else:
+				var core := exp(-uv.x * uv.x * 21.0 - uv.y * uv.y * 13.8)
+				var halo := exp(-uv.x * uv.x * 5.2 - uv.y * uv.y * 3.0) * 0.29
+				opacity = (core + halo) * (1.0 - smoothstep(0.62, 1.0, radial))
+			bitmap.set_pixel(xx, yy, Color(1, 1, 1, clampf(opacity, 0.0, 1.0)))
+	return ImageTexture.create_from_image(bitmap)
+
+
+func _ground_flow(p: float, strength: float, radius: float, tint: Color, glint: Color, opening: float, mode: float) -> void:
+	_organic_floor.scale = Vector3(maxf(0.20, radius), 1.0, maxf(0.20, radius))
+	_organic_floor_mat.set_shader_parameter("phase", p)
+	_organic_floor_mat.set_shader_parameter("intensity", clampf(strength, 0.0, 1.0))
+	_organic_floor_mat.set_shader_parameter("tint", tint)
+	_organic_floor_mat.set_shader_parameter("glint", glint)
+	_organic_floor_mat.set_shader_parameter("opening", clampf(opening, 0.0, 1.0))
+	_organic_floor_mat.set_shader_parameter("flow_mode", mode)
+	_organic_floor.visible = strength > 0.015
+
+
+func _shield_veil(p: float, strength: float, radius: float, tint: Color, glint: Color, cohesion: float) -> void:
+	_organic_shell.scale = Vector3(radius, 0.80, radius)
+	_organic_shell_mat.set_shader_parameter("phase", p)
+	_organic_shell_mat.set_shader_parameter("intensity", clampf(strength, 0.0, 1.0))
+	_organic_shell_mat.set_shader_parameter("tint", tint)
+	_organic_shell_mat.set_shader_parameter("glint", glint)
+	_organic_shell_mat.set_shader_parameter("cohesion", cohesion)
+	_organic_shell.visible = strength > 0.025
+
+
+func _contact_light(phase: float, radius: float, tint: Color, peak_strength: float) -> void:
+	# A finite luminous peak lights the local floor/clothing. No global exposure
+	# change and never the full duration of an effect.
+	var peak := exp(-pow((phase - 0.48) / 0.145, 2.0)) * peak_strength
+	if peak < 0.045:
+		return
+	_organic_light.light_color = tint
+	_organic_light.omni_range = 1.25 + radius * 1.15
+	_organic_light.light_energy = peak * 0.85
+	_organic_light.show()
+	_organic_flash.position = Vector3(0, 0.09, 0)
+	_organic_flash.scale = Vector3.ONE * (radius * (0.46 + peak * 0.68))
+	_organic_flash_mat.albedo_color = _ink(tint.lerp(Color.WHITE, 0.45), peak * 0.33)
+	_organic_flash.show()
+
+
+func _seed(i: int, channel: float) -> float:
+	return fposmod(sin(float(i + 1) * 37.71 + channel * 79.93) * 43758.5453, 1.0)
+
+
+func _organic_particles(profile: int, p: float, strength: float, radius: float, tint: Color, glint: Color, height: float, count: int, clouds: int) -> void:
+	_particles_for(_mist, profile, p, strength, radius, tint, glint, height, mini(clouds, MIST_LIMIT), true)
+	_particles_for(_sparks, profile, p, strength, radius, tint, glint, height, mini(count, SPARK_LIMIT), false)
+
+
+func _particles_for(batch: MultiMeshInstance3D, profile: int, p: float, strength: float, radius: float, tint: Color, glint: Color, height: float, count: int, cloud: bool) -> void:
+	var multi := batch.multimesh
+	multi.visible_instance_count = count
+	batch.visible = count > 0 and strength > 0.02
+	if not batch.visible:
+		return
+	for i in range(count):
+		# Stable seeds make scrubbing/replay reproducible; different ages, radii
+		# and pitches avoid the old chain of equally spaced rotating diamonds.
+		var seed := i + (23 if cloud else 0)
+		var s := _seed(seed, 0.0)
+		var t := _seed(seed, 1.0)
+		var u := _seed(seed, 2.0)
+		var age := fposmod(s + p * (0.79 + 0.27 * t), 1.0)
+		var a := TAU * t + (p * TAU * (0.34 + 0.42 * u) if profile != Motion.SUSPEND else 0.0)
+		var dist := radius * (0.73 + s * 0.40)
+		var y := 0.16 + height * u
+		var life := sin(PI * age)
+		match profile:
+			Motion.GATHER:
+				dist = radius * lerpf(1.12 + 0.18 * t, 0.58, age)
+				y = 0.10 + height * age * (0.45 + 0.55 * u)
+			Motion.BURST:
+				age = clampf((p - s * 0.16) / 0.84, 0.0, 1.0)
+				dist = radius * (0.40 + _smooth(age) * (0.68 + t * 0.31))
+				y = 0.08 + height * (0.15 + 0.85 * u) * sin(PI * pow(age, 0.70))
+				life = pow(maxf(0.0, sin(PI * age)), 0.63)
+			Motion.ASCEND:
+				y = 0.08 + height * age
+				dist = radius * (0.76 + 0.12 * sin(age * TAU + t * 5.0) + u * 0.18)
+			Motion.SUSPEND:
+				dist = radius * (0.82 + s * 0.25)
+				life = 0.66 + 0.23 * sin(TAU * p + s * 6.0)
+			Motion.SHELL:
+				y = 0.30 + height * u
+				dist = radius * (0.80 + 0.16 * sin(PI * u))
+			_:
+				y = 0.19 + height * fposmod(age * 0.65 + u * 0.38, 1.0)
+		# Smoke and embers use different scales and opacity, and keep most
+		# coverage around the outer half of the silhouette, not across the face.
+		if cloud:
+			dist = maxf(dist, radius * 0.66)
+			y = minf(y, 0.20 + height * 0.69)
+		var size := ((0.36 + 0.32 * u) if cloud else (0.065 + 0.072 * u)) * (0.64 + 0.36 * life)
+		var opacity := strength * life * (0.14 + 0.07 * t if cloud else 0.53 + 0.33 * t)
+		var particle_color := tint.lerp(glint, t * (0.32 if cloud else 0.72))
+		particle_color.a = clampf(opacity, 0.0, 1.0)
+		var local_position := _radial(a + 0.16 * sin(age * TAU * 1.3 + u * 2.0), dist, y)
+		var basis := Basis.from_scale(Vector3(size, size * (0.85 + u * 0.88), size))
+		multi.set_instance_transform(i, Transform3D(basis, local_position))
+		multi.set_instance_color(i, particle_color)
+
+
+func _filament_point(t: float, seed: float, start: float, sweep: float, r0: float, r1: float, h0: float, h1: float, bend: float) -> Vector3:
+	var bulb := sin(PI * t)
+	var angle := start + sweep * t + 0.12 * sin(t * TAU * 1.7 + seed * 2.0) * bulb
+	var radius := lerpf(r0, r1, t) + (0.057 * sin(t * TAU * 1.4 + seed) + 0.018 * sin(t * TAU * 2.7 + seed * 1.8)) * bulb
+	var h := lerpf(h0, h1, t) + bend * bulb + sin(t * TAU * 1.1 + seed) * 0.023 * bulb
+	return _radial(angle, maxf(0.05, radius), h)
+
+
+func _energy_filament(start: float, sweep: float, r0: float, r1: float, h0: float, h1: float, bend: float, width: float, tint: Color, glint: Color, opacity: float, seed: float) -> void:
+	# Smooth, tapered 3D ribbon with a transparent halo on each edge. Its
+	# radius, pitch, width and density vary continuously along the path.
+	if opacity < 0.014:
+		return
+	var count := 28
+	var previous := PackedVector3Array()
+	var previous_colors := PackedColorArray()
+	var last_side := Vector3.ZERO
+	var camera_normal := Vector3(0.45, 0.68, 0.57).normalized()
+	var camera := get_viewport().get_camera_3d()
+	if is_instance_valid(camera):
+		camera_normal = (global_transform.basis.inverse() * camera.global_transform.basis.z).normalized()
+	for i in range(count + 1):
+		var t := float(i) / float(count)
+		var p := _filament_point(t, seed, start, sweep, r0, r1, h0, h1, bend)
+		var tangent := _filament_point(minf(1.0, t + 0.025), seed, start, sweep, r0, r1, h0, h1, bend) - _filament_point(maxf(0.0, t - 0.025), seed, start, sweep, r0, r1, h0, h1, bend)
+		var normal := Vector3.UP if maxf(h0, h1) + absf(bend) < 0.35 else camera_normal
+		var side := tangent.cross(normal).normalized()
+		if side.length_squared() < 0.01:
+			side = last_side if last_side.length_squared() > 0.01 else tangent.cross(Vector3.BACK).normalized()
+		if i > 0:
+			if side.dot(last_side) < 0.0:
+				side = -side
+			side = last_side.lerp(side, 0.58).normalized()
+		last_side = side
+		var end_fade := pow(maxf(0.0, sin(PI * t)), 0.55)
+		var density := opacity * end_fade * (0.60 + 0.40 * (0.5 + 0.5 * sin(t * TAU * 2.3 + seed * 3.4)))
+		var w := width * (0.12 + 0.88 * end_fade) * (0.84 + 0.16 * sin(t * TAU * 1.2 + seed))
+		var points := PackedVector3Array([p - side * w, p - side * w * 0.42, p - side * w * 0.13, p, p + side * w * 0.13, p + side * w * 0.42, p + side * w])
+		var colors := PackedColorArray([_ink(tint, 0.0), _ink(tint, density * 0.20), _ink(tint.lerp(glint, 0.48), density * 0.59), _ink(tint.lerp(glint, 0.88), density * 0.96), _ink(tint.lerp(glint, 0.48), density * 0.59), _ink(tint, density * 0.20), _ink(tint, 0.0)])
+		if i > 0:
+			for lane in range(6):
+				_quad_gradient(previous[lane], previous[lane + 1], points[lane + 1], points[lane], previous_colors[lane], previous_colors[lane + 1], colors[lane + 1], colors[lane])
+		previous = points
+		previous_colors = colors
+
+
+func _quad_gradient(a: Vector3, b: Vector3, c: Vector3, d: Vector3, ca: Color, cb: Color, cc: Color, cd: Color) -> void:
+	_vertex(a, ca); _vertex(b, cb); _vertex(c, cc)
+	_vertex(a, ca); _vertex(c, cc); _vertex(d, cd)
+
+
+func _vertex(point: Vector3, color: Color) -> void:
+	_mesh.surface_set_color(color)
+	_mesh.surface_add_vertex(point)
+
+func _update_lunar_glow(p: float) -> void:
+	var opacity := minf(smoothstep(0.0, 0.13, p), 1.0 - smoothstep(0.83, 1.0, p))
+	var burst := exp(-pow((p - 0.60) / 0.055, 2.0))
+	var charge := smoothstep(0.08, 0.54, p)
+	var wave := smoothstep(0.59, 0.95, p)
+	_lunar_floor.show()
+	_lunar_floor_mat.set_shader_parameter("phase", p)
+	_lunar_floor_mat.set_shader_parameter("opacity", opacity)
+	# The single diffuse flare catches the lower body and terrain, not the face.
+	_lunar_flare.position = Vector3(0, 0.34, -0.12)
+	_lunar_flare.scale = Vector3.ONE * (0.36 + 1.32 * burst)
+	_lunar_flare_mat.albedo_color = Color(1, 0.80, 0.48, opacity * (0.13 * charge + 0.39 * burst))
+	_lunar_flare.visible = charge > 0.03
+	_lunar_mote_mat.albedo_color = Color(0.58, 0.67, 1.0, opacity * 0.61)
+	for i in range(_lunar_motes.size()):
+		var seed := _seed(i, 0.0)
+		var jitter := _seed(i, 1.0)
+		var age := fposmod(seed + p * (0.56 + 0.34 * jitter), 1.0)
+		var angle := TAU * jitter + p * (1.7 + 2.5 * _seed(i, 2.0))
+		var life := sin(PI * age)
+		var r := lerpf(1.88, 0.77 + 0.26 * seed, charge) + wave * (1.08 + 0.80 * _seed(i, 3.0))
+		var h := 0.12 + 1.55 * age * (0.63 + 0.37 * _seed(i, 4.0))
+		h += wave * (0.60 * life - 0.37 * age)
+		var node := _lunar_motes[i]
+		node.position = _radial(angle + 0.25 * sin(age * TAU), r, h)
+		node.scale = Vector3.ONE * ((0.038 + 0.086 * jitter + 0.027 * burst) * (0.23 + 0.77 * life))
+		node.show()
+
+
+# Original three-act invocation, locked to the supplied 7.2-second clip.
+# The visual arc is an inward draw, a single luminous release, and drifting ash.
+# No permanent sigil, rigid crown, or across-the-face strobe is required.
+func _lunar_skill(p: float) -> void:
+	var alpha := minf(smoothstep(0.0, 0.13, p), 1.0 - smoothstep(0.83, 1.0, p))
+	var charge := smoothstep(0.08, 0.54, p)
+	var burst := exp(-pow((p - 0.60) / 0.065, 2.0))
+	var wave := smoothstep(0.56, 0.94, p)
+	var dusk := Color("8864ed")
+	var moon := Color("d9e9ff")
+	var amber := Color("f8ce83")
+	var opening := 1.0 - wave
+	for i in range(4):
+		var a := TAU * _seed(i, 7.0) + p * 2.10
+		var r0 := lerpf(1.80, 1.13, charge) + wave * (0.58 + _seed(i, 1.0) * 0.42)
+		var r1 := lerpf(0.97, 0.72 + 0.15 * _seed(i, 2.0), charge) + wave * (0.82 + _seed(i, 3.0) * 0.65)
+		var h0 := 0.07 + 0.08 * _seed(i, 5.0)
+		var h1 := 0.40 + charge * (0.54 + 0.34 * _seed(i, 6.0)) - wave * 0.37
+		var tint := dusk if i % 3 != 0 else amber
+		_energy_filament(a, 0.76 + _seed(i, 4.0) * 1.42, r0, r1, h0, h1, 0.11 + 0.34 * charge * opening, 0.055 + 0.054 * charge, tint, moon, maxf(0.018, alpha * opening * (0.61 + 0.20 * charge)), float(i) + 16.0)
+	if p < 0.57:
+		_organic_particles(Motion.GATHER, p, alpha * (0.45 + 0.45 * charge), 1.48 - 0.39 * charge, dusk, moon, 1.04, 18, 11)
+	else:
+		var release := clampf((p - 0.56) / 0.43, 0.0, 1.0)
+		_organic_particles(Motion.BURST, release, alpha * (0.72 + 0.25 * burst), 1.82 + 0.74 * wave, dusk, moon, 1.42, 32, 13)
+	# Broad, curved, asymmetric pulses rather than concentric geometric loops.
+	if burst > 0.04 or wave > 0.01:
+		for i in range(6):
+			var seed := _seed(i, 9.0)
+			var angle := TAU * _seed(i, 3.0) + wave * 0.66
+			var fade := alpha * (0.45 * burst + 0.72 * pow(maxf(0.0, 1.0 - wave), 1.6))
+			var r0 := 0.55 + wave * (1.13 + 0.31 * seed)
+			var r1 := 1.35 + wave * (1.48 + 0.39 * _seed(i, 5.0))
+			_energy_filament(angle, (0.46 + 0.72 * seed) * (1.0 if i % 2 == 0 else -1.0), r0, r1, 0.35 + 0.67 * burst * seed, 0.08 + 0.28 * burst * seed, 0.16 + 0.26 * burst, 0.055 + 0.08 * burst, dusk if i % 2 == 0 else amber, moon, fade, float(i) + 20.0)
 
 
 func _soul(strength: float, p: float, gathering: bool) -> void:
-	var wave := p * TAU
-	var ground := Vector3(0, FLOOR_Y, 0)
-	var radius := 0.74 + 0.09 * strength
-	var alpha := 0.55 + 0.26 * strength
-	_floor_glyph(radius, wave / 6.0, GOLD, alpha)
-	_ring(ground, radius * 0.68, 0.017, _ink(OCHRE, alpha * 0.85))
-	for i in range(6):
-		var angle := TAU * float(i) / 6.0 + wave / 6.0
-		var center := _radial(angle, radius * 0.83, FLOOR_Y + 0.003)
-		_ground_diamond(center, angle, 0.058, _ink(IVORY, alpha))
-	for i in range(18):
-		var f := fposmod(float(i) / 18.0 + p * (0.74 if gathering else 1.0), 1.0)
-		var angle := float(i) * 2.399963 + wave * (0.4 if gathering else 1.0)
-		var distance := lerpf(1.08, 0.50, f) if gathering else 0.68 + 0.12 * sin(angle + wave)
-		var height := 0.10 + f * 1.35
-		var life := sin(PI * f)
-		var tint := IVORY if i % 4 == 0 else GOLD
-		_crystal(_radial(angle, distance, height), 0.020 + 0.012 * strength * life, _ink(tint, alpha * life), 1.8)
-	# Opposed ribbons remain sparse, preserving the face and garment detail.
-	for side in [-1.0, 1.0]:
-		var center_y: float = 0.88 + float(side) * 0.20
-		_arc(Vector3(0, center_y, 0), Vector3.RIGHT, Vector3.BACK, 0.71, 0.021, sin(wave) * side * 0.38 + side * PI, PI * 0.64, _ink(GOLD, 0.63 * strength), 14)
+	var radius := 0.87
+	var intensity := 0.39 + 0.52 * strength
+	_ground_flow(p, intensity, radius, GOLD, IVORY, 0.37 - 0.25 * strength, 0.0)
+	_organic_particles(Motion.GATHER if gathering else Motion.ASCEND, p, intensity, radius, GOLD, IVORY, 1.28, 28, 11)
+	for i in range(3):
+		var a := _seed(i, 1.0) * TAU + p * 1.4
+		_energy_filament(a, 0.82 + 0.78 * _seed(i, 0.0), radius * 1.12, radius * 0.62, 0.13, 0.60 + 0.44 * _seed(i, 3.0), 0.27, 0.088, GOLD, IVORY, intensity * 0.78, float(i) + 0.4)
 
 
 func _release(p: float) -> void:
-	var strength := 1.0 - _smooth(p)
-	var radius := lerpf(0.43, 1.31, _smooth(p))
-	var ground := Vector3(0, FLOOR_Y, 0)
-	# A small gilded medallion reads against both bright and dark terrain.
-	# Its interior stays open; the dimensional edge survives pixel sampling.
-	_etched_ring(ground, radius, 0.048, GOLD, IVORY, strength)
-	_etched_ring(ground + Vector3.UP * 0.008, radius * 0.78, 0.030, OCHRE, GOLD, 0.82 * strength)
-	for i in range(6):
-		var a := TAU * float(i) / 6.0
-		_etched_arc(ground + Vector3.UP * 0.012, radius * 0.90, 0.072, a - 0.21, 0.42, GOLD, IVORY, 0.86 * strength, 7)
-		var mark := _radial(a, radius, FLOOR_Y + 0.018)
-		_ground_diamond(mark, a, 0.072, _ink(INK, 0.91 * strength))
-		_ground_diamond(mark + Vector3.UP * 0.006, a, 0.050, _ink(IVORY, 0.98 * strength))
-	for i in range(12):
-		var angle := TAU * float(i) / 12.0 + 0.10
-		var start := _radial(angle, maxf(0.27, radius - 0.17 - 0.07 * strength), FLOOR_Y + 0.006)
-		var finish := _radial(angle, radius, FLOOR_Y + 0.006)
-		_ribbon(start, finish, 0.041, Vector3.UP, _ink(INK, 0.78 * strength))
-		_ribbon(start, finish, 0.024, Vector3.UP, _ink(GOLD, 0.95 * strength))
-	for i in range(16):
-		var angle := float(i) * 2.399963
-		var r := 0.57 + _smooth(p) * (0.62 + 0.13 * sin(float(i)))
-		var h := 0.30 + 0.52 * (0.5 + 0.5 * sin(float(i) * 2.7)) + sin(PI * p) * 0.30
-		var size := (0.039 + 0.012 * float(i % 3)) * maxf(0.30, strength)
-		_crystal(_radial(angle, r, h), size, _ink(IVORY if i % 3 == 0 else GOLD, 0.91 * strength), 1.7 + float(i % 2) * 0.6)
+	var progress := _smooth(p)
+	var strength := 1.0 - progress
+	var radius := lerpf(0.62, 1.43, progress)
+	_ground_flow(p, strength, radius, GOLD, IVORY, progress, 1.0)
+	_contact_light(p, radius, GOLD, 0.73)
+	_organic_particles(Motion.BURST, p, strength, 1.32, GOLD, IVORY, 1.20, 33, 15)
+	for i in range(5):
+		var a := TAU * _seed(i, 2.0) + 0.28 * progress
+		_energy_filament(a, 0.55 + 0.9 * _seed(i, 5.0), radius * 0.39, radius * (0.97 + 0.14 * _seed(i, 4.0)), 0.12, 0.07 + 0.26 * _seed(i, 1.0) * strength, 0.35 * strength * _seed(i, 3.0), 0.064 + 0.072 * strength, GOLD, IVORY, maxf(0.015, strength * 0.84), float(i) + 2.3)
 
 
 func _seal_bloom(p: float) -> void:
-	var open := _smooth(p)
-	var strength := pow(maxf(0.0,sin(PI*p)),0.72)
-	var radius := 0.55 + 0.76 * open
-	var vivid=Color("ad7fff")
-	var gleam=Color("e4cbff")
-	var core=Color("fff2ff")
-	_floor_glyph(radius, 0.28 * p, vivid, 0.86 * strength)
-	var center := Vector3(0, FLOOR_Y + 0.005, 0)
-	# The larger seal uses eight angular facets instead of the echo's circular
-	# gold medallion. The empty middle and selective raised tips keep it airy.
-	_etched_ring(center, radius * 1.17, 0.069, vivid, gleam, 0.90 * strength)
-	_etched_ring(center + Vector3.UP * 0.010, radius * 0.86, 0.039, VIOLET, gleam, 0.96 * strength)
-	_etched_ring(center + Vector3.UP * 0.016, radius * 0.37, 0.045, LILAC, core, 0.77 * strength)
-	# The high-intensity seal has an angular luminous core, unlike the shield's cage.
-	for i in range(4):
-		var a=TAU*float(i)/4.0+PI*0.25
-		_ground_diamond(_radial(a,radius*0.29,FLOOR_Y+0.010),a,0.20,_ink(core,0.54*strength))
-	for i in range(8):
-		var angle := TAU * float(i) / 8.0
-		var petal := _radial(angle, radius * 0.68, FLOOR_Y + 0.007)
-		var facet := 0.16 + 0.05 * open
-		_ground_diamond(petal, angle, facet, _ink(INK, 0.84 * strength))
-		_ground_diamond(petal + Vector3.UP * 0.004, angle, facet * 0.76, _ink(LILAC, 0.94 * strength))
-		_ground_diamond(petal + Vector3.UP * 0.008, angle, facet * 0.34, _ink(core, 0.93 * strength))
-		_etched_arc(center + Vector3.UP * 0.013, radius * 1.04, 0.064, angle - 0.19, 0.38, vivid, gleam, 0.88 * strength, 6)
-		_arc(center + Vector3.UP * 0.002, Vector3.RIGHT, Vector3.BACK, radius * 0.46, 0.013, angle - 0.19, 0.38, _ink(VIOLET, 0.9 * strength), 6)
-		_crystal(_radial(angle + p * 0.18, radius * (0.78 + 0.10 * p), 0.20 + 0.70 * open), 0.040, _ink(LILAC, 0.82 * strength), 2.0)
-		if i%2==0:
-			var glyph_top=_radial(angle,radius*1.03,0.35+0.55*open)
-			var glyph_base=_radial(angle,radius*1.03,FLOOR_Y+0.012)
-			_ribbon(glyph_base,glyph_top,0.022,Vector3.RIGHT,_ink(VIOLET,0.55*strength))
-			_crystal(glyph_top,0.048,_ink(LILAC,0.88*strength),1.7)
+	var opening := _smooth(p)
+	var strength := maxf(0.021, pow(maxf(0.0, sin(PI * p)), 0.72))
+	var vivid := Color("ab78f7")
+	var gleam := Color("edd5ff")
+	var radius := 0.60 + 0.78 * opening
+	_ground_flow(p, strength, radius, vivid, gleam, opening, 1.0)
+	_contact_light(p, radius, vivid, 0.90)
+	_organic_particles(Motion.BURST, p, strength, 1.47, vivid, gleam, 1.48, 38, 16)
+	for i in range(6):
+		var seed := _seed(i, 3.0)
+		var a := TAU * _seed(i, 5.0) + p * 0.85
+		_energy_filament(a, 0.52 + 0.93 * seed, radius * 0.34, radius * (0.83 + 0.23 * seed), 0.10 + 0.23 * _seed(i, 4.0), 0.12 + strength * 0.48 * _seed(i, 1.0), 0.20 + 0.48 * strength * seed, 0.09 + 0.052 * strength, vivid, gleam, strength * 0.88, float(i) + 3.0)
 
 
-func _shield(strength: float, p: float, charges: int, dissolving: bool,recharging:bool=false) -> void:
-	var alpha := clampf(0.94 * strength, 0.06, 0.94)
-	var radius := 0.90 + 0.09 * (1.0 - strength)
-	var ground := Vector3(0, FLOOR_Y, 0)
-	var base_tint=Color("b9eea0") if recharging else CYAN
-	var inner_tint=Color("72b98a") if recharging else TEAL
-	var bright_tint=Color("e0ffd2") if recharging else ICE
-	if charges>=2:_etched_ring(ground, radius, 0.040, base_tint, bright_tint, alpha * 0.93)
-	else:
-		for i in range(4 if charges==1 else 2):
-			var count=4 if charges==1 else 2
-			var start=TAU*float(i)/float(count)+0.18
-			_etched_arc(ground, radius, 0.040, start, TAU/float(count)*0.71, base_tint if charges==1 or recharging else INDIGO, bright_tint, alpha*0.89, 12)
-	_etched_ring(ground + Vector3.UP * 0.009, radius * 0.83, 0.022, inner_tint, base_tint, alpha * 0.84)
-	# Open faceted shell. The spaces between lines preserve the silhouette.
-	var rotation := p * TAU * 0.25
-	for i in range(8):
-		if charges==1 and i%4==1:continue
-		if charges==0 and i%4!=0:continue
-		var angle := TAU * float(i) / 8.0 + rotation
-		var next := angle + TAU / 8.0
-		var middle := (angle + next) * 0.5
-		var low := _radial(angle, radius * 0.86, 0.27)
-		var equator := _radial(middle, radius, 0.86)
-		var high := _radial(next, radius * 0.74, 1.51)
-		var surface_normal := _radial(middle, 1.0, 0.0)
-		if dissolving:
-			low.y += 0.12 * p
-			high.y -= 0.19 * p
-		var shell=base_tint if charges>=2 or recharging else base_tint.lerp(inner_tint,0.34) if charges==1 else INDIGO
-		# Narrow, softly tinted facets and the thicker luminous seams give the
-		# open shell dimensionality; the figure remains visible through it.
-		var facet_in := _radial(middle, radius * 0.84, 0.55)
-		if charges > 0 and not dissolving:
-			_triangle(low, equator, facet_in, _ink(shell, alpha * 0.09))
-			_triangle(facet_in, equator, high, _ink(shell, alpha * 0.07))
-		_ribbon(low, equator, 0.043, surface_normal, _ink(INK, alpha * 0.65))
-		_ribbon(equator, high, 0.043, surface_normal, _ink(INK, alpha * 0.65))
-		_ribbon(low, equator, 0.026, surface_normal, _ink(shell, alpha * 0.90))
-		_ribbon(equator, high, 0.026, surface_normal, _ink(shell, alpha * 0.90))
-		_arc(Vector3(0, 0.86, 0), Vector3.RIGHT, Vector3.BACK, radius, 0.018, angle + 0.05, 0.36, _ink(bright_tint, alpha * 0.75), 5)
-		if i % 2 == 0:
-			_crystal(equator, 0.027, _ink(bright_tint, alpha * 0.88), 1.4)
-	# Two discrete, stable pips read at a glance. Empty pips are hollow.
+func _shield(strength: float, p: float, charges: int, dissolving: bool, recharging: bool = false) -> void:
+	var a := clampf(strength * 0.90, 0.05, 0.90)
+	var radius := 0.92 + 0.10 * (1.0 - strength)
+	var base_tint := Color("b9eea0") if recharging else CYAN if charges > 0 else INDIGO
+	var bright_tint := Color("e0ffd2") if recharging else ICE if charges > 0 else LILAC
+	var cohesion := float(charges) / 2.0
+	var shell_strength := a * (0.38 + 0.62 * cohesion)
+	if dissolving:
+		shell_strength *= 0.58 + 0.42 * (1.0 - p)
+	_ground_flow(p, shell_strength * 0.95, radius, base_tint, bright_tint, 0.57, 2.0)
+	_shield_veil(p, shell_strength, radius, base_tint, bright_tint, cohesion)
+	_organic_particles(Motion.SHELL, p, shell_strength, radius, base_tint, bright_tint, 0.91, 18 if charges > 0 else 7, 8 if charges > 0 else 3)
+	# The surface has a few curved specular currents, not a cage of edges.
+	for i in range(3 if charges >= 2 else 2 if charges == 1 else 1):
+		var angle := TAU * _seed(i, 1.0) + p * 0.75
+		_energy_filament(angle, 0.88 + 0.76 * _seed(i, 2.0), radius * 0.95, radius * 0.81, 0.27 + 0.11 * _seed(i, 0.0), 0.93 + 0.37 * _seed(i, 3.0), 0.19, 0.075, base_tint, bright_tint, maxf(0.015, shell_strength * 0.62), float(i) + 6.0)
+	# Preserve two stable, independently readable charges as small floor pips.
 	for i in range(2):
 		var angle := -PI * 0.25 + float(i) * PI * 0.50
-		var pip := _radial(angle, radius * 1.16, 0.10)
-		var filled := i < charges
-		var base := Vector3(pip.x, FLOOR_Y + 0.016, pip.z)
-		_ground_diamond(base, angle, 0.124, _ink(INK, 0.92 * alpha))
-		_ground_diamond(base + Vector3.UP * 0.004, angle, 0.095, _ink(base_tint, 0.81 * alpha))
-		_ground_diamond(base + Vector3.UP * 0.008, angle, 0.061, _ink(bright_tint if filled else INK, 0.92 * alpha))
+		var point := _radial(angle, radius * 1.13, FLOOR_Y + 0.028)
+		_charge_pip(point, 0.082, bright_tint if i < charges else base_tint, maxf(0.34, a), i < charges)
+
+
+func _charge_pip(center: Vector3, radius: float, tint: Color, alpha: float, filled: bool) -> void:
+	# A deliberate small status symbol, not part of the energy geometry.
+	for i in range(24):
+		var a := TAU * float(i) / 24.0
+		var b := TAU * float(i + 1) / 24.0
+		var d1 := Vector3(cos(a), 0, sin(a))
+		var d2 := Vector3(cos(b), 0, sin(b))
+		var outer1 := center + d1 * radius * 1.55
+		var outer2 := center + d2 * radius * 1.55
+		var middle1 := center + d1 * radius * 0.75
+		var middle2 := center + d2 * radius * 0.75
+		var inner1 := center + d1 * radius * 0.40
+		var inner2 := center + d2 * radius * 0.40
+		var clear_color := _ink(tint, 0.0)
+		var edge_color := _ink(tint, alpha * 0.88)
+		_quad_gradient(middle1, outer1, outer2, middle2, edge_color, clear_color, clear_color, edge_color)
+		_quad_gradient(inner1, middle1, middle2, inner2, _ink(tint, alpha if filled else 0.0), edge_color, edge_color, _ink(tint, alpha if filled else 0.0))
 		if filled:
-			_crystal(pip + Vector3.UP * (0.035 + 0.018 * sin(TAU * p + float(i))), 0.073, _ink(bright_tint, minf(1.0, alpha + 0.17)), 1.6)
-		else:
-			_hollow_crystal(pip, 0.065, _ink(CYAN, maxf(0.32, alpha * 0.72)))
+			_triangle(center, inner1, inner2, _ink(tint.lerp(Color.WHITE, 0.45), alpha))
 
 
 func _guard_ripple(p: float, tint: Color) -> void:
-	var open := _smooth(p)
-	var falloff := 1.0 - open
-	var radius := 0.81 + 0.40 * open
-	_ring(Vector3(0, 0.80, 0), radius, 0.027, _ink(tint, 0.90 * falloff))
-	for i in range(12):
-		var angle := TAU * float(i) / 12.0 + 0.06
-		_crystal(_radial(angle, radius, 0.80 + 0.16 * sin(float(i)) + 0.14 * open), 0.028 * maxf(0.30, falloff), _ink(ICE, 0.83 * falloff), 1.5)
-
-func _guard_confirmation_flash(p:float)->void:
-	if p>=0.56:return
-	var f=1.0-_smooth(p/0.56)
-	var radius=0.91+0.20*(p/0.56)
-	_ring(Vector3(0,0.86,0),radius,0.038,_ink(ICE,0.94*f))
-	for i in range(6):
-		var angle=TAU*float(i)/6.0
-		_crystal(_radial(angle,radius,0.82),0.040*_smooth(f),_ink(ICE,0.90*f),1.8)
-
-func _time_exit_flash(p:float,frozen:bool)->void:
-	# A brief, localized release pulse; unlike a screen strobe, it leaves
-	# the character's colors and the HUD readable.
-	if p>=0.68 and p<0.97:
-		var close=clampf((p-0.68)/0.29,0.0,1.0)
-		var fade=sin(PI*close)
-		_ring(Vector3(0,FLOOR_Y+0.018,0),lerpf(0.89,0.34,close),0.027,_ink(IVORY if frozen else ICE,0.80*fade))
-		for i in range(6):
-			var angle=TAU*float(i)/6.0
-			_crystal(_radial(angle,0.92+0.33*close,0.10+0.22*close),0.025*(1.0-close),_ink(LILAC if frozen else ICE,0.66*fade),1.6)
-		return
-	if p<=0.08 or p>=0.66:return
-	var t=clampf((p-0.08)/0.58,0.0,1.0)
-	var amp=pow(sin(PI*t),0.62)
-	var tint=LILAC if frozen else ICE
-	var radius=0.67+0.60*_smooth(t)
-	_ring(Vector3(0,FLOOR_Y+0.016,0),radius,0.048 if frozen else 0.031,_ink(tint,0.94*amp))
-	for i in range(8 if frozen else 6):
-		var angle=TAU*float(i)/float(8 if frozen else 6)
-		_crystal(_radial(angle,radius,0.16+0.40*t),0.042*amp,_ink(tint,0.90*amp),1.8)
-
-
-func _time(strength: float, p: float, expansion: float, frozen: bool = false,opacity_scale:float=1.0) -> void:
-	var radius := 0.88 + expansion
-	var alpha := clampf(strength * 0.90, 0.0, 0.90)*clampf(opacity_scale,0.0,1.0)
-	var center := Vector3(0, FLOOR_Y, 0)
-	var turn := 0.0 if frozen else p * TAU
-	var primary := LILAC if frozen else CYAN
-	var secondary := VIOLET if frozen else TEAL
-	var muted := INDIGO if frozen else Color("4a9f9e")
-	_etched_ring(center, radius + 0.16, 0.035, muted, primary, alpha * 0.80)
-	_etched_ring(center + Vector3.UP * 0.009, radius, 0.047, primary, PEARL, alpha)
-	_etched_ring(center + Vector3.UP * 0.014, radius * 0.73, 0.023, secondary, primary, alpha * 0.78)
-	for i in range(12):
-		var angle := TAU * float(i) / 12.0
-		var outer := _radial(angle, radius + 0.125, FLOOR_Y + 0.009)
-		var inner := _radial(angle, radius - (0.10 if i % 3 == 0 else 0.055), FLOOR_Y + 0.009)
-		_ribbon(inner, outer, 0.044 if i % 3 == 0 else 0.032, Vector3.UP, _ink(INK, alpha * 0.74))
-		_ribbon(inner, outer, 0.028 if i % 3 == 0 else 0.016, Vector3.UP, _ink(PEARL if i % 3 == 0 else primary, alpha * 0.96))
-		if i % 3 == 0:
-			_ground_diamond(_radial(angle, radius + 0.16, FLOOR_Y + 0.018), angle, 0.080, _ink(INK, alpha))
-			_ground_diamond(_radial(angle, radius + 0.16, FLOOR_Y + 0.022), angle, 0.055, _ink(primary, alpha))
+	var opening := _smooth(p)
+	var strength := 1.0 - opening
+	var radius := 0.82 + 0.40 * opening
+	_contact_light(p, radius, tint, 0.45)
+	_organic_particles(Motion.BURST, p, strength * 0.88, radius, tint, ICE, 1.13, 26, 11)
 	for i in range(3):
-		var angle := turn + float(i) * TAU / 3.0
-		_arc(center + Vector3.UP * 0.012, Vector3.RIGHT, Vector3.BACK, radius * 0.84, 0.028, angle, 0.48, _ink(PEARL, alpha * 0.90), 10)
-	# Short offset traces suggest a delayed magical field.
-	for k in range(3):
-		var phase_offset := turn + float(k) * 0.50
-		var r := 0.72 + float(k) * 0.12 + expansion * 0.40
-		for j in range(2):
-			var angle := phase_offset + float(j) * PI
-			_arc(Vector3(0, 0.65 + float(k) * 0.21, 0), Vector3.RIGHT, Vector3.BACK, r, 0.016, angle, 0.65, _ink(primary, alpha * (0.53 - float(k) * 0.08)), 10)
-	for i in range(10):
-		var angle := turn * -1.0 + float(i) * TAU / 10.0
-		var r := radius * (0.88 + 0.06 * sin(turn + float(i)))
-		var height := 0.40 + 0.52 * (0.5 + 0.5 * sin(turn + float(i) * 1.43))
-		_crystal(_radial(angle, r, height), 0.025, _ink(primary, alpha * 0.78), 2.0)
-	if frozen:
-		# Four fixed temporal anchors make the violet suspended field distinct.
-		for i in range(4):
-			var angle := TAU * float(i) / 4.0 + PI * 0.25
-			var base := _radial(angle, radius * 1.02, FLOOR_Y + 0.016)
-			var tip := base + Vector3.UP * 0.52
-			var tangent := Vector3(-sin(angle), 0, cos(angle))
-			_ribbon(base, tip, 0.019, tangent, _ink(VIOLET, alpha * 0.56))
-			_crystal(tip, 0.054, _ink(LILAC, alpha * 0.95), 2.1)
-			_ground_diamond(base, angle, 0.10, _ink(LILAC, alpha * 0.72))
+		var angle := TAU * _seed(i, 3.0) + 0.12 * p
+		_energy_filament(angle, 1.19 + _seed(i, 1.0) * 0.73, radius * 0.89, radius * 1.10, 0.36 + 0.43 * _seed(i, 2.0), 0.20 + 0.56 * _seed(i, 0.0), 0.20 * strength, 0.09, tint, ICE, strength, float(i) + 9.1)
+
+
+func _guard_confirmation_flash(p: float) -> void:
+	if p >= 0.56:
+		return
+	var f := 1.0 - _smooth(p / 0.56)
+	var radius := 0.91 + 0.20 * (p / 0.56)
+	for i in range(2):
+		_energy_filament(TAU * _seed(i, 1.0), 0.83 + 0.41 * _seed(i, 2.0), radius, radius * 1.09, 0.48, 0.72, 0.18, 0.095, CYAN, ICE, 0.76 * f, float(i) + 11.1)
+
+
+func _time_exit_flash(p: float, frozen: bool) -> void:
+	var amp := maxf(0.0, sin(PI * p))
+	var tint := LILAC if frozen else ICE
+	var radius := 0.70 + 0.70 * _smooth(p)
+	for i in range(3):
+		_energy_filament(TAU * _seed(i, 1.0) + p * 0.4, 0.51 + 0.90 * _seed(i, 2.0), radius * 0.69, radius * 1.15, 0.10, 0.18 + 0.41 * _seed(i, 3.0), 0.26 * amp, 0.07, tint, PEARL, amp * 0.64, float(i) + 13.0)
+
+
+func _time(strength: float, p: float, expansion: float, frozen: bool = false, opacity_scale: float = 1.0) -> void:
+	var radius := 0.99 + expansion
+	var alpha := clampf(strength * opacity_scale * 0.90, 0.0, 0.90)
+	var primary := VIOLET if frozen else CYAN
+	var secondary := LILAC if frozen else ICE
+	var turn := 0.0 if frozen else p * 1.28
+	_ground_flow(p, alpha, radius, primary, secondary, 0.60, 3.0 if frozen else 2.0)
+	_organic_particles(Motion.SUSPEND if frozen else Motion.DRIFT, p, alpha, radius, primary, secondary, 1.25, 28, 13)
+	# Moving cyan wakes indicate a slow field. The violet field has still,
+	# vertically suspended flickering currents and sparse motes instead.
+	for i in range(4):
+		var a := TAU * _seed(i, 1.0) + turn
+		var r0 := radius * (0.76 + 0.18 * _seed(i, 3.0))
+		var r1 := radius * (0.86 + 0.17 * _seed(i, 4.0))
+		var h0 := 0.20 + 0.24 * _seed(i, 5.0)
+		var h1 := 0.91 + 0.26 * _seed(i, 2.0) if frozen else 0.40 + 0.31 * _seed(i, 2.0)
+		_energy_filament(a, 0.30 + 0.48 * _seed(i, 0.0) if frozen else 0.92 + 0.81 * _seed(i, 0.0), r0, r1, h0, h1, 0.12 + 0.14 * _seed(i, 6.0), 0.080 if frozen else 0.11, primary, secondary, maxf(0.015, alpha * 0.80), float(i) + 14.1)
 
 
 func _reaction(p: float) -> void:
 	var alpha := 1.0 - _smooth(p)
-	var ring_radius := 0.56 + 0.64 * _smooth(p)
-	_ring(Vector3(0, FLOOR_Y, 0), ring_radius, 0.030, _ink(PEARL, maxf(0.08, alpha * 0.94)))
-	for i in range(10):
-		var angle := TAU * float(i) / 10.0
-		var distance := 0.50 + 0.56 * p
-		var center := _radial(angle, distance, 0.58 + 0.18 * cos(float(i) * 1.94))
-		_crystal(center, 0.025 + 0.018 * alpha, _ink(LILAC if i % 3 == 0 else PEARL, alpha * 0.88), 1.7)
-		_ribbon(_radial(angle, ring_radius - 0.10, FLOOR_Y + 0.005), _radial(angle, ring_radius, FLOOR_Y + 0.005), 0.021, Vector3.UP, _ink(VIOLET, alpha * 0.75))
-		if i % 2 == 0:
-			_ground_diamond(_radial(angle, ring_radius + 0.025, FLOOR_Y + 0.008), angle, 0.075 * maxf(0.32, alpha), _ink(PEARL, alpha * 0.82))
+	var radius := 0.57 + 0.63 * _smooth(p)
+	_ground_flow(p, alpha * 0.79, radius, VIOLET, PEARL, p, 1.0)
+	_contact_light(p, radius, LILAC, 0.32)
+	_organic_particles(Motion.BURST, p, alpha, radius, VIOLET, PEARL, 0.97, 25, 8)
+	for i in range(3):
+		_energy_filament(TAU * _seed(i, 1.0), 0.42 + 0.73 * _seed(i, 2.0), radius * 0.62, radius, 0.34 + _seed(i, 3.0) * 0.31, 0.11 + 0.28 * _seed(i, 4.0), 0.14 * alpha, 0.065, VIOLET, PEARL, maxf(0.015, alpha), float(i) + 12.0)
 
 
 func _fade(p: float, restoring: bool) -> void:
 	var intensity := _smooth(p) if restoring else 1.0 - _smooth(p)
 	var palette := GOLD if restoring else LILAC
 	var accent := IVORY if restoring else PEARL
-	var ground := Vector3(0, FLOOR_Y, 0)
-	_floor_glyph(0.68 + intensity * 0.20, p * 0.15, palette, 0.20 + intensity * 0.65)
-	_ring(ground + Vector3.UP * 0.003, 0.42 + 0.19 * intensity, 0.012, _ink(accent, 0.30 + intensity * 0.47))
-	for i in range(18):
-		var angle := float(i) * 2.399963 + p * 0.38
-		var stagger := float(i) / 18.0
-		var progress := fposmod(stagger + p, 1.0)
-		var height := 0.11 + (progress if restoring else 1.0 - progress) * (0.52 + intensity * 0.80)
-		var r := 0.48 + 0.38 * (1.0 - intensity) + 0.11 * sin(float(i))
-		_crystal(_radial(angle, r, height), 0.026, _ink(accent if i % 4 == 0 else palette, sin(PI * progress) * (0.22 + 0.68 * intensity)), 1.8)
+	var a := maxf(0.021, intensity)
+	var radius := 0.74 + 0.28 * (1.0 - intensity)
+	_ground_flow(p, a, radius, palette, accent, 0.22 if restoring else p, 0.0 if restoring else 1.0)
+	_organic_particles(Motion.GATHER if restoring else Motion.BURST, p, a, radius, palette, accent, 1.12, 24, 10)
+	for i in range(3):
+		_energy_filament(TAU * _seed(i, 3.0) + p * 0.85, 0.84 + _seed(i, 2.0), radius * (1.0 if restoring else 0.56), radius * (0.56 if restoring else 1.09), 0.12, 0.37 + 0.54 * _seed(i, 4.0), 0.18, 0.075, palette, accent, maxf(0.015, a * 0.77), float(i) + 17.0)
 
 
-func _floor_glyph(radius: float, rotation: float, tint: Color, alpha: float) -> void:
-	var center := Vector3(0, FLOOR_Y, 0)
-	_etched_ring(center, radius, 0.038, tint, tint.lerp(PEARL, 0.53), alpha)
-	for i in range(6):
-		var a := TAU * float(i) / 6.0 + rotation
-		_etched_arc(center + Vector3.UP * 0.010, radius + 0.07, 0.026, a + 0.12, 0.52, tint, tint.lerp(PEARL, 0.35), alpha * 0.84, 8)
-		var first := _radial(a - 0.27, radius * 0.79, FLOOR_Y + 0.006)
-		var crest := _radial(a, radius + 0.10, FLOOR_Y + 0.006)
-		var last := _radial(a + 0.27, radius * 0.79, FLOOR_Y + 0.006)
-		_ribbon(first, crest, 0.015, Vector3.UP, _ink(tint, alpha * 0.91))
-		_ribbon(crest, last, 0.015, Vector3.UP, _ink(tint, alpha * 0.91))
-
-
-## Layered inlays use a dark foil edge and a pale narrow bevel. Keeping
-## the outer radius unchanged makes the improvement purely illustrative.
-func _etched_ring(center: Vector3, radius: float, width: float, tint: Color, glint: Color, alpha: float) -> void:
-	_etched_arc(center, radius, width, 0.0, TAU, tint, glint, alpha, 48)
-
-
-func _etched_arc(center: Vector3, radius: float, width: float, start: float, sweep: float, tint: Color, glint: Color, alpha: float, steps: int) -> void:
-	_arc(center, Vector3.RIGHT, Vector3.BACK, radius, width + 0.029, start, sweep, _ink(INK.lerp(tint, 0.16), alpha * 0.86), steps)
-	_arc(center + Vector3.UP * 0.003, Vector3.RIGHT, Vector3.BACK, radius, width, start, sweep, _ink(tint, alpha), steps)
-	_arc(center + Vector3.UP * 0.006, Vector3.RIGHT, Vector3.BACK, radius - width * 0.19, maxf(0.010, width * 0.34), start, sweep, _ink(glint, alpha * 0.94), steps)
-
-
-func _ring(center: Vector3, radius: float, width: float, color: Color) -> void:
-	_arc(center, Vector3.RIGHT, Vector3.BACK, radius, width, 0.0, TAU, color, 48)
-
-
-func _arc(center: Vector3, u: Vector3, v: Vector3, radius: float, width: float, start: float, angle: float, tint: Color, steps: int) -> void:
-	if tint.a < 0.015:
-		return
-	var inner := maxf(0.005, radius - width * 0.5)
-	var outer := radius + width * 0.5
-	for i in range(steps):
-		var a := start + angle * float(i) / float(steps)
-		var b := start + angle * float(i + 1) / float(steps)
-		var first := u * cos(a) + v * sin(a)
-		var second := u * cos(b) + v * sin(b)
-		_quad(center + first * inner, center + first * outer, center + second * outer, center + second * inner, tint)
-
-
-func _ribbon(a: Vector3, b: Vector3, width: float, normal: Vector3, tint: Color) -> void:
-	if tint.a < 0.015 or a.distance_squared_to(b) < 0.000001:
-		return
-	var perpendicular := (b - a).cross(normal).normalized() * (width * 0.5)
-	if perpendicular.length_squared() < 0.00000001:
-		perpendicular = (b - a).cross(Vector3.RIGHT).normalized() * (width * 0.5)
-	_quad(a - perpendicular, a + perpendicular, b + perpendicular, b - perpendicular, tint)
-
-
-func _ground_diamond(center: Vector3, angle: float, size: float, tint: Color) -> void:
-	var radial := Vector3(cos(angle), 0, sin(angle))
-	var tangent := Vector3(-sin(angle), 0, cos(angle))
-	_quad(center + radial * size, center + tangent * size * 0.51, center - radial * size, center - tangent * size * 0.51, tint)
-
-
-func _crystal(center: Vector3, size: float, tint: Color, aspect: float) -> void:
-	if tint.a < 0.015:
-		return
-	var tip := center + Vector3.UP * size * aspect
-	var bottom := center - Vector3.UP * size * aspect
-	for i in range(4):
-		var a := TAU * float(i) / 4.0 + PI * 0.25
-		var b := a + TAU / 4.0
-		var first := center + Vector3(cos(a), 0, sin(a)) * size
-		var second := center + Vector3(cos(b), 0, sin(b)) * size
-		var face := tint.lerp(Color.WHITE, 0.15) if i % 2 == 0 else tint.darkened(0.14)
-		face.a = tint.a
-		_triangle(tip, first, second, face)
-		_triangle(bottom, second, first, _ink(tint.darkened(0.10), tint.a))
-
-
-func _hollow_crystal(center: Vector3, size: float, tint: Color) -> void:
-	var high := center + Vector3.UP * size * 1.55
-	var low := center - Vector3.UP * size * 1.55
-	for i in range(4):
-		var angle := TAU * float(i) / 4.0 + PI * 0.25
-		var corner := center + Vector3(cos(angle), 0, sin(angle)) * size
-		var normal := Vector3(cos(angle), 0, sin(angle))
-		var tangent := Vector3(-normal.z, 0, normal.x)
-		_ribbon(high, corner, 0.011, tangent, tint)
-		_ribbon(corner, low, 0.011, tangent, tint)
-
-
-func _quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, tint: Color) -> void:
-	_triangle(a, b, c, tint)
-	_triangle(a, c, d, tint)
 
 
 func _triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color) -> void:

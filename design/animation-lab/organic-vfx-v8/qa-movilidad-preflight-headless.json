@@ -1,0 +1,725 @@
+{
+  "native_frames": [],
+  "overrides": {},
+  "preferences_unchanged": true,
+  "records": [
+    {
+      "boost": {
+        "active_dust": 6,
+        "active_motes": 12,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "flying": true,
+        "height_m": 0.874666666666667,
+        "logical_clip": "style/boost",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_flight_boost",
+        "speed_m_s": 14.9999991059303,
+        "tier": 3,
+        "visible_blender_instances": {
+          "AetherMote": 12,
+          "CometMantle": 1,
+          "DustBillow": 6,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 3,
+          "ShockRing": 3
+        }
+      },
+      "class_id": 3,
+      "class_name": "Monje del Eclipse",
+      "glide": {
+        "active_dust": 2,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "flying": true,
+        "height_m": 1.14466666666666,
+        "logical_clip": "style/glide",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "monk_flight_glide",
+        "speed_m_s": 5.49999922513962,
+        "tier": 2,
+        "visible_blender_instances": {
+          "AetherMote": 6,
+          "DustBillow": 2,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 1
+        }
+      },
+      "idle": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "rest_after_landing": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "run": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "style/normal",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_run_normal",
+        "speed_m_s": 3.20001438260078,
+        "tier": 1,
+        "visible_blender_instances": {
+          "AetherMote": 1,
+          "DustBillow": 2,
+          "RunSlipstream": 1
+        }
+      },
+      "run_animation": {},
+      "sprint_animation": {}
+    },
+    {
+      "boost": {
+        "active_dust": 6,
+        "active_motes": 12,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "flying": true,
+        "height_m": 0.874666666666667,
+        "logical_clip": "style/boost",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_flight_boost",
+        "speed_m_s": 14.9999991059303,
+        "tier": 3,
+        "visible_blender_instances": {
+          "AetherMote": 12,
+          "CometMantle": 1,
+          "DustBillow": 6,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 3,
+          "ShockRing": 3
+        }
+      },
+      "class_id": 4,
+      "class_name": "Impulso",
+      "glide": {
+        "active_dust": 2,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "flying": true,
+        "height_m": 1.14466666666666,
+        "logical_clip": "style/glide",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "monk_flight_glide",
+        "speed_m_s": 5.49999922513962,
+        "tier": 2,
+        "visible_blender_instances": {
+          "AetherMote": 6,
+          "DustBillow": 2,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 1
+        }
+      },
+      "idle": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "rest_after_landing": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "run": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "style/normal",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_run_normal",
+        "speed_m_s": 3.20001438260078,
+        "tier": 1,
+        "visible_blender_instances": {
+          "AetherMote": 1,
+          "DustBillow": 2,
+          "RunSlipstream": 1
+        }
+      },
+      "run_animation": {},
+      "sprint_animation": {}
+    },
+    {
+      "boost": {
+        "active_dust": 6,
+        "active_motes": 12,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "flying": true,
+        "height_m": 0.874666666666667,
+        "logical_clip": "style/boost",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_flight_boost",
+        "speed_m_s": 14.9999991059303,
+        "tier": 3,
+        "visible_blender_instances": {
+          "AetherMote": 12,
+          "CometMantle": 1,
+          "DustBillow": 6,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 3,
+          "ShockRing": 3
+        }
+      },
+      "class_id": 5,
+      "class_name": "Espectro",
+      "glide": {
+        "active_dust": 2,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "flying": true,
+        "height_m": 1.14466666666666,
+        "logical_clip": "style/glide",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "monk_flight_glide",
+        "speed_m_s": 5.49999922513962,
+        "tier": 2,
+        "visible_blender_instances": {
+          "AetherMote": 6,
+          "DustBillow": 2,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 1
+        }
+      },
+      "idle": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "rest_after_landing": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "run": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "style/normal",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_run_normal",
+        "speed_m_s": 3.20001438260078,
+        "tier": 1,
+        "visible_blender_instances": {
+          "AetherMote": 1,
+          "DustBillow": 2,
+          "RunSlipstream": 1
+        }
+      },
+      "run_animation": {},
+      "sprint_animation": {}
+    },
+    {
+      "boost": {
+        "active_dust": 6,
+        "active_motes": 12,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "flying": true,
+        "height_m": 0.874666666666667,
+        "logical_clip": "style/boost",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_flight_boost",
+        "speed_m_s": 14.9999991059303,
+        "tier": 3,
+        "visible_blender_instances": {
+          "AetherMote": 12,
+          "CometMantle": 1,
+          "DustBillow": 6,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 3,
+          "ShockRing": 3
+        }
+      },
+      "class_id": 6,
+      "class_name": "Arcanista",
+      "glide": {
+        "active_dust": 2,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "flying": true,
+        "height_m": 1.14466666666666,
+        "logical_clip": "style/glide",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "monk_flight_glide",
+        "speed_m_s": 5.49999922513962,
+        "tier": 2,
+        "visible_blender_instances": {
+          "AetherMote": 6,
+          "DustBillow": 2,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 1
+        }
+      },
+      "idle": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "rest_after_landing": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "run": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "style/normal",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_run_normal",
+        "speed_m_s": 3.20001438260078,
+        "tier": 1,
+        "visible_blender_instances": {
+          "AetherMote": 1,
+          "DustBillow": 2,
+          "RunSlipstream": 1
+        }
+      },
+      "run_animation": {},
+      "sprint_animation": {}
+    },
+    {
+      "boost": {
+        "active_dust": 6,
+        "active_motes": 12,
+        "active_ribbons": 2,
+        "active_waves": 6,
+        "flying": true,
+        "height_m": 0.874666666666667,
+        "logical_clip": "style/boost",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_flight_boost",
+        "speed_m_s": 14.9999991059303,
+        "tier": 3,
+        "visible_blender_instances": {
+          "AetherMote": 12,
+          "CometMantle": 1,
+          "DustBillow": 6,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 3,
+          "ShockRing": 3
+        }
+      },
+      "class_id": 7,
+      "class_name": "Centinela",
+      "glide": {
+        "active_dust": 2,
+        "active_motes": 6,
+        "active_ribbons": 1,
+        "active_waves": 1,
+        "flying": true,
+        "height_m": 1.14466666666666,
+        "logical_clip": "style/glide",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "monk_flight_glide",
+        "speed_m_s": 5.49999922513962,
+        "tier": 2,
+        "visible_blender_instances": {
+          "AetherMote": 6,
+          "DustBillow": 2,
+          "GlideStreamers": 1,
+          "ShockArcHalo": 1
+        }
+      },
+      "idle": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "rest_after_landing": {
+        "active_dust": 0,
+        "active_motes": 0,
+        "active_ribbons": 0,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "Idle",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "Idle",
+        "speed_m_s": 0.0,
+        "tier": 0,
+        "visible_blender_instances": {}
+      },
+      "run": {
+        "active_dust": 2,
+        "active_motes": 1,
+        "active_ribbons": 1,
+        "active_waves": 0,
+        "flying": false,
+        "height_m": 0.0,
+        "logical_clip": "style/normal",
+        "mesh_count": 8,
+        "mesh_names": [
+          "AetherMote",
+          "CometMantle",
+          "DustBillow",
+          "FootCrescent",
+          "GlideStreamers",
+          "RunSlipstream",
+          "ShockArcHalo",
+          "ShockRing"
+        ],
+        "played_clip": "v4_monk_run_normal",
+        "speed_m_s": 3.20001438260078,
+        "tier": 1,
+        "visible_blender_instances": {
+          "AetherMote": 1,
+          "DustBillow": 2,
+          "RunSlipstream": 1
+        }
+      },
+      "run_animation": {},
+      "sprint_animation": {}
+    }
+  ],
+  "renderer": "forward_plus",
+  "tested_classes": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

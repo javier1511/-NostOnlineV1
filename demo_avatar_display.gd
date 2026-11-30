@@ -47,6 +47,14 @@ var display_support:Array[float]=[0.0,0.0]
 var complete_meshy_avatar:=false
 var exact_pose_avatar:=false
 var outsole_samples:Array[Array]=[]
+# Only compact bone/position/weight sample arrays; never retain the PackedScene
+# or GLB textures. This cache survives class changes but stays scoped to one
+# display/controller and is invalidated by source path + modification date.
+var outsole_cache:Dictionary={}
+var outsole_cache_hits:=0
+var outsole_measurements:=0
+var outsole_bones:Array[int]=[]
+var outsole_world:Array[Transform3D]=[]
 func bind(base_node:Node3D,source_skeleton:Skeleton3D):
 	base=base_node
 	source=source_skeleton
@@ -97,6 +105,8 @@ func clear():
 	complete_meshy_avatar=false
 	exact_pose_avatar=false
 	outsole_samples.clear()
+	outsole_bones.clear()
+	outsole_world.clear()
 	display_support.fill(0.0)
 func select(index:int,preview_path:="")->bool:
 	clear()
@@ -171,7 +181,23 @@ func select(index:int,preview_path:="")->bool:
 		return false
 	parent_align=target.global_basis.orthonormalized().inverse()*source.global_basis.orthonormalized()
 	if complete_meshy_avatar:
-		_measure_outsole_samples()
+		# Cache only the five canonical models; arbitrary preview paths retain
+		# their original uncached validation, including changed bind layouts.
+		var canonical:bool=path==String(MODEL_PATHS[index])
+		var version:=FileAccess.get_modified_time(path) if FileAccess.file_exists(path) else 0
+		var key:="%s|%d"%[path,version]
+		if canonical and outsole_cache.has(key):
+			outsole_samples.assign(outsole_cache[key].duplicate(true))
+			outsole_cache_hits+=1
+		else:
+			_measure_outsole_samples()
+			outsole_measurements+=1
+			if canonical and not outsole_samples.is_empty():
+				# Drop older versions of this same model, never keep a GLB alive.
+				for previous in outsole_cache.keys():
+					if String(previous).begins_with(path+"|"):outsole_cache.erase(previous)
+				outsole_cache[key]=outsole_samples.duplicate(true)
+		_index_outsole_samples()
 		if outsole_samples.is_empty():
 			clear()
 			return false
@@ -213,6 +239,16 @@ func _measure_outsole_samples()->void:
 	# points support every Meshy rig's distinct size, orientation and footwear.
 	outsole_samples.clear()
 	var candidates:Dictionary={}
+	# Resolve bone names and compose the rest transform once. Most vertices
+	# are not dominated by a shoe bone, so never build term dictionaries for
+	# those vertices. The exact weight threshold and sample selection remain.
+	var foot_names:Dictionary={}
+	for i in range(target.get_bone_count()):
+		var name:=_map_name(target.get_bone_name(i))
+		if name in ["LeftFoot","LeftToeBase","RightFoot","RightToeBase"]:foot_names[i]=name
+	var target_to_world:=target.global_transform
+	var rest_world:Array[Transform3D]=[]
+	for rest_transform in target_rest:rest_world.append(target_to_world*rest_transform)
 	for mesh_node in model.find_children("*","MeshInstance3D",true,false):
 		var mesh:=mesh_node as MeshInstance3D
 		if not mesh.mesh or not mesh.skin:continue
@@ -242,8 +278,8 @@ func _measure_outsole_samples()->void:
 				if slot<0 or slot>=bind_bones.size():continue
 				var dominant:=bind_bones[slot]
 				if dominant<0 or dominant>=target.get_bone_count():continue
-				var name:=_map_name(target.get_bone_name(dominant))
-				if name not in ["LeftFoot","LeftToeBase","RightFoot","RightToeBase"]:continue
+				if not foot_names.has(dominant):continue
+				var name:String=foot_names[dominant]
 				var entries:Array[Dictionary]=[]
 				var rest:=Vector3.ZERO
 				for j in range(count):
@@ -255,7 +291,7 @@ func _measure_outsole_samples()->void:
 					if bone<0 or bone>=target.get_bone_count():continue
 					var local:=bind_poses[bind_index]*vertices[i]
 					entries.append({"bone":bone,"local":local,"weight":weight})
-					rest+=target.to_global(target_rest[bone]*local)*weight
+					rest+=(rest_world[bone]*local)*weight
 				if entries.is_empty():continue
 				if not candidates.has(name):candidates[name]=[]
 				var bucket:Array=candidates[name]
@@ -275,14 +311,36 @@ func _measure_outsole_samples()->void:
 			outsole_samples.append(sole[0].entries)
 			outsole_samples.append(sole.back().entries)
 
+func _index_outsole_samples()->void:
+	outsole_bones.clear()
+	outsole_world.clear()
+	var slots:Dictionary={}
+	for sample in outsole_samples:
+		for entry in sample:
+			var bone:int=entry.bone
+			if not slots.has(bone):
+				slots[bone]=outsole_bones.size()
+				outsole_bones.append(bone)
+				outsole_world.append(Transform3D.IDENTITY)
+			entry.slot=slots[bone]
+
 func _visible_skin_outsole()->float:
 	var lowest:=INF
+	# A handful of foot/toe/leg bone poses are shared by all ~64 samples.
+	# Compose each exactly once per current pose instead of querying the
+	# Skeleton3D and world transform for every weighted vertex contribution.
+	var skeleton_world:=target.global_transform
+	for i in range(outsole_bones.size()):
+		outsole_world[i]=skeleton_world*target.get_bone_global_pose(outsole_bones[i])
 	for sample in outsole_samples:
 		var point:=Vector3.ZERO
 		for entry in sample:
-			point+=target.to_global(target.get_bone_global_pose(entry.bone)*entry.local)*float(entry.weight)
+			point+=(outsole_world[entry.slot]*entry.local)*float(entry.weight)
 		lowest=minf(lowest,point.y)
 	return lowest
+
+func debug_outsole_cache()->Dictionary:
+	return {"models":outsole_cache.size(),"measurements":outsole_measurements,"hits":outsole_cache_hits,"samples":outsole_samples.size(),"unique_bones":outsole_bones.size()}
 
 func sync(idle:=false,support:Array=[],ground_height:=NAN):
 	if not active or not is_instance_valid(target):return

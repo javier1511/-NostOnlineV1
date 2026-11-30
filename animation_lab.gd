@@ -15,6 +15,16 @@ const SPRITE_PROTOTYPE=preload("res://sprite_prototype_display.gd")
 const CATALOG=preload("res://meshy_animation_catalog.gd")
 const FANTASY_PRESENTATION=preload("res://fantasy_combat_presentation.gd")
 const FANTASY_HUD=preload("res://fantasy_combat_preview_hud.gd")
+const MOBILITY_TRAIL=preload("res://mobility_trail.gd")
+const PREVIEW_MOBILITY:Dictionary={
+	"meshy_mobility/walk":["walk",1.3,false,false],
+	"meshy_mobility/run":["run",3.2,false,false],
+	"style/runfast":["runfast",6.8,false,false],
+	"meshy_mobility/sprint":["sprint",12.0,false,false],
+	"meshy_mobility/stop":["stop",0.0,false,false],
+	"meshy_mobility/glide":["glide",5.5,true,false],
+	"v4_monk_flight_boost":["air_boost",15.0,true,true],
+}
 const SAVE_PATH="user://animation_lab_review.cfg"
 const GROUPS=CATALOG.GROUPS
 const STATES=["Pendiente", "En revisión", "Aprobada"]
@@ -68,6 +78,8 @@ var smooth_render:=true
 var render_pairs:Array[Dictionary]=[]
 var stage_backdrop_index:=1
 var preview_fx:Node3D
+var preview_mobility:Node3D
+var previous_preview_motion:=""
 var preview_hud:Control
 var fx_toggle:CheckButton
 var stage_base_color:=Color("5c6a70")
@@ -78,6 +90,11 @@ var assign_button:Button
 var assign_feedback:Label
 var advanced_toggle:CheckButton
 var advanced_nodes:Array[Control]=[]
+var archive_toggle:CheckButton
+var remove_button:Button
+var archive_view:=false
+var quick_buttons:Dictionary={}
+var pack_button:Button
 
 func _ready():
 	state_store.load(SAVE_PATH)
@@ -115,6 +132,9 @@ func _ready():
 	var scrollbar=list.get_v_scroll_bar();scrollbar.custom_minimum_size.x=12;scrollbar.add_theme_stylebox_override("scroll",_box(Color("101b28"),Color("293c4c")));scrollbar.add_theme_stylebox_override("grabber",_box(Color("7697a4"),Color("9ebfc5")));scrollbar.add_theme_stylebox_override("grabber_highlight",_box(Color("9ec3ce"),Color("c7e0e3")))
 	list.item_selected.connect(func(i):select_clip(String(list.get_item_metadata(i))))
 	coverage=_label("",13,Color("95b6be"));sidebar.add_child(coverage)
+	remove_button=_button("Eliminar movimiento",_toggle_selected_archive);sidebar.add_child(remove_button)
+	archive_toggle=CheckButton.new();archive_toggle.text="Ver eliminados";sidebar.add_child(archive_toggle)
+	archive_toggle.toggled.connect(_set_archive_view)
 	var right=VBoxContainer.new();right.size_flags_horizontal=Control.SIZE_EXPAND_FILL;right.add_theme_constant_override("separation",7);split.add_child(right)
 	var toolbar=HBoxContainer.new();toolbar.add_theme_constant_override("separation",8);right.add_child(toolbar)
 	toolbar.add_child(_label("Personaje",14,Color("e1c79b")))
@@ -128,9 +148,16 @@ func _ready():
 	backdrop=OptionButton.new();for_group(backdrop,["Fondo: auto","Fondo: claro","Fondo: oscuro","Fondo: pizarra"]);angles.add_child(backdrop);backdrop.item_selected.connect(set_backdrop);advanced_nodes.append(backdrop)
 	zoom=OptionButton.new();for_group(zoom,["Zoom: normal","Zoom: cerca","Zoom: amplio"]);angles.add_child(zoom);zoom.item_selected.connect(func(_i):_update_fantasy_preview())
 	var quick:=HBoxContainer.new();quick.add_theme_constant_override("separation",6);right.add_child(quick)
-	quick.add_child(_label("Prueba rápida",13,Color("8fb3bd")))
-	for p in [["Correr","v4_monk_run_normal"],["Sprint","style/runfast"],["Planear","monk_flight_glide"],["Combo 1-2","meshy_combat/combo_1_2"],["Patadas","meshy_combat/pata_combo_matrix"]]:
-		var clip_id:String=p[1];quick.add_child(_button(p[0],func():groups.select(group_of(clip_id));search.text="";_refresh_list();select_clip(clip_id)))
+	quick.add_child(_label("Movilidad",13,Color("8fb3bd")))
+	for p in [["Caminar","meshy_mobility/walk"],["Correr","meshy_mobility/run"],["RunFast","style/runfast"],["Sprint","meshy_mobility/sprint"],["Detenerse","meshy_mobility/stop"],["Planear","meshy_mobility/glide"]]:
+		_add_quick_button(quick,p[0],p[1])
+	var quick_combat:=HBoxContainer.new();quick_combat.add_theme_constant_override("separation",6);right.add_child(quick_combat)
+	quick_combat.add_child(_label("Combate",13,Color("8fb3bd")))
+	for p in [["Combo 1-2","meshy_combat/combo_1_2"],["Patadas","meshy_combat/pata_combo_matrix"],["Luna II","meshy_skill/monje_luna_2"],["Sprint aéreo","v4_monk_flight_boost"]]:
+		_add_quick_button(quick_combat,p[0],p[1])
+	pack_button=_button("Usar Running.zip",_apply_running_pack)
+	pack_button.tooltip_text="Aplica las seis animaciones de movilidad al personaje elegido. No modifica las habilidades ni las demás clases."
+	quick_combat.add_child(pack_button)
 	var viewport_frame=PanelContainer.new();viewport_frame.add_theme_stylebox_override("panel",_box(Color("162433"),Color("4c6575")));viewport_frame.size_flags_vertical=Control.SIZE_EXPAND_FILL;right.add_child(viewport_frame)
 	view=TextureRect.new();view.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;view.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED;view.custom_minimum_size.y=220;view.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR;viewport_frame.add_child(view)
 	view.resized.connect(_sync_lab_pixel_grid)
@@ -155,7 +182,7 @@ func _ready():
 	var options=HBoxContainer.new();right.add_child(options)
 	speed=OptionButton.new();for_group(speed,["0.25×","0.50×","1.00×","1.25×"]);speed.select(2);options.add_child(speed)
 	loop_button=CheckButton.new();loop_button.text="Repetir";loop_button.button_pressed=true;options.add_child(loop_button)
-	fx_toggle=CheckButton.new();fx_toggle.text="VFX";fx_toggle.button_pressed=true;fx_toggle.tooltip_text="Mostrar u ocultar efectos de combate fantástico";options.add_child(fx_toggle);fx_toggle.toggled.connect(func(_on):_update_fantasy_preview());fx_toggle.hide()
+	fx_toggle=CheckButton.new();fx_toggle.text="VFX";fx_toggle.button_pressed=true;fx_toggle.tooltip_text="Mostrar u ocultar efectos de movilidad y combate";options.add_child(fx_toggle);fx_toggle.toggled.connect(func(_on):_update_fantasy_preview();_update_mobility_preview(0.016));fx_toggle.hide()
 	pin_button=_button("Fijar B",_pin);options.add_child(pin_button)
 	compare_button=_button("Alternar A/B",_compare);compare_button.disabled=true;options.add_child(compare_button)
 	compare_label=_label("B: sin referencia",13,Color("9dcacc"));compare_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL;compare_label.clip_text=true;options.add_child(compare_label)
@@ -164,8 +191,10 @@ func _ready():
 	_build_stage()
 	set_backdrop(0)
 	clips=CATALOG.available(player)
+	for id in quick_buttons:quick_buttons[id].visible=clips.has(id)
 	_refresh_list()
-	select_clip("Idle" if clips.has("Idle") else (clips[0] if not clips.is_empty() else ""))
+	if clips.is_empty():_reload_visible_clips()
+	else:select_clip("Idle" if clips.has("Idle") else clips[0])
 	select_class(initial_class if CLASSES.is_active(initial_class) else CLASSES.DEFAULT_ID)
 	_set_advanced(false)
 	resized.connect(_fit_layout)
@@ -186,6 +215,9 @@ func _label(value:String,sz:int,tint:Color)->Label:
 	var l=Label.new();l.text=value;l.add_theme_font_size_override("font_size",sz);l.add_theme_color_override("font_color",tint);return l
 func _button(value:String,action:Callable)->Button:
 	var b=Button.new();b.text=value;b.pressed.connect(action);return b
+func _add_quick_button(row:HBoxContainer,label:String,clip_id:String)->void:
+	var button:=_button(label,func():groups.select(group_of(clip_id));search.text="";_refresh_list();select_clip(clip_id))
+	row.add_child(button);quick_buttons[clip_id]=button;button.visible=not CATALOG.is_hidden(clip_id)
 func for_group(option:OptionButton,values:Array):
 	for value in values:option.add_item(value)
 func _build_stage():
@@ -194,6 +226,7 @@ func _build_stage():
 	stage.msaa_3d=quality_msaa
 	var world=Node3D.new();stage.add_child(world)
 	preview_fx=FANTASY_PRESENTATION.new();world.add_child(preview_fx)
+	preview_mobility=MOBILITY_TRAIL.new();world.add_child(preview_mobility);preview_mobility.hide()
 	var env=WorldEnvironment.new();env.environment=Environment.new();stage_env=env.environment;env.environment.background_mode=Environment.BG_COLOR;env.environment.background_color=Color("172331");env.environment.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;env.environment.ambient_light_color=Color("c8d7df");env.environment.ambient_light_energy=0.39;world.add_child(env)
 	for light_data in [[Vector3(-57,-38,0),Color("fff7ef"),1.02],[Vector3(-25,145,0),Color("a2c4e1"),0.32]]:
 		var light=DirectionalLight3D.new();light.rotation_degrees=light_data[0];light.light_color=light_data[1];light.light_energy=light_data[2];light.shadow_enabled=light_data[2]>0.5;light.directional_shadow_max_distance=14.0;world.add_child(light)
@@ -257,6 +290,7 @@ func set_render_style(use_smooth:bool):
 	avatar.set_render_style(smooth_render)
 	if smooth_render:sprite_prototype.deactivate()
 	_apply_outline()
+	_sync_lab_pixel_grid()
 
 func _pixel_material()->ShaderMaterial:
 	var mat=ShaderMaterial.new();mat.shader=PIXEL;mat.set_shader_parameter("source_texture",stage.get_texture());mat.set_shader_parameter("logical_size",_lab_pixel_size())
@@ -271,6 +305,14 @@ func _lab_pixel_size()->Vector2:
 	# squeezing 480 logical pixels into an uneven ~1.5x viewport.
 	return Vector2(maxf(160.0,roundf(h*16.0/9.0*0.5)),maxf(90.0,roundf(h*0.5)))
 func _sync_lab_pixel_grid():
+	if is_instance_valid(stage) and is_instance_valid(view) and view.size.x>=240.0 and view.size.y>=120.0:
+		# Fit the native viewport to its actual panel instead of letterboxing a
+		# fixed 16:9 image. The wider stage keeps the character large while
+		# providing horizontal space for the long wind/air trails.
+		var width:=clampi(roundi(view.size.x*quality_scale),480,1600)
+		var height:=clampi(roundi(float(width)*view.size.y/view.size.x),180,1200)
+		var target_size:=Vector2i(width,height) if smooth_render else Vector2i(roundi(960*quality_scale),roundi(540*quality_scale))
+		if stage.size!=target_size:stage.size=target_size
 	if is_instance_valid(view) and view.material is ShaderMaterial:view.material.set_shader_parameter("logical_size",_lab_pixel_size())
 func set_angle(angle:float):
 	camera_angle=angle
@@ -310,13 +352,16 @@ func select_clip(clip:String,keep_phase:=false):
 	var old_phase=phase if keep_phase else 0.0
 	selected_clip=clip;player.stop();rig.reset_bone_poses();player.play(clip);player.advance(0.0)
 	var a=player.get_animation(clip)
+	remove_button.disabled=false
+	fx_toggle.visible=clip.begins_with("meshy_skill/") or PREVIEW_MOBILITY.has(clip)
 	loop_button.button_pressed=a.loop_mode!=Animation.LOOP_NONE
 	title_label.text=_name(clip);details.text="%.2f s · %s · Meshy"%[a.length,"Se repite" if a.loop_mode!=Animation.LOOP_NONE else "Una vez"]
 	if is_instance_valid(advanced_toggle) and advanced_toggle.button_pressed:details.text+=" · %s · %d pistas"%[clip,a.get_track_count()]
 	status.select(int(state_store.get_value("clips",clip,0)))
 	_style_review_status(status.selected)
-	if not keep_phase:comparison_a=clip
+	if not keep_phase:comparison_a=clip;playing=true;play_button.text="Pausa"
 	_seek(old_phase);_refresh_list();_refresh_compare_label()
+	_update_mobility_preview(0.016)
 	_refresh_assignment_controls()
 func select_class(index:int):
 	if not CLASSES.is_active(index):return
@@ -345,25 +390,74 @@ func _set_advanced(enabled:bool)->void:
 
 func _refresh_assignment_controls()->void:
 	if not is_instance_valid(assign_slot):return
+	if is_instance_valid(pack_button):pack_button.disabled=motion_controller==null or archive_view
 	assign_slot.clear();assign_feedback.text=""
-	if motion_controller!=null:
+	assign_button.text="Usar este movimiento"
+	if selected_clip=="meshy_skill/monje_luna_2" and not archive_view:
+		assign_slot.add_item("Habilidad exclusiva del Monje · 4/5/6")
+		assign_slot.disabled=true;assign_button.disabled=class_index!=3;assign_button.text="Asignar habilidad"
+		assign_feedback.text="Abre el editor con Monje de Luna II seleccionado." if class_index==3 else "Exclusiva del Monje del Eclipse. Selecciona esa clase."
+		return
+	if motion_controller!=null and not archive_view:
+		var preferred_slot:=-1
 		for slot in motion_controller.get_slot_choices():
 			if selected_clip in slot.choices:
 				assign_slot.add_item(String(slot.label));assign_slot.set_item_metadata(assign_slot.item_count-1,String(slot.id))
+				if selected_clip==String(slot.default_clip):preferred_slot=assign_slot.item_count-1
+		if preferred_slot>=0:assign_slot.select(preferred_slot)
 	assign_button.disabled=assign_slot.item_count==0
 	assign_slot.disabled=assign_slot.item_count==0
 	if assign_slot.item_count==0:
 		assign_slot.add_item("Vista previa · sin acción compatible")
 		assign_feedback.text="Puedes revisar este movimiento; no es una acción asignable."
-	else:assign_slot.select(0)
+	elif assign_slot.selected<0:assign_slot.select(0)
+
+func _set_archive_view(enabled:bool)->void:
+	archive_view=enabled
+	remove_button.text="Restaurar movimiento" if enabled else "Eliminar movimiento"
+	_reload_visible_clips()
+
+func _reload_visible_clips()->void:
+	clips=PackedStringArray()
+	for id in CATALOG.available(player,true):
+		if CATALOG.is_hidden(id)==archive_view:clips.append(id)
+	for id in quick_buttons:quick_buttons[id].visible=clips.has(id)
+	groups.select(0);search.text="";_refresh_list()
+	if not clips.is_empty():
+		select_clip(clips[0]);return
+	selected_clip="";player.stop();playing=false;play_button.text="Reproducir"
+	remove_button.disabled=true;title_label.text="Sin movimientos";details.text="";elapsed.text=""
+	preview_fx.clear();_refresh_assignment_controls()
+	if is_instance_valid(preview_mobility):preview_mobility.hide()
+
+func _toggle_selected_archive()->void:
+	if selected_clip.is_empty() or not CATALOG.has_clip(selected_clip):return
+	var old:=selected_clip
+	if CATALOG.set_hidden(old,not archive_view):
+		if pinned_clip==old:pinned_clip=""
+		if motion_controller!=null:
+			for id in CLASSES.ACTIVE_IDS:motion_controller.assignment_changed.emit(id,"","")
+		_reload_visible_clips()
+		assign_feedback.text=("Restaurado: " if archive_view else "Eliminado del catálogo: ")+CATALOG.label(old)
+	else:assign_feedback.text="No se pudo guardar el cambio."
 
 func _save_motion()->void:
+	if selected_clip=="meshy_skill/monje_luna_2" and not archive_view:
+		if class_index==3 and not assign_button.disabled:skills_requested.emit(3)
+		return
 	if motion_controller==null or assign_button.disabled or assign_slot.selected<0:return
 	var slot_id:=String(assign_slot.get_selected_metadata())
 	if motion_controller.assign(class_index,slot_id,selected_clip):
 		assign_feedback.text="Guardado para %s: %s"%[CLASSES.CLASSES[class_index].name,_name(selected_clip)]
 	else:assign_feedback.text="No se pudo guardar."
+func _apply_running_pack()->void:
+	if motion_controller==null or archive_view:return
+	if motion_controller.apply_running_pack(class_index):
+		assign_feedback.text="Running.zip aplicado a %s: 6 movimientos guardados."%CLASSES.CLASSES[class_index].name
+	else:
+		assign_feedback.text="No se aplicó el paquete. Restaura los movimientos eliminados y vuelve a intentarlo."
 func _step_frame(direction:int):
+	if not player.has_animation(selected_clip):return
 	if playing:_toggle_play()
 	var duration:float=player.get_animation(selected_clip).length
 	_seek(phase+float(direction)/maxf(duration*60.0,1.0))
@@ -391,22 +485,45 @@ func _sync_sprite_prototype()->void:
 	if is_instance_valid(view) and view.material is ShaderMaterial:sprite_prototype.apply_canvas_palette(view.material,camera)
 func _update_fantasy_preview():
 	if not is_instance_valid(preview_fx) or not is_instance_valid(stage_floor) or not is_instance_valid(camera):return
-	var id=selected_clip if selected_clip.begins_with("class_impact/") else (selected_clip.get_file() if selected_clip.begins_with("fantasy_combat/") else "")
+	var id=selected_clip if selected_clip.begins_with("class_impact/") or selected_clip.begins_with("meshy_skill/") else (selected_clip.get_file() if selected_clip.begins_with("fantasy_combat/") else "")
 	var enabled=fx_toggle.button_pressed if is_instance_valid(fx_toggle) else true
 	preview_fx.show_state(id if enabled else "",phase,FANTASY_HUD.charges_for_state(id,phase) if enabled else -1)
 	preview_hud.set_state(id,phase,enabled)
 	var amount:=0.0
+	if enabled and id=="meshy_skill/monje_luna_2":
+		amount=0.55*sin(PI*phase)
 	if enabled and id.begins_with("time_"):
 		amount=0.65 if id in ["time_hold","time_frozen"] else (smoothstep(0.0,1.0,phase)*0.65 if id=="time_enter" else (1.0-smoothstep(0.0,1.0,phase))*0.65)
 	var gray=stage_base_color.get_luminance()
 	var tint=Color("6e6b8c") if id=="time_frozen" else Color("557e7e")
 	var temporal_color=Color(gray,gray,gray).lerp(tint,0.34)
 	stage_env.background_color=stage_base_color.lerp(temporal_color,amount)
+	if enabled and id=="meshy_skill/monje_luna_2":stage_env.background_color=stage_base_color.lerp(Color("10142b"),sin(PI*phase)*0.87)
 	stage_floor.albedo_color=stage_env.background_color
 	stage_disk.albedo_color=stage_base_disk.lerp(Color("596b82"),amount*0.5)
-	camera.size=float([2.85,2.28,3.55][zoom.selected])*(1.0-0.075*amount)
+	var sizes:=[2.45,2.05,3.35] if smooth_render else [2.85,2.28,3.55]
+	camera.size=float(sizes[zoom.selected])*(1.0-0.075*amount)
+	if enabled and id=="meshy_skill/monje_luna_2":camera.size=lerpf(3.0,5.5,smoothstep(0.12,0.72,phase))
+	if enabled and PREVIEW_MOBILITY.has(selected_clip) and selected_clip!="meshy_mobility/walk":camera.size*=1.05
 	_sync_sprite_prototype()
+func _update_mobility_preview(delta:float)->void:
+	if not is_instance_valid(preview_mobility):return
+	var enabled:=is_instance_valid(fx_toggle) and fx_toggle.button_pressed and PREVIEW_MOBILITY.has(selected_clip)
+	if not enabled:
+		preview_mobility.hide();previous_preview_motion=""
+		preview_mobility.update_cinematic(Vector3.ZERO,Vector3.BACK,0.0,false,false,false,delta,"idle")
+		return
+	preview_mobility.show()
+	var motion:Array=PREVIEW_MOBILITY[selected_clip]
+	var state:String=motion[0]
+	preview_mobility.soul_tint=CLASSES.CLASSES[class_index].tint
+	preview_mobility.soul_tint_weight=0.48 if class_index>=4 else 0.0
+	if state=="stop" and previous_preview_motion!=state:
+		preview_mobility.update_cinematic(Vector3.ZERO,Vector3.BACK,6.8,true,false,false,delta,"runfast")
+	preview_mobility.update_cinematic(Vector3.ZERO,Vector3.BACK,float(motion[1]),state!="stop",bool(motion[2]),bool(motion[3]),delta,state)
+	previous_preview_motion=state
 func _toggle_play():
+	if not player.has_animation(selected_clip):return
 	playing=not playing
 	if playing and phase>=1.0:_seek(0)
 	play_button.text="Pausa" if playing else "Reproducir"
@@ -434,7 +551,8 @@ func _compare():
 		comparison_a=selected_clip;select_clip(pinned_clip,true)
 	else:select_clip(comparison_a,true)
 func _process(delta:float):
-	if not playing or not is_instance_valid(player):return
+	_update_mobility_preview(delta)
+	if not playing or not is_instance_valid(player) or not player.has_animation(selected_clip):return
 	var duration:float=player.get_animation(selected_clip).length
 	var t=phase+delta*SPEEDS[speed.selected]/maxf(duration,0.001)
 	if t>=1.0:

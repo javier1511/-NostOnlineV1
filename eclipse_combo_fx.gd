@@ -80,7 +80,20 @@ func _build_overlay() -> void:
 	overlay.add_child(slow_pattern)
 	slow_pattern.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var temporal_shader := Shader.new()
-	temporal_shader.code = "shader_type canvas_item; uniform float amount = 0.0; uniform float frozen_amount = 0.0; uniform float visual_age = 0.0; void fragment(){ vec2 p = UV-vec2(0.5); float edge=smoothstep(0.34,0.72,length(p)); float angle=atan(p.y,p.x); float ray=pow(max(0.0,sin(angle*22.0+visual_age*0.8)),12.0); float dash=step(0.68,fract(length(p)*19.0-visual_age*1.2)); vec2 corner=abs(p); float facets=smoothstep(0.34,0.49,min(corner.x,corner.y)); float tick=pow(max(0.0,cos(angle*12.0)),22.0)*smoothstep(0.40,0.65,length(p)); float flow=amount*edge*(0.08+ray*dash*0.24); float still=frozen_amount*(edge*0.10+facets*0.10+tick*0.10); COLOR=vec4(mix(vec3(0.50,0.95,0.79),vec3(0.72,0.64,0.98),clamp(frozen_amount,0.0,1.0)),max(flow,still)); }"
+	temporal_shader.code = """shader_type canvas_item;
+uniform float amount = 0.0;
+uniform float frozen_amount = 0.0;
+uniform float visual_age = 0.0;
+float hash(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+21.19);return fract(p.x*p.y);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}
+void fragment(){
+  vec2 p=UV-vec2(0.5);float edge=smoothstep(0.34,0.72,length(p));
+  vec2 q=p*vec2(7.0,5.0);float motion=n2(q+vec2(visual_age*0.63,-visual_age*0.28));
+  float wisps=n2(q*2.3+vec2(motion*2.1,visual_age*0.17));
+  float flowing=amount*edge*(0.04+smoothstep(0.42,0.88,motion*0.63+wisps*0.37)*0.19);
+  float still=frozen_amount*edge*(0.057+smoothstep(0.30,0.85,n2(q*1.8))*0.107);
+  COLOR=vec4(mix(vec3(0.32,0.88,0.72),vec3(0.68,0.60,0.98),clamp(frozen_amount,0.0,1.0)),max(flowing,still));
+}"""
 	var temporal_mat := ShaderMaterial.new()
 	temporal_mat.shader = temporal_shader
 	slow_pattern.material = temporal_mat
@@ -288,14 +301,14 @@ func _update_overlay() -> void:
 		overlay_title.text = "FOCO TEMPORAL | 28%"
 		overlay_tint.color = Color(0.10,0.33,0.24,slow_amount*0.12)
 		for edge in overlay_edges:
-			edge.color = Color(0.65,0.96,0.80,slow_amount*0.30)
+			edge.color = Color(0.65,0.96,0.80,slow_amount*0.12)
 		overlay_title.modulate.a = slow_amount
 		return
 	overlay_title.text = "TIEMPO DETENIDO"
 	var pulse := exp(-freeze_age*8.0)
-	overlay_tint.color = Color(0.25,0.19,0.62,freeze_amount*(0.115+0.08*pulse))
+	overlay_tint.color = Color(0.25,0.19,0.62,freeze_amount*(0.094+0.066*pulse))
 	for edge in overlay_edges:
-		edge.color = Color(0.77,0.72,1.0,freeze_amount*(0.46+0.22*pulse))
+		edge.color = Color(0.77,0.72,1.0,freeze_amount*(0.15+0.105*pulse))
 	overlay_title.modulate.a = freeze_amount
 
 func _redraw() -> void:
@@ -389,14 +402,16 @@ func _draw_combat(center: Vector3, heading: Vector3, level: int, tint: Color, ag
 		# without turning it into a prolonged screen flash.
 		var hold := 0.068 if heavy else 0.052
 		var snap := clampf((elapsed-hold)/(snap_life-hold),0.0,1.0)
-		_draw_contact_flash(visual,heading,mini(level,2),tint,snap,scale*1.12,0.98)
+		# Finishers receive a stronger, brief organic punctuation; ordinary
+		# contacts remain compact and never obscure the full silhouette.
+		_draw_contact_flash(visual,heading,level,tint,snap,scale*(1.18 if level==3 else 1.12),0.92 if level==3 else 0.98)
 	# A fine outline travels outward at confirmation; the core never becomes
 	# an opaque disc. The floor accent is a small second pulse at stronger levels.
 	if age < 0.64 and level<3:
 		var pulse := age/0.64
 		var ring_width := (0.026 if heavy else 0.019)+0.010*(1.0-pulse)
-		_ring(visual,right,up,0.13+radius*pulse,ring_width+0.018,0.40+age*2.0,TAU,INK,decay*0.51,14,false)
-		_ring(visual+face*0.014,right,up,0.13+radius*pulse,ring_width,0.40+age*2.0,TAU,tint,decay*0.63,14,false)
+		_ring(visual,right,up,0.13+radius*pulse,ring_width*1.8,0.38+age*2.0,2.2,tint.lerp(VIOLET,0.28),decay*0.50,15,true)
+		_ring(visual+face*0.014,right,up,0.10+radius*pulse,ring_width*0.85,3.42+age*2.0,1.65,tint,decay*0.47,12,true)
 	if level == 3:
 		_draw_finisher(visual,floor,heading,radius,age,pattern,tint)
 		_draw_floor_signature(floor,heading,view,pattern,age)
@@ -430,14 +445,12 @@ func _draw_floor_signature(floor: Vector3,heading: Vector3,view: Basis,pattern: 
 	var fade := minf(1.0,age*10.0)*pow(1.0-age,0.94)
 	for i in range(3):
 		var p := center+right*(float(i)-1.0)*0.17
-		# Dark inset plates ensure the sequence remains legible against bright
-		# stone; the established J/K glyphs and their order are unmodified.
-		_flat_diamond(p-Vector3.UP*0.004,right,toward_camera,0.068,0.10,INK,fade*0.88)
+		# Compact luminous residues communicate the J/K colors in world space
+		# without hard squares or diamonds. The HUD retains exact input order.
 		if pattern[i]=="J":
-			_diamond(p,right,toward_camera,0.045,0.079,CYAN,fade*0.94)
+			_soft_glow(p,right,toward_camera,0.063,0.073,CYAN,fade*0.85,9)
 		else:
-			# Open four-segment gold mark, visibly distinct from a cyan diamond.
-			_ring(p,right,toward_camera,0.071,0.014,PI*0.25,TAU,GOLD,fade,4,false)
+			_soft_glow(p,right,toward_camera,0.092,0.051,GOLD,fade*0.92,9)
 
 func _screen_direction(heading: Vector3, right: Vector3, up: Vector3) -> Vector3:
 	var travel := right*heading.dot(right)+up*heading.dot(up)
@@ -454,11 +467,11 @@ func _sweep_ribbon(center: Vector3, axis_x: Vector3, axis_y: Vector3, radius: fl
 	var start_angle := start+turn*follow
 	var sweep := turn*(lead-follow)
 	var grown := radius*(0.86+age*0.24)
-	# Dark contour and colored foil form a narrow readable two-tone ribbon.
-	# The open interior is intentional: no persistent disc covers the figures.
-	_ring(center,axis_x,axis_y,grown,thickness+0.022,start_angle,sweep,INK,opacity*0.64,14,true)
-	_ring(center,axis_x,axis_y,grown,thickness*0.88,start_angle,sweep,tint,opacity*0.93,14,true)
-	_ring(center,axis_x,axis_y,grown+thickness*0.67,maxf(0.011,thickness*0.25),start_angle+sweep*0.15,sweep*0.73,tint.lerp(WHITE,0.62),opacity,10,true)
+	# Translucent, turbulent outer flow, a narrower luminous core and a drifting
+	# filament. The silhouette is never surrounded by a hard black contour.
+	_ring(center,axis_x,axis_y,grown,thickness*2.1,start_angle,sweep,tint.lerp(VIOLET,0.24),opacity*0.27,18,true)
+	_ring(center,axis_x,axis_y,grown,thickness*0.95,start_angle,sweep,tint,opacity*0.88,20,true)
+	_ring(center,axis_x,axis_y,grown+thickness*0.47,maxf(0.009,thickness*0.24),start_angle+sweep*0.15,sweep*0.71,tint.lerp(WHITE,0.76),opacity*0.80,13,true)
 
 func _draw_finisher(center: Vector3, floor: Vector3, heading: Vector3, radius: float, age: float, pattern: String, tint: Color) -> void:
 	var view := _view_basis()
@@ -480,33 +493,34 @@ func _draw_finisher(center: Vector3, floor: Vector3, heading: Vector3, radius: f
 				_sweep_ribbon(p,travel,rise,r*(0.98-float(i)*0.12),-1.22+float(i)*0.12,2.1,age,0.040-float(i)*0.008,CYAN,fade*(0.94-float(i)*0.15))
 			_ring(floor,heading,side,0.28+age*0.23,0.019,-0.9,1.8,AQUA,fade*0.57,12,true)
 		"JJK":
-			# Golden prism with four tiny cyan points around its border.
+			# Golden filament splitting into a pair of offset luminous eddies.
 			var p := center+heading*0.13
-			_outline_prism(p,right,up,r*0.53,r*0.76,1.12*age,GOLD,fade,face)
+			_sweep_ribbon(p+rise*0.10,travel,rise,r*0.70,-1.35,2.20,age,0.055,GOLD,fade)
+			_sweep_ribbon(p+travel*0.20-rise*0.08,travel,rise,r*0.48,1.1,-1.80,age,0.029,CREAM,fade*0.84)
 			for i in range(4):
-				var angle := TAU*float(i)/4.0+PI*0.25
-				var mote := p+(right*cos(angle)+up*sin(angle))*r*(0.92+age*0.16)
-				_diamond(mote,right,up,0.038,0.062,CYAN,fade*0.84)
+				var angle := TAU*float(i)/4.0+PI*0.25+sin(float(i)*8.31)*0.32
+				var mote := p+(right*cos(angle)+up*sin(angle))*r*(0.73+age*0.21+0.08*sin(float(i)))
+				_soft_glow(mote,right,up,0.045,0.065,CYAN,fade*0.70,8)
 			_sweep_ribbon(p,travel,rise,r*0.93,-1.5,1.75,age,0.028,CREAM,fade*0.78)
 		"JKJ":
 			# Interleaved cyan/gold crossing paths, not concentric rings.
 			var p := center+heading*0.10
 			_sweep_ribbon(p+up*0.13,travel,rise,r*0.95,-1.65,2.6,age,0.045,CYAN,fade)
 			_sweep_ribbon(p-up*0.12,travel,rise,r*0.88,0.95,-2.6,age,0.042,GOLD,fade*0.91)
-			_diamond(p+travel*r*0.73,right,up,0.055,0.080,ICE,fade*0.76)
+			_soft_glow(p+travel*r*0.73,right,up,0.075,0.10,ICE,fade*0.64,8)
 		"JKK":
 			# Three floating golden chimes; the first is bordered in cyan.
 			for i in range(3):
 				var p := floor+heading*0.16+Vector3.UP*(0.20+float(i)*0.34+age*0.20)
 				var c := CYAN if i==0 else GOLD
 				_ring(p,heading,side,0.30+float(i)*0.035+age*0.09,0.032,-1.08+age,2.16,c,fade*(0.74+float(i)*0.08),13,true)
-				_diamond(p+heading*0.31,right,up,0.031,0.055,c,fade)
+				_soft_glow(p+heading*0.31,right,up,0.032,0.070,c,fade*0.8,8)
 		"KJJ":
 			# Two asymmetrical aquamarine comets with a single gold fleck.
 			var p := center+heading*0.13
 			_sweep_ribbon(p+rise*0.09,travel,rise,r*0.84,-0.62,-2.16,age,0.046,CYAN,fade)
 			_sweep_ribbon(p+rise*0.11+travel*0.22,travel,rise,r*0.72,-1.35,1.86,age,0.030,AQUA,fade*0.90)
-			_diamond(p+travel*(0.30+age*0.16)+rise*0.16,right,up,0.048,0.073,GOLD,fade*0.93)
+			_soft_glow(p+travel*(0.30+age*0.16)+rise*0.16,right,up,0.070,0.085,GOLD,fade*0.82,8)
 		"KJK":
 			# Four alternating constellation shards fan away from the point.
 			var p := center+heading*0.12
@@ -515,8 +529,8 @@ func _draw_finisher(center: Vector3, floor: Vector3, heading: Vector3, radius: f
 				var dir := travel*cos(angle)+rise*sin(angle)
 				var tip := p+dir*(r*0.65+0.12+age*0.12)
 				var c := GOLD if i%2==0 else CYAN
-				_diamond(tip,right,up,0.058,0.10,c,fade)
-				_line(p+dir*r*0.25,tip-dir*0.08,0.012,c,fade*0.66,face)
+				_soft_glow(tip,right,up,0.067,0.12,c,fade*0.82,8)
+				_sweep_ribbon(p+dir*r*0.14,dir,rise,r*0.30,angle-0.45,0.91,age,0.016,c,fade*0.63)
 		"KKJ":
 			# Compact gold floor seal with rising aqua points.
 			var p := floor+heading*0.23
@@ -525,7 +539,7 @@ func _draw_finisher(center: Vector3, floor: Vector3, heading: Vector3, radius: f
 				_ring(p,heading,side,0.39+age*0.15,0.022,angle-0.48,0.96,GOLD,fade*0.81,9,true)
 			for i in range(3):
 				var point := p+side*(float(i)-1.0)*0.24+Vector3.UP*(0.28+age*0.55)
-				_diamond(point,right,up,0.040,0.095,CYAN,fade)
+				_soft_glow(point,right,up,0.049,0.115,CYAN,fade*0.82,8)
 			_sweep_ribbon(center+heading*0.24,travel,rise,r*0.84,-1.05,1.8,age,0.035,ICE,fade*0.83)
 		"KKK":
 			# A miniature golden eclipse, flanked by violet orbital fragments.
@@ -537,7 +551,7 @@ func _draw_finisher(center: Vector3, floor: Vector3, heading: Vector3, radius: f
 			for i in range(3):
 				var a := -0.9+float(i)*0.82
 				var point := p+r*(1.03+age*0.13)*(travel*cos(a)+rise*sin(a))
-				_diamond(point,right,up,0.050,0.077,VIOLET,fade)
+				_soft_glow(point,right,up,0.060,0.092,VIOLET,fade*0.83,8)
 			_ring(floor,heading,side,0.34+age*0.24,0.025,-0.88,1.76,GOLD,fade*0.67,13,true)
 		_:
 			_sweep_ribbon(center,travel,rise,r,0.1,2.22,age,0.04,tint,fade)
@@ -679,8 +693,8 @@ func _diamond(center: Vector3, right: Vector3, up: Vector3, width: float, height
 	_triangle(center+up*height*0.66,center+right*width*0.35,center-up*height*0.40,core)
 
 func _draw_contact_flash(center: Vector3, heading: Vector3, level: int, tint: Color, age: float, scale: float = 1.0, opacity: float = 1.0) -> void:
-	# A screen-facing starburst at contact, not a projected wave or weapon trail.
-	# The finest strokes survive the low-resolution render by using angular wedges.
+	# Bright micro-core plus a soft, layered eruption and irregular short sparks.
+	# The aura has deliberately non-uniform lobes, not a polygonal icon.
 	var view := _view_basis()
 	var normal := view.z.normalized()
 	var up := view.y.normalized()
@@ -694,40 +708,41 @@ func _draw_contact_flash(center: Vector3, heading: Vector3, level: int, tint: Co
 	var fade := pow(1.0-age,1.45)*opacity
 	var growth := 0.82+0.42*(1.0-exp(-age*8.0))
 	var radius := (0.22 if level==1 else (0.30 if level==2 else 0.47))*growth*scale
-	var rays := 5 if level==1 else (7 if level==2 else 10)
-	var outline_dark := INK.lerp(tint,0.22)
-	outline_dark.a = fade*0.82
-	var edge := tint
-	edge.a = fade
-	var inner := WHITE
-	inner.a = fade
-	# The low-intensity confirmation uses a compact diamond and the stronger
-	# one a larger angular aureole. These are ornamental spell tokens, not
-	# a portrayal of a real-world movement or weapon.
-	var core := radius*0.29*(1.0-age*0.55)
-	_flat_diamond(center-normal*0.004,right,up,core*1.46,core*1.46,INK,fade*0.91)
-	_triangle(center+up*core,center+right*core,center-up*core,inner)
-	_triangle(center+up*core,center-up*core,center-right*core,inner)
-	if level>=2:
-		var aureole := radius*(0.58+0.12*age)
-		_ring(center-normal*0.009,right,up,aureole,0.030,0.0,TAU,INK,fade*0.71,8,false)
-		_ring(center+normal*0.004,right,up,aureole,0.015,0.0,TAU,tint,fade*0.90,8,false)
+	var rays := 5 if level==1 else (8 if level==2 else 12)
+	var core := radius*0.23*(1.0-age*0.55)
+	_soft_glow(center-normal*0.009,right,up,radius*0.81,radius*0.64,tint.lerp(VIOLET,0.18),fade*0.48,16)
+	_soft_glow(center,right,up,core*1.9,core*1.47,tint.lerp(WHITE,0.55),fade*0.78,12)
+	_soft_glow(center+normal*0.012,right,up,core*0.74,core*0.68,WHITE,fade,10)
 	for i in range(rays):
-		var a := TAU*float(i)/float(rays)+0.17+float(level)*0.11
+		var a := TAU*float(i)/float(rays)+0.17+float(level)*0.11+sin(float(i)*17.17)*0.23
 		var radial := right*cos(a)+up*sin(a)
 		var tangent := up*cos(a)-right*sin(a)
-		var reach := radius*(1.12 if i%3==0 else 0.75)
-		var start := center+radial*core*0.65
-		var width := radius*(0.095 if level==1 else 0.12)
-		_triangle(start+tangent*width,center+radial*reach,start-tangent*width,outline_dark)
-		_triangle(start+tangent*width*0.66,center+radial*reach*0.90,start-tangent*width*0.66,edge)
-		if i%2==0:
-			_triangle(start+tangent*width*0.30,center+radial*reach*0.64,start-tangent*width*0.30,inner)
-	if level==3:
-		# Two strong punctuation marks make the heavy finale recognizable without gore.
-		for sign_value in [-1.0,1.0]:
-			var side_center := center+up*radius*float(sign_value)*0.85
-			_triangle(side_center-right*radius*0.18,side_center+up*radius*float(sign_value)*0.34,side_center+right*radius*0.22,edge)
+		var reach := radius*(0.55+0.65*(0.5+0.5*sin(float(i)*2.73+1.14)))
+		var start := center+radial*core*0.44
+		var mid := center+radial*reach*0.52+tangent*sin(float(i)*3.11)*radius*0.06
+		var tip := center+radial*reach+tangent*sin(float(i)*1.81)*radius*0.10
+		var color:=tint.lerp(WHITE,0.48 if i%3==0 else 0.13)
+		var bright:=color;bright.a=fade*0.86
+		var soft:=color;soft.a=0.0
+		var width:=radius*(0.048+0.024*sin(float(i)*1.43+0.7))
+		_vertex(start,soft);_vertex(mid-tangent*width,soft);_vertex(mid,bright)
+		_vertex(start,soft);_vertex(mid,bright);_vertex(mid+tangent*width,soft)
+		_vertex(mid-tangent*width,soft);_vertex(tip,soft);_vertex(mid,bright)
+		_vertex(mid,bright);_vertex(tip,soft);_vertex(mid+tangent*width,soft)
+
+func _soft_glow(center:Vector3,right:Vector3,up:Vector3,width:float,height:float,tint:Color,opacity:float,segments:int)->void:
+	var bright:=tint;bright.a=opacity
+	var middle:=tint;middle.a=opacity*0.48
+	var edge:=tint;edge.a=0.0
+	for i in range(segments):
+		var a:=TAU*float(i)/float(segments)
+		var b:=TAU*float(i+1)/float(segments)
+		var d0:=(right*cos(a)*width+up*sin(a)*height)*(1.0+0.10*sin(a*3.0+0.9)+0.06*cos(a*5.0))
+		var d1:=(right*cos(b)*width+up*sin(b)*height)*(1.0+0.10*sin(b*3.0+0.9)+0.06*cos(b*5.0))
+		var p0:=center+d0*0.44;var p1:=center+d1*0.44
+		_vertex(center,bright);_vertex(p0,middle);_vertex(p1,middle)
+		_vertex(p0,middle);_vertex(center+d0,edge);_vertex(center+d1,edge)
+		_vertex(p0,middle);_vertex(center+d1,edge);_vertex(p1,middle)
 
 func _triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color) -> void:
 	_vertex(a,tint)
@@ -735,6 +750,7 @@ func _triangle(a: Vector3, b: Vector3, c: Vector3, tint: Color) -> void:
 	_vertex(c,tint)
 
 func _ring(center: Vector3, axis_x: Vector3, axis_y: Vector3, radius: float, width: float, start: float, arc: float, tint: Color, opacity: float, segments: int, tapered: bool) -> void:
+	var atmospheric:=segments>5
 	for i in range(segments):
 		var f0 := float(i)/float(segments)
 		var f1 := float(i+1)/float(segments)
@@ -748,10 +764,27 @@ func _ring(center: Vector3, axis_x: Vector3, axis_y: Vector3, radius: float, wid
 		var c1 := tint
 		c0.a = opacity*(0.20+0.80*sin(f0*PI) if tapered else 1.0)
 		c1.a = opacity*(0.20+0.80*sin(f1*PI) if tapered else 1.0)
-		var inner0 := center+radial0*(radius-w0)
-		var outer0 := center+radial0*(radius+w0)
-		var inner1 := center+radial1*(radius-w1)
-		var outer1 := center+radial1*(radius+w1)
+		var r0:=radius;var r1:=radius
+		if atmospheric:
+			# Perturb globally by angle so neighbouring layers share a flowing
+			# silhouette, with narrow transparent gaps instead of a perfect ring.
+			r0+=radius*(0.047*sin(p0*3.0+0.52)+0.028*cos(p0*7.0))
+			r1+=radius*(0.047*sin(p1*3.0+0.52)+0.028*cos(p1*7.0))
+			w0*=0.73+0.27*cos(p0*5.1+0.8);w1*=0.73+0.27*cos(p1*5.1+0.8)
+			c0.a*=0.54+0.46*pow(0.5+0.5*sin(p0*6.0+1.3),1.6)
+			c1.a*=0.54+0.46*pow(0.5+0.5*sin(p1*6.0+1.3),1.6)
+		var inner0 := center+radial0*(r0-w0)
+		var outer0 := center+radial0*(r0+w0)
+		var inner1 := center+radial1*(r1-w1)
+		var outer1 := center+radial1*(r1+w1)
+		if atmospheric:
+			var mid0:=center+radial0*r0;var mid1:=center+radial1*r1
+			var transparent:=tint;transparent.a=0.0
+			_vertex(inner0,transparent);_vertex(mid0,c0);_vertex(mid1,c1)
+			_vertex(inner0,transparent);_vertex(mid1,c1);_vertex(inner1,transparent)
+			_vertex(mid0,c0);_vertex(outer0,transparent);_vertex(outer1,transparent)
+			_vertex(mid0,c0);_vertex(outer1,transparent);_vertex(mid1,c1)
+			continue
 		_vertex(inner0,c0)
 		_vertex(outer0,c0)
 		_vertex(outer1,c1)
@@ -783,17 +816,10 @@ func _draw_particle(spark: Dictionary, right: Vector3, up: Vector3) -> void:
 		_vertex(center-travel*trail,tail_color)
 		_vertex(center+lateral*size*0.60,color)
 		_vertex(center-lateral*size*0.60,color)
-		_diamond(center+travel*size*0.30,right,up,size*0.60,size*0.74,color,color.a)
+		_soft_glow(center+travel*size*0.30,right,up,size*0.95,size*0.70,color,color.a,7)
 		return
 
-	var tip := up*size*1.5
-	var side := right*size
-	_vertex(center+tip,color)
-	_vertex(center+side,color)
-	_vertex(center-tip,color)
-	_vertex(center+tip,color)
-	_vertex(center-tip,color)
-	_vertex(center-side,color)
+	_soft_glow(center,right,up,size*0.90,size*1.2,color,color.a,7)
 
 func _vertex(point: Vector3,color: Color) -> void:
 	effect_mesh.surface_set_color(color)

@@ -2,6 +2,17 @@
 
 Prototipo local Godot 4.7.2. Personaje original, modelo y clips Meshy existentes.
 
+## Entrega actual — V9 Movilidad Meshy
+
+Cinco clases jugables, 18 criaturas humanoides y 28 animaciones Meshy en el catálogo. El paquete `Running.zip` aporta cinco clips retargeteados a 60 FPS; RunFast y Luna II se conservan sin duplicar sus fuentes. La movilidad incluye efectos orgánicos, estelas graduadas por velocidad y frenado automático.
+
+- **Alt + WASD:** caminar. **WASD:** correr. **Ctrl + WASD:** RunFast en tierra. **Shift + WASD:** sprint. Suelta la dirección para frenar.
+- **Espacio / F:** despegue y planeo. **Shift** en vuelo: sprint aéreo. **Ctrl** en vuelo: descender.
+- **L:** laboratorio; selecciona una clase y pulsa **Usar Running.zip** para aplicar sus seis movimientos de movilidad sin cambiar habilidades, combos ni otras clases. **V:** asignaciones individuales. **U:** habilidades. **C:** cambiar clase.
+- [Demostración real de la movilidad](design/animation-lab/meshy-mobility-v9/NostOnline-movilidad-v9.mp4), [entrega y pruebas V9](design/animation-lab/meshy-mobility-v9/ENTREGA_V9.md), [VFX V8](design/animation-lab/organic-vfx-v8/ENTREGA_V8.md).
+
+Para desarrollar, importa `project.godot` en Godot 4.7.2. Los recursos nativos incluidos en el repositorio son suficientes para ejecutar el juego; Blender solo es necesario para editar o generar nuevas animaciones/mallas. Para exportar en Windows usa `python build-tools/build_windows.py --output meshy-mobility-v9` (requiere el ejecutable y las plantillas de exportación de Godot; ver el script). Los EXE y ZIP de distribución se mantienen fuera de Git.
+
 ## Ejecutable Windows — versión principal
 
 [**NostOnline.exe**](windows_build/NostOnline.exe) es la versión autónoma Windows x64: empaqueta el juego, permite iniciarlo sin el editor de Godot y utiliza Forward+ de manera predeterminada. [Paquete portátil ZIP](windows_build/NostOnline-Windows-x64.zip). Si el equipo no admite el renderizador avanzado, usa `windows_build/JugarCompatible.cmd`.
@@ -24,13 +35,13 @@ La presentación jugable y el laboratorio utilizan exclusivamente 3D a resoluci�
 
 Se mantuvieron cámara isométrica, reglas, clases, biblioteca y asignaciones. [Pruebas y video de la renovación 3D](design/animation-lab/isometric-pilot/README.md).
 
-## Animaciones Meshy por clase (entrega actual)
+## Animaciones Meshy por clase (historial anterior a V9)
 
 **V** abre las asignaciones: cinco clases activas, trece acciones compatibles y exclusivamente clips descargados de Meshy. **Vista previa** abre el laboratorio; **Aplicar y guardar** vincula la animación al personaje elegido. **Esc** vuelve al juego y **C** cambia de clase. Las preferencias se guardan por clase, y se conserva un respaldo exacto de cualquier asignación antigua que ya no sea compatible antes de volver a guardar.
 
 La carrera predeterminada de WASD emplea el movimiento natural de Meshy; Shift usa el RunFast proporcionado por el usuario. Los dos son reasignables. **J** ejecuta Combo 1-2 y **K** el combo de patadas; `J/K` y cierre de cadena admiten ambos clips completos. Habilidades y mecánicas existentes se conservan, pero las poses sin equivalente Meshy no aparecen como animaciones elegibles.
 
-## Laboratorio de animación (Windows)
+## Laboratorio de animación (historial anterior a V9)
 
 - Pulsa **L** en el juego. Hay 22 fuentes Meshy: reposo y giros, tierra, vuelo/planeo y combos. Los controles rápidos muestran las nuevas animaciones directamente.
 - Puedes buscar, cambiar personaje, revisar cámara y velocidad, avanzar fotograma a fotograma y comparar A/B. Los movimientos sin acción equivalente aparecen solo como vista previa, sin asignarlos incorrectamente a un estado.
@@ -39,7 +50,7 @@ La carrera predeterminada de WASD emplea el movimiento natural de Meshy; Shift u
 
 ## Ejecutar
 - Abre `windows_build/NostOnline.exe` para jugar; abre `project.godot` en Godot para desarrollo.
-- WASD: caminar. Shift: correr. 1, 2, 3: vistas preliminares de poderes astrales. R: reiniciar.
+- Consulta los controles de V9 al inicio de este documento. 1, 2, 3 son alias de las habilidades 4, 5, 6. R: reiniciar.
 - Reúne las tres esencias del santuario para obtener XP, niveles y un punto Job de prueba.
 
 ## Alcance

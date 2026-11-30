@@ -15,6 +15,7 @@ const FX=preload("res://fantasy_combat_presentation.gd")
 const CLASSES=preload("res://demo_classes.gd")
 
 var controller
+var preview_camera:Camera3D
 var initial_class:=3
 var selected_class:=3
 var selected_skill:=""
@@ -173,7 +174,7 @@ func select_class(class_id:int)->void:
 		var idx:=catalogue_list.add_item(String(skill.label)+"   ·   "+("Sin costo" if float(skill.cost)==0.0 else "%d Alma"%int(skill.cost)))
 		catalogue_list.set_item_metadata(idx,String(skill.id));catalogue_list.set_item_tooltip(idx,String(skill.summary))
 	var first:String=controller.get_assignment(class_id,0)
-	if first.is_empty():first=String(controller.get_catalogue(class_id)[0].id)
+	if not controller.is_skill_available(first):first=String(controller.get_catalogue(class_id)[0].id)
 	select_skill(first)
 	_feedback("Configurando %s. Las otras clases conservan sus propias ranuras."%CLASSES.CLASSES[class_id].name)
 
@@ -182,7 +183,7 @@ func _on_catalogue_item(index:int)->void:
 
 func select_skill(skill_id:String)->void:
 	var spec:Dictionary=controller.get_skill(skill_id)
-	if spec.is_empty() or int(spec.class_id)!=selected_class:return
+	if spec.is_empty() or int(spec.class_id)!=selected_class or not controller.is_skill_available(skill_id):return
 	selected_skill=skill_id
 	_updating=true
 	for i in range(catalogue_list.item_count):
@@ -190,7 +191,7 @@ func select_skill(skill_id:String)->void:
 	_updating=false
 	skill_title.text=String(spec.label)
 	skill_summary.text=String(spec.summary)
-	var duration_text:="Instantánea" if float(spec.duration)==0.0 else "%.1f s"%float(spec.duration)
+	var duration_text:="Canalización 7,2 s" if String(spec.id)==LOADOUT.LUNAR_ID else ("Instantánea" if float(spec.duration)==0.0 else "%.1f s"%float(spec.duration))
 	skill_metrics.text="Alma: %d   ·   Recarga: %.1f s   ·   Efecto: %s"%[int(spec.cost),float(spec.cooldown),duration_text]
 	_refresh_slots()
 	_start_preview(spec)
@@ -199,10 +200,11 @@ func _refresh_slots()->void:
 	for slot in range(slot_labels.size()):
 		var current:String=controller.get_assignment(selected_class,slot)
 		var data:Dictionary=controller.get_skill(current)
-		slot_labels[slot].text=String(data.get("label","Sin habilidad"))
-		slot_labels[slot].tooltip_text=String(data.get("summary","Ranura libre"))
+		var archived:bool=not data.is_empty() and not controller.is_skill_available(current)
+		slot_labels[slot].text=String(data.get("label","Sin habilidad"))+(" · Archivada" if archived else "")
+		slot_labels[slot].tooltip_text="Movimiento archivado. Restáuralo en L." if archived else String(data.get("summary","Ranura libre"))
 		slot_clear_buttons[slot].disabled=current.is_empty()
-		if slot<assign_buttons.size():assign_buttons[slot].disabled=selected_skill.is_empty() or current==selected_skill
+		if slot<assign_buttons.size():assign_buttons[slot].disabled=not controller.is_skill_available(selected_skill) or current==selected_skill
 
 func _preview_slot(slot:int)->void:
 	var id:String=controller.get_assignment(selected_class,slot)
@@ -260,6 +262,7 @@ func _build_stage(display:TextureRect)->void:
 				mesh.set_surface_override_material(surface,pair.smooth)
 	preview_fx=FX.new();world.add_child(preview_fx)
 	var camera:=Camera3D.new();camera.projection=Camera3D.PROJECTION_ORTHOGONAL;camera.size=3.34;world.add_child(camera);camera.position=Vector3(2.9,3.1,4.8);camera.look_at(Vector3(0,0.93,0));camera.current=true
+	preview_camera=camera
 	preview_anim.play("Idle");preview_anim.advance(0.0)
 
 func _mesh(parent:Node3D,mesh:Mesh,point:Vector3,tint:Color)->void:
@@ -286,6 +289,8 @@ func _start_preview(spec:Dictionary)->void:
 	preview_clip=controller.resolve_animation(preview_anim,String(spec.id))
 	preview_playing=not preview_clip.is_empty()
 	preview_elapsed=0.0
+	if is_instance_valid(preview_camera):preview_camera.size=3.34
+	preview_fx.scale=Vector3.ONE*(0.65 if String(spec.id)==LOADOUT.LUNAR_ID else 1.0)
 	preview_fx.clear()
 	if preview_playing:
 		preview_anim.stop();preview_anim.play(preview_clip);preview_anim.advance(0.0)
@@ -302,7 +307,9 @@ func _process(delta:float)->void:
 		preview_anim.seek(minf(preview_elapsed,duration-0.00001),true)
 		preview_avatar.sync(false)
 		preview_fx.show_state(String(preview_spec.visual),phase,2 if String(preview_spec.effect)=="guard" else -1)
+		if String(preview_spec.visual)=="meshy_skill/monje_luna_2" and is_instance_valid(preview_camera):preview_camera.size=lerpf(3.34,4.2,smoothstep(0.12,0.72,phase))
 		if phase>=1.0:
+			if is_instance_valid(preview_camera):preview_camera.size=3.34
 			preview_playing=false;preview_fx.clear();preview_anim.play("Idle",0.12);preview_anim.advance(0.12);preview_avatar.sync(true)
 			preview_status.text="Vista de prueba terminada · puedes repetirla"
 	else:

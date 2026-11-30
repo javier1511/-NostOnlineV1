@@ -58,38 +58,58 @@ def strips(name, pieces, steps=48):
 def envelope(t):
     return math.sin(math.pi * (0.035 + .93*t))**0.7
 
+# The three families of streamers deliberately avoid parallel rails. Their
+# paths turn, split, narrow and drift differently on either flank. Each strip
+# has its own width envelope; the runtime shader further erodes its edges.
+def meander(t, phase, frequency=4.4):
+    return math.sin(math.pi*t)**0.8 * (0.69*math.sin(t*frequency+phase)+0.31*math.sin(t*frequency*2.41+phase*1.37))
+
+def ens(t, phase):
+    return envelope(t)*(0.80+0.20*math.sin(6.7*t+phase)+0.08*math.cos(15.2*t+phase*0.7))
+
 pieces = []
 for side in (-1, 1):
-    pieces.append((lambda t,s=side:(s*(.33+.50*t+.16*math.sin(math.pi*t)),.055+.025*math.sin(math.pi*t),.35-2.5*t), lambda t:.235*envelope(t), lambda t:0.08))
-    pieces.append((lambda t,s=side:(s*(.54+.58*t),.19+.09*math.sin(math.pi*t),.20-2.12*t),lambda t:.095*envelope(t),lambda t:0.46))
+    phase = 1.6 if side == 1 else 4.1
+    pieces.append((lambda t,s=side,p=phase:(s*(.30+.57*t+.15*math.sin(math.pi*t))+.13*meander(t,p),.055+.070*math.sin(t*math.pi)+.029*meander(t,p+2),.28-(2.42 if s==1 else 2.18)*t), lambda t,p=phase:.26*ens(t,p), lambda t,p=phase:.23+.48*meander(t,p)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.49+.67*t)+.20*meander(t,p+2),.13+.12*math.sin(t*math.pi*1.15)+.09*meander(t,p),.12-2.03*t),lambda t,p=phase:.13*ens(t,p+1.8),lambda t,p=phase:.61+.58*meander(t,p+2)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.56+.41*t)+.12*meander(t,p+3),.035+.12*t,.02-1.54*t),lambda t,p=phase:.072*ens(t,p+2),lambda t,p=phase:.11+.45*meander(t,p)))
 strips("RunSlipstream", pieces)
 
 pieces = []
 for side in (-1, 1):
-    pieces.append((lambda t,s=side:(s*(.40+.66*math.sin(t*math.pi*.66)+.25*t),.09+.22*math.sin(t*math.pi*1.3),.25-3.2*t),lambda t:.24*envelope(t),lambda t:0.40))
-    pieces.append((lambda t,s=side:(s*(.51+.52*t),-.19+.21*math.sin(math.pi*t),.14-2.7*t),lambda t:.085*envelope(t),lambda t:1.18))
-    pieces.append((lambda t,s=side:(s*(.68+.92*t),.16+.13*math.sin(t*math.pi),-.25-2.9*t),lambda t:.046*envelope(t),lambda t:0.55))
+    phase = 2.7 if side == 1 else 5.3
+    pieces.append((lambda t,s=side,p=phase:(s*(.52+.65*math.sin(t*math.pi*.66)+.28*t)+.30*meander(t,p),-.02+.20*math.sin(t*math.pi*1.3)+.16*meander(t,p+1),.14-(3.44 if s==1 else 3.01)*t),lambda t,p=phase:.28*ens(t,p),lambda t,p=phase:.44+.63*meander(t,p)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.55+.56*t)+.23*meander(t,p+2),-.29+.24*math.sin(math.pi*t)+.09*meander(t,p),-.02-2.7*t),lambda t,p=phase:.13*ens(t,p+3),lambda t,p=phase:1.18+.55*meander(t,p)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.72+.86*t)+.17*meander(t,p+1),.10+.18*math.sin(t*math.pi)+.17*meander(t,p+2),-.32-3.04*t),lambda t,p=phase:.082*ens(t,p+1),lambda t,p=phase:.55+.74*meander(t,p)))
 strips("GlideStreamers", pieces)
 
 pieces = []
 for side in (-1, 1):
-    pieces.append((lambda t,s=side:(s*(.53+.95*math.sin(t*math.pi*.54)+.36*t),.17+.55*math.sin(t*math.pi*.85),.25-4.65*t),lambda t:.31*envelope(t),lambda t:0.64))
-    pieces.append((lambda t,s=side:(s*(.70+1.02*t),-.21-.25*math.sin(t*math.pi),.2-4.25*t),lambda t:.16*envelope(t),lambda t:0.71))
-    pieces.append((lambda t,s=side:(s*(.91+1.08*t),.45+.29*math.sin(t*math.pi),-.2-4.6*t),lambda t:.067*envelope(t),lambda t:0.8))
-    pieces.append((lambda t,s=side:(s*(.41+.20*t),-.34+.10*math.sin(t*math.pi),-.35-4.8*t),lambda t:.08*envelope(t),lambda t:0.29))
+    phase = 0.8 if side == 1 else 3.4
+    pieces.append((lambda t,s=side,p=phase:(s*(.60+.83*math.sin(t*math.pi*.54)+.43*t)+.26*meander(t,p),.01+.42*math.sin(t*math.pi*.85)+.29*meander(t,p+1),.13-(4.54 if s==1 else 4.86)*t),lambda t,p=phase:.34*ens(t,p),lambda t,p=phase:.71+.75*meander(t,p)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.73+.98*t)+.31*meander(t,p+3),-.24-.15*math.sin(t*math.pi)+.17*meander(t,p),-.08-4.27*t),lambda t,p=phase:.19*ens(t,p+2),lambda t,p=phase:.71+.68*meander(t,p+1)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.99+1.06*t)+.19*meander(t,p+2),.33+.20*math.sin(t*math.pi)+.23*meander(t,p),-.31-4.03*t),lambda t,p=phase:.083*ens(t,p+1),lambda t,p=phase:.8+.89*meander(t,p+1)))
+    pieces.append((lambda t,s=side,p=phase:(s*(.47+.23*t)+.17*meander(t,p+4),-.43+.16*math.sin(t*math.pi),-.38-4.54*t),lambda t,p=phase:.09*ens(t,p),lambda t,p=phase:.29+.62*meander(t,p+1)))
 strips("CometMantle", pieces, 56)
 
-def ring(name, sections, radius, width, vertical=False, segments=64):
+def swept_lobes(name, sections, radius, width, vertical=False, segments=40):
+    # Broken wake lobes instead of a perfect circle. Each arc has a displaced
+    # center, changing radius/width, uneven bow, and wedge-shaped end fades.
     vertices, faces, uvs = [], [], []
-    for start, end in sections:
+    for k, (start, end) in enumerate(sections):
         offset = len(vertices)
+        phase=1.71*k+0.9
         for i in range(segments+1):
             t=i/segments
-            a=start+(end-start)*t
+            a=start+(end-start)*t+.09*math.sin(math.pi*t)*math.sin(5*t+phase)
+            wobble=1+.10*math.sin(a*3+phase)+.09*math.cos(t*5.3+phase)
+            envelope_width=width*(.04+.96*math.sin(math.pi*t)**0.77)*(1+.22*math.sin(t*9+phase))
             for j in range(5):
                 u=j/4
-                r=radius+width*(2*u-1)
-                p=(math.cos(a)*r, math.sin(a)*r,0) if vertical else (math.cos(a)*r,.012,math.sin(a)*r)
+                r=radius*wobble+envelope_width*(2*u-1)
+                shift=.09*math.sin(phase)
+                skew=.13*math.sin(t*math.pi)*math.sin(phase+t*3)
+                p=(math.cos(a)*r+shift, math.sin(a)*r*.78+skew,-.15-t*.23+.09*math.sin(a*2+phase)) if vertical else (math.cos(a)*r+shift,.009+.039*math.sin(t*math.pi),math.sin(a)*r*.91+skew)
                 vertices.append(p)
                 uvs.append((u,t))
         for i in range(segments):
@@ -98,9 +118,10 @@ def ring(name, sections, radius, width, vertical=False, segments=64):
                 faces.append((v,v+1,v+6,v+5))
     return mesh_object(name, vertices, faces, uvs)
 
-ring("FootCrescent",[(math.pi*1.02,math.pi*1.98)],.62,.16)
-ring("ShockRing",[(0,2*math.pi)],1.0,.18,True)
-ring("ShockArcHalo",[(.14,math.pi*.82),(math.pi*1.12,math.pi*1.90)],1.28,.12,True,40)
+# Compatibility names retained for existing pools; there is no closed ring.
+swept_lobes("FootCrescent",[(3.27,4.36),(4.70,5.32),(5.61,6.15)],.67,.225)
+swept_lobes("ShockRing",[(.11,1.19),(1.70,2.53),(3.37,4.29),(4.80,5.92)],1.0,.26,True)
+swept_lobes("ShockArcHalo",[(.35,1.38),(2.15,2.87),(3.50,4.61),(5.30,5.83)],1.18,.185,True,32)
 # One soft tapered dart with two crossing fins, pointing toward +Z.
 strips("AetherMote",[
     (lambda t:(0,0,.38-1.15*t),lambda t:.075*envelope(t),lambda t:0),

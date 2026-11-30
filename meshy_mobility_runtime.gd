@@ -5,6 +5,19 @@ extends RefCounted
 ## and animation source identity remain unchanged.
 const CATALOG=preload("res://meshy_animation_catalog.gd")
 const FOOT=preload("res://sprint_foot_plant.gd")
+const UPLOADED := preload("res://assets/characters/eclipse-monk/locomotion/meshy_mobility.res")
+
+static func install_uploaded(player:AnimationPlayer)->void:
+	# The archive is packed against the same 54-bone canonical rig. Only the
+	# animation library is installed; never replace the current class model.
+	if not player.has_animation_library("meshy_mobility"):
+		player.add_animation_library("meshy_mobility",UPLOADED.duplicate(true))
+	var style:=player.get_animation_library("style")
+	if not style.has_animation("walk"):
+		var walk:=player.get_animation("meshy_mobility/walk") if player.has_animation("meshy_mobility/walk") else player.get_animation("custom/walk")
+		style.add_animation("walk",walk.duplicate(true))
+	if not style.has_animation("fast_run"):
+		style.add_animation("fast_run",player.get_animation("style/runfast").duplicate(true))
 const AIR_ROOT=["monk_flight_takeoff","v4_monk_flight_takeoff","monk_flight_land","v4_monk_flight_land"]
 const LOOP_IDS=["Idle","Walk_Backward_inplace","Lean_Forward_Sprint_inplace","monk_astral_sprint","v4_monk_run_astral","v4_monk_run_normal","monk_flight_glide","v4_monk_flight_glide","monk_flight_hover","v4_monk_flight_boost"]
 

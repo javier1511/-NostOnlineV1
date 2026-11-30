@@ -101,6 +101,42 @@ class RigBinding extends RefCounted:
 	var last_clip:=""
 	var height:=0.0
 	var driver:Driver
+	# Conservative animated bounds with padding. The notifier gives native
+	# visibility events; the synchronous plane test avoids a one-frame stale
+	# notification when the camera cuts/turns toward a previously culled mesh.
+	var notifier:VisibleOnScreenNotifier3D
+	var pose_bounds:=AABB()
+	var pose_updates:=0
+	var frustum_skips:=0
+
+	func setup_visibility(bounds:AABB)->void:
+		pose_bounds=bounds
+		notifier=VisibleOnScreenNotifier3D.new()
+		notifier.name="VisibilidadPosesBestiario"
+		notifier.aabb=pose_bounds
+		home.add_child(notifier)
+
+	func intersects_camera()->bool:
+		if not is_instance_valid(home) or not home.is_inside_tree():return true
+		# When the model is inspected separately (without a camera), preserve
+		# the source behavior. Never suppress its initial grounded pose.
+		var camera:=home.get_viewport().get_camera_3d()
+		if not is_instance_valid(camera) or pose_bounds.size.length_squared()<0.001:return true
+		var planes:=camera.get_frustum()
+		if planes.size()!=6:return true
+		var tr:=home.global_transform
+		var center:=tr*pose_bounds.get_center()
+		var half:=pose_bounds.size*0.5
+		for plane:Plane in planes:
+			# Project the three oriented world extents onto each plane. Positive
+			# signed distance means outside (Godot camera-frustum convention).
+			var n:=plane.normal
+			var radius:=absf(n.dot(tr.basis.x))*half.x+absf(n.dot(tr.basis.y))*half.y+absf(n.dot(tr.basis.z))*half.z
+			if plane.distance_to(center)>radius:return false
+		return true
+
+	func debug_state()->Dictionary:
+		return {"pose_updates":pose_updates,"frustum_skips":frustum_skips,"last_tick":last_tick,"near_frustum":intersects_camera(),"notifier_active":is_instance_valid(notifier) and notifier.is_inside_tree()}
 
 	func sample_soles(mesh:MeshInstance3D)->void:
 		# Sample mesh skin rather than assuming toe joints lie on shoe soles.
@@ -114,6 +150,9 @@ class RigBinding extends RefCounted:
 		for bone_name in FEET:
 			var bone:=skeleton.find_bone(bone_name)
 			if bone>=0:by_foot[bone]=[]
+		var skin_to_home:=home.global_transform.affine_inverse()*skeleton.global_transform
+		var bind_poses:Array[Transform3D]=[]
+		for slot in range(mesh.skin.get_bind_count()):bind_poses.append(mesh.skin.get_bind_pose(slot))
 		for surf in range(mesh.mesh.get_surface_count()):
 			var arrays:=mesh.mesh.surface_get_arrays(surf)
 			var vertices:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
@@ -125,19 +164,29 @@ class RigBinding extends RefCounted:
 			for i in range(0,vertices.size(),maxi(1,int(vertices.size()/12000.0))):
 				var dominant:=-1
 				var largest:=0.0
-				var terms:Array[Dictionary]=[]
+				var first:=i*stride
+				# Scan influence weights first. Skip non-shoe vertices without any
+				# per-vertex dictionary allocation, bind transform or string work.
 				for j in range(stride):
-					var weight:float=weights[i*stride+j]
-					var slot:int=indices[i*stride+j]
+					var weight:float=weights[first+j]
+					var slot:int=indices[first+j]
 					if weight<0.001 or slot<0 or slot>=bind_map.size():continue
-					var bone:=bind_map[slot]
+					var bone:int=bind_map[slot]
 					if bone<0:continue
 					if weight>largest:dominant=bone;largest=weight
-					terms.append({"bone":bone,"point":mesh.skin.get_bind_pose(slot)*vertices[i],"weight":weight})
-				if not by_foot.has(dominant) or terms.is_empty():continue
+				if not by_foot.has(dominant):continue
+				var terms:Array[Dictionary]=[]
+				for j in range(stride):
+					var weight:float=weights[first+j]
+					var slot:int=indices[first+j]
+					if weight<0.001 or slot<0 or slot>=bind_map.size():continue
+					var bone:int=bind_map[slot]
+					if bone<0:continue
+					terms.append({"bone":bone,"point":bind_poses[slot]*vertices[i],"weight":weight})
+				if terms.is_empty():continue
 				var p:=Vector3.ZERO
 				for term in terms:p+=(neutral[term.bone]*term.point)*float(term.weight)
-				var y:=home.to_local(skeleton.to_global(p)).y
+				var y:float=(skin_to_home*p).y
 				by_foot[dominant].append({"y":y,"terms":terms})
 		for entries:Array in by_foot.values():
 			entries.sort_custom(func(a:Dictionary,b:Dictionary)->bool:return a.y<b.y)
@@ -151,13 +200,19 @@ class RigBinding extends RefCounted:
 			lowest=minf(lowest,home.to_local(skeleton.to_global(p)).y)
 		return lowest
 
-	func advance(elapsed:float,clip:="Idle")->bool:
+	func advance(elapsed:float,clip:="Idle",force_initial:=false)->bool:
 		if driver==null or not is_instance_valid(skeleton):return false
+		if not force_initial and not intersects_camera():
+			frustum_skips+=1
+			# Keep last_tick unchanged. The next visible call samples current
+			# animation time, not the old frozen pose or an incremental catch-up.
+			return true
 		var tick:=int(floor(elapsed*SAMPLE_HZ))
 		if tick==last_tick and clip==last_clip:return true
 		var pose:=driver.sample(clip,elapsed)
 		if pose.is_empty():return false
 		last_tick=tick;last_clip=clip
+		pose_updates+=1
 		var inverse:=axes.inverse()
 		var world:Array[Basis]=[]
 		for i in range(skeleton.get_bone_count()):
@@ -236,6 +291,12 @@ static func attach(parent:Node3D,index:int,height:float,driver:Driver,override_p
 	for child in meshes:binding.sample_soles(child)
 	if binding.soles.size()<4:
 		home.free();return null
-	binding.advance(0.0)
+	# Include ample padding for animated limbs and root fitting. The box is in
+	# the home's local metres after class scaling, not raw bind centimetres.
+	var pad:=maxf(0.25,height*0.32)
+	var half:=bounds.size*ratio*0.5+Vector3.ONE*pad
+	var center:=Vector3(0,height*0.5,0)
+	binding.setup_visibility(AABB(center-half,half*2.0))
+	binding.advance(0.0,"Idle",true)
 	home.visible=false
 	return binding

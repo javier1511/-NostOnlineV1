@@ -1,14 +1,17 @@
 extends SceneTree
 const VIEW = preload("res://arcade_view.tscn")
 const CLOCK = preload("res://eclipse_combo.gd")
+const MESHY = preload("res://meshy_combat_runtime.gd")
 const FPS := 30
 var render := false
 var folder := ""
+var render_viewport:SubViewport
 func _initialize() -> void:
 	call_deferred("check_vfx")
 func make_view() -> Node:
 	var view = VIEW.instantiate()
-	root.add_child(view)
+	if is_instance_valid(render_viewport):render_viewport.add_child(view)
+	else:root.add_child(view)
 	view.arena.set_physics_process(false)
 	view.arena.anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	return view
@@ -20,49 +23,72 @@ func press(view: Node, key: int) -> void:
 func tick(arena: Node) -> void:
 	arena._physics_process(1.0/FPS)
 	arena.anim.advance(1.0/FPS)
+func stage_clip(arena:Node,pattern:String,stage:int)->Animation:
+	var action:="heavy" if pattern[stage]=="K" else "light"
+	var slot_id:=action
+	if stage==2 and not arena.motion_assignments.get_assignment(arena.active_class_index,"finisher").is_empty():slot_id="finisher"
+	var id:String=arena.motion_assignments.resolve_full_clip(arena.active_class_index,slot_id,MESHY.for_action(action))
+	return arena.anim.get_animation(id)
+
+func stage_markers(clip:Animation)->int:
+	var times:Array[float]=[]
+	for fraction in MESHY.contact_phases(clip):
+		var instant:=clampf(float(fraction)*clip.length,0.07,clip.length-0.07)
+		if times.is_empty() or instant>times.back()+0.045:times.append(instant)
+	return maxi(1,times.size())
+
 func sequence_frames(arena: Node, pattern: String) -> int:
-	# Account for the runtime clip override, not the old short J clip. Leave
-	# the original minimum window and additional time for visual echoes to fade.
+	# Each key now plays the real imported Meshy clip and may emit multiple
+	# authored accent markers. Preserve the native duration and all markers.
 	var seconds := 0.0
 	for stage in range(pattern.length()):
-		var heavy := pattern[stage]=="K"
-		seconds += CLOCK.HEAVY_TOTAL if heavy else (arena.combo.light_duration_override if arena.combo.light_duration_override>0.0 else float(CLOCK.LIGHT_TOTALS[stage]))
-		seconds += CLOCK.HITSTOP_ACCENT if heavy or stage==pattern.length()-1 else CLOCK.HITSTOP_LIGHT
-	return maxi(105,ceili((seconds+0.35)*FPS)+2)
+		var clip:=stage_clip(arena,pattern,stage)
+		seconds+=clip.length+float(stage_markers(clip))*maxf(CLOCK.HITSTOP_ACCENT,CLOCK.HITSTOP_LIGHT)
+	return maxi(105,ceili((seconds+1.1)*FPS)+2)
 func capture(name: String) -> void:
 	if not render:
 		return
 	await process_frame
 	await RenderingServer.frame_post_draw
-	assert(root.get_texture().get_image().save_png(folder.path_join(name+".png"))==OK)
+	var source:Viewport=render_viewport if is_instance_valid(render_viewport) else root
+	assert(source.get_texture().get_image().save_png(folder.path_join(name+".png"))==OK)
 func check_vfx() -> void:
 	root.size = Vector2i(1280,720)
 	render = OS.get_cmdline_user_args().has("--render-vfx")
-	folder = ProjectSettings.globalize_path("res://review_combat_vfx_v2/captures")
+	folder = ProjectSettings.globalize_path("res://design/animation-lab/organic-vfx-v8/combos" if OS.get_cmdline_user_args().has("--organic-v8") else "res://review_combat_vfx_v2/captures")
 	if render:
 		DirAccess.make_dir_recursive_absolute(folder)
+		root.size=Vector2i(96,96);root.borderless=true;root.set_flag(Window.FLAG_NO_FOCUS,true)
+		root.position=DisplayServer.screen_get_usable_rect().end-Vector2i(112,112)
+		render_viewport=SubViewport.new();render_viewport.size=Vector2i(1280,720)
+		render_viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS;root.add_child(render_viewport)
 	for pattern in ["JJJ","JJK","JKJ","JKK","KJJ","KJK","KKJ","KKK"]:
 		var view = make_view()
 		var arena = view.arena
 		for key in pattern:
 			press(view,KEY_K if key=="K" else KEY_J)
 		var hits := 0
+		var expected:Array[int]=[]
+		for i in range(3):expected.append(stage_markers(stage_clip(arena,pattern,i)))
+		var confirmed:Array[int]=[0,0,0]
+		var captured:=false
 		for f in range(sequence_frames(arena,pattern)):
 			tick(arena)
 			if arena.practice_hits>hits:
 				hits = arena.practice_hits
 				var event: Dictionary = arena.combo_fx.last_visual_event
-				assert(event.kind=="combat" and event.stage==hits)
-				assert(event.heavy==(pattern[hits-1]=="K"))
-				assert(event.pattern==pattern.substr(0,hits) or event.pattern==pattern)
-				if hits==3:
+				var stage:=int(event.stage)
+				assert(event.kind=="combat" and stage>=1 and stage<=3, "%s hit %d, last visual event %s"%[pattern,hits,event])
+				confirmed[stage-1]+=1
+				assert(event.heavy==(pattern[stage-1]=="K"))
+				assert(event.pattern==pattern.substr(0,stage) or event.pattern==pattern)
+				if stage==3 and not captured:
+					captured=true
 					assert(event.pattern==pattern)
 					if pattern=="JJJ" or pattern=="KKJ":
 						assert(arena.combat_echo.echoes.size()>0)
-					for t in range(3):
-						tick(arena)
 					await capture(pattern)
-		assert(hits==3)
+		assert(confirmed==expected,"%s confirmed %s expected authored markers %s"%[pattern,confirmed,expected])
 		assert(arena.combo.phase=="idle")
 		assert(arena.combat_echo.echoes.is_empty())
 		print("VFX ",pattern," OK")
@@ -112,5 +138,5 @@ func check_vfx() -> void:
 			tick(arena)
 		await capture("Q" if key==KEY_Q else "T")
 		view.free()
-	print("VFX QA: 24 contact events, eight signatures, echoes, guard stages and temporal seals verified.")
+	print("VFX QA: authored Meshy contact markers, eight signatures, echoes, guard stages and temporal seals verified.")
 	quit()

@@ -1,0 +1,94 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "evidence": [
+    {
+      "file": "movimientos-en-partida.jpg",
+      "sha256": "7a20ed130ee901ebe6d89cb2166359d9b18ad5baa33fb8c868338d6351bc2ea3",
+      "resolution_sent": [
+        1037,
+        1280
+      ]
+    },
+    {
+      "file": "movimientos-detalle.jpg",
+      "sha256": "392e0fcde10b89ffd4fa1ee1bf5de64ff2d7498f90faad9dfe30e94bba2cba1c",
+      "resolution_sent": [
+        1037,
+        1280
+      ]
+    },
+    {
+      "file": "01_caminar_detalle.png",
+      "sha256": "2774862bd3635f06748bf75b64d816b1f8dcfef3e69f49635d81fe5edceae542",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "02_correr_detalle.png",
+      "sha256": "634af1d8aa817ec41a4265a7e5c85cc8f89313d13b5886c57251a3641c93eaa7",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "03_runfast_detalle.png",
+      "sha256": "546f0edce17fa4acdd9de148b1ea71fa090f359079abc7a5ceefe95d14a7fd8c",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "04_sprint_detalle.png",
+      "sha256": "8c9a2614b508a4f1ef0ab45f148d663e109689ea576c09fc11c422e3cb60fe8d",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "05_frenar_detalle.png",
+      "sha256": "7d176719db6d38e992678ee3f4937ef1fb4063d35a9b8995726d79ec539498c5",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "06_planear_detalle.png",
+      "sha256": "27fc704edfaa3a7c75b65e7c24a7893a126f7e3d45fc77b0a77ad7e183314264",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "07_sprint_aereo_detalle.png",
+      "sha256": "6c60c2d48e022af775c216eb2b60293571c650fc8cf3aad6e3d515a1836cc844",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 10316,
+    "candidatesTokenCount": 925,
+    "totalTokenCount": 11241,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 9920
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 396
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": "Como Director de Arte de **NostOnline**, he analizado el paquete de animaciones Meshy. Mi valoración es técnica, estética y funcional, enfocada en la legibilidad del personaje en un entorno isométrico.\n\n### Valoración por Fases\n\n1.  **Caminar (01_caminar): 6/10.** Silueta clara, pero falta \"peso\" en la pisada. El personaje parece flotar ligeramente sobre el suelo.\n2.  **Carrera (02_correr): 5/10.** Postura demasiado erguida para una carrera funcional. Falta inclinación hacia adelante para transmitir impulso.\n3.  **Aceleración (03_runfast): 7/10.** Buena intención en la postura, pero los efectos de estela (VFX) se sienten desconectados del centro de gravedad del personaje.\n4.  **Sprint terrestre (04_sprint): 8/10.** La mejor de las terrestres. La jerarquía visual es correcta; el personaje se siente rápido y el VFX acompaña bien la dirección.\n5.  **Detenerse (05_frenar): 4/10.** Muy rígida. Falta una fase de \"anticipación\" o contrapeso (inclinación hacia atrás) para vender la inercia de la frenada.\n6.  **Planeo (06_planear): 6/10.** La pose es estática. Falta una ligera oscilación o \"flotabilidad\" en los brazos para que no parezca una pose de T-pose rígida.\n7.  **Sprint aéreo (07_sprint_aereo): 9/10.** Espectacular. El ángulo de inclinación y la estela dorada venden perfectamente la velocidad y el poder.\n\n**Nota Global: 6.4/10**\n\n---\n\n### Correcciones Visuales Prioritarias\n\nPara elevar la calidad del conjunto a un estándar profesional, debemos atacar estos tres puntos críticos:\n\n**1. Integración con el suelo y \"Weight-Painting\" (Referencia: 01_caminar y 05_frenar):**\n*   **Problema:** El personaje carece de una conexión sólida con el plano del suelo. En el caminar, los pies no \"anclan\" el peso; en la frenada, el personaje se detiene en seco sin transferir la energía al suelo.\n*   **Acción:** Ajustar los *keys* de contacto de los pies para que se hundan ligeramente en el suelo (evitando el *sliding*). En la frenada, añadir un *frame* de impacto donde el torso se incline hacia atrás para absorber la inercia antes de estabilizarse.\n\n**2. Coherencia de los VFX (Referencia: 03_runfast y 04_sprint):**\n*   **Problema:** Los efectos de estela son demasiado \"láminas\" y carecen de volumen. En el *RunFast*, el VFX parece una textura pegada a la espalda en lugar de una estela de energía que emana del movimiento.\n*   **Acción:** Aplicar un *shader* de transparencia con gradiente en los bordes de los VFX para que se integren mejor con el entorno. Reducir la opacidad en las zonas cercanas al cuerpo y aumentar la estela en los extremos para dar sensación de \"arrastre\" aerodinámico.\n\n**3. Organicidad de la silueta (Referencia: 06_planear):**\n*   **Problema:** La pose de planeo es demasiado simétrica y rígida, lo que rompe la inmersión.\n*   **Acción:** Introducir una ligera asimetría en la posición de los brazos y una leve rotación de la cadera. El personaje debe parecer que \"lucha\" contra el aire o que se desliza sobre él, no que está suspendido por hilos invisibles.\n\n**Conclusión:** Tienes una base sólida, especialmente en los estados de alta velocidad. El trabajo ahora debe centrarse en la **física del peso** y en **suavizar las transiciones** para que el personaje se sienta como un habitante real del mundo de NostOnline y no como un modelo 3D sobre un fondo."
+}

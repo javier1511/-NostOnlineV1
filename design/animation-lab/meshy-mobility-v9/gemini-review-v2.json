@@ -1,0 +1,110 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "evidence": [
+    {
+      "file": "movimientos-en-partida.jpg",
+      "sha256": "36eaea9724eaa5316c77fcd5fb083d816822ad2baaaf185fcc8dd75affb392bf",
+      "resolution_sent": [
+        1037,
+        1280
+      ]
+    },
+    {
+      "file": "movimientos-detalle.jpg",
+      "sha256": "06f069aebe1c458132718351d6d33b6eea27d8218997f91960ac36d2d7eeb730",
+      "resolution_sent": [
+        1037,
+        1280
+      ]
+    },
+    {
+      "file": "01_caminar_detalle.png",
+      "sha256": "5d1decadb54d44dacb9aa24fe84898e1308579ab35c878b1f15dd56c82439ff5",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "02_correr_detalle.png",
+      "sha256": "3112f98135f985533873e5528ed312ececcaac7755fdbb48aea2f1bebd603004",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "03_runfast_detalle.png",
+      "sha256": "0447c222ba9fc93bc97c15f12dc3b27f03cdf67626ba758f3b20ca7920ee7b00",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "04_sprint_detalle.png",
+      "sha256": "90a43aefd5a836461bc27616a2e38d8cd201e3e34ebff372a0fd192b33713a16",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "05_frenar_detalle.png",
+      "sha256": "fbfa588aab697a2f059e15c5a62f30a0c138898f4c929d8da82dd0a6615dc86b",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "06_planear_detalle.png",
+      "sha256": "9163fc94de72b30266fcc87ed6d5c31b407b990c61159e09cf0f4e575837f2e4",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "07_sprint_aereo_detalle.png",
+      "sha256": "8b04e062eb60c56882ea2c778c2d4af0471c3e32f8dd8c770fada7403b8e7327",
+      "resolution_sent": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "secuencia-1.jpg",
+      "sha256": "c74286007208c9634e3655c32762043d15bfdbf1fc7209d4ebba0ffda953d596",
+      "resolution_sent": [
+        1280,
+        1080
+      ]
+    },
+    {
+      "file": "secuencia-2.jpg",
+      "sha256": "fb3c6131fe66d289d007259581161e5755e06e0b964a836a4c841c3f3e2c2b2e",
+      "resolution_sent": [
+        1280,
+        810
+      ]
+    }
+  ],
+  "usage": {
+    "promptTokenCount": 12579,
+    "candidatesTokenCount": 850,
+    "totalTokenCount": 13429,
+    "promptTokensDetails": [
+      {
+        "modality": "IMAGE",
+        "tokenCount": 12092
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 487
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "review": "Como Director de Arte de **NostOnline**, he analizado el nuevo paquete de animaciones. Se nota una mejora sustancial en la intención del movimiento y la integración de los VFX, pero aún existen problemas de \"peso\" y \"lectura\" que impiden que el personaje se sienta integrado en el mundo isométrico.\n\nAquí mi evaluación técnica:\n\n### Evaluación por fases\n\n1.  **Caminar (6/10):** La postura es correcta, pero el apoyo de los pies sigue sintiéndose \"flotante\" sobre el suelo. Falta un ligero *squash* en el contacto para vender el peso.\n2.  **Correr (7/10):** Mucho mejor. La silueta es clara. El balanceo de brazos es coherente con la velocidad.\n3.  **RunFast (6/10):** La transición de pose es algo rígida. Se percibe una desconexión entre la inclinación del torso y la posición de las piernas.\n4.  **Sprint terrestre (8/10):** Es el punto más fuerte. Los VFX de estela son dinámicos y la postura de \"cazador\" (inclinado hacia adelante) comunica perfectamente la alta velocidad.\n5.  **Detenerse (5/10):** Sigue siendo el punto débil. La inercia no se siente real; el personaje se detiene de forma demasiado abrupta, perdiendo la sensación de fricción con el suelo.\n6.  **Planear (7/10):** La pose es icónica y clara. La integración con los VFX es buena, aunque el personaje parece \"colgado\" de un hilo invisible en lugar de estar impulsado por el aire.\n7.  **Sprint aéreo (7/10):** Es espectacular, pero los VFX son tan densos que a veces ocultan la silueta del personaje, dificultando la lectura en momentos de combate intenso.\n\n**Nota Global: 6.5/10**\n\n---\n\n### Correcciones prioritarias (Accionables)\n\n1.  **Ajuste de Fricción y Peso en \"Detenerse\" (Archivo: 05_frenar_detalle.png):**\n    *   **Problema:** El personaje se detiene en seco.\n    *   **Acción:** Añade un *overshoot* (sobre-extensión) en el torso hacia adelante al frenar, seguido de un pequeño ajuste hacia atrás para recuperar la verticalidad. El pie de apoyo debe deslizarse unos píxeles (fricción) antes de quedar anclado al suelo.\n\n2.  **Anclaje de Pies en \"Caminar\" y \"Correr\" (Archivo: secuencia-1.jpg):**\n    *   **Problema:** El personaje parece deslizarse sobre el suelo en lugar de caminar sobre él.\n    *   **Acción:** Revisa los *keyframes* de contacto. Asegúrate de que el pie que toca el suelo no tenga desplazamiento lateral (sliding) durante el frame de apoyo total. El centro de gravedad debe bajar ligeramente en el momento del contacto para simular la absorción del peso.\n\n3.  **Jerarquía Visual en \"Sprint Aéreo\" (Archivo: 07_sprint_aereo_detalle.png):**\n    *   **Problema:** Los VFX de estela compiten visualmente con el personaje.\n    *   **Acción:** Reduce la opacidad o el grosor de las líneas de estela en el centro (cerca del cuerpo) y mantén la intensidad solo en las puntas. Esto permitirá que la silueta del personaje sea el foco principal, manteniendo la espectacularidad sin sacrificar la legibilidad.\n\n**Nota final:** El camino es el correcto. La coherencia visual ha mejorado, pero el \"peso\" es lo que separa a un personaje genérico de uno que se siente parte real del mundo de NostOnline. Enfócate en la física de la inercia."
+}

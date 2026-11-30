@@ -18,7 +18,10 @@ func _panel(bg:Color,border:Color,radius:=8)->StyleBoxFlat:
 func _ready()->void:
 	name="BarraHabilidades"
 	mouse_filter=Control.MOUSE_FILTER_STOP
-	add_theme_stylebox_override("panel",_panel(Color("112030e8"),Color("967d56")))
+	var backdrop:=_panel(Color("10202efa"),Color("a28b64"))
+	backdrop.shadow_color=Color(0.015,0.025,0.045,0.75)
+	backdrop.shadow_size=7;backdrop.shadow_offset=Vector2(0,3)
+	add_theme_stylebox_override("panel",backdrop)
 	var content:=VBoxContainer.new();content.add_theme_constant_override("separation",3);add_child(content)
 	var header:=HBoxContainer.new();content.add_child(header)
 	class_label=Label.new();class_label.text="HABILIDADES";class_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
@@ -48,7 +51,7 @@ func refresh(class_id:int,soul:float,display_name:String)->void:
 		var id:=String(status.get("id",""));var title:=String(status.get("label","Sin asignar"))
 		if title.is_empty():title="Sin asignar"
 		var remaining:=float(status.get("remaining",0.0));var cost:=float(status.get("cost",0.0))
-		var state:="Sin asignar" if id.is_empty() else ("%.1f s de recarga"%remaining if remaining>0.01 else ("Alma insuficiente" if soul<cost else "Alma %d · Lista"%roundi(cost)))
+		var state:="Sin asignar" if id.is_empty() else ("Archivada · restaurar en L" if bool(status.get("archived",false)) else ("%.1f s de recarga"%remaining if remaining>0.01 else ("Alma insuficiente" if soul<cost else "Alma %d · Lista"%roundi(cost))))
 		var value:="[%d]  %s\n%s"%[4+i,title,state]
 		if cached[i]!=value:slots[i].text=value;cached[i]=value
 		var ready:=bool(status.get("ready",false))

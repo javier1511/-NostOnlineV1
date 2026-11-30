@@ -1,0 +1,278 @@
+{
+	"clip": "style/runfast",
+	"contact_frames": 45,
+	"frames": 52,
+	"left_outsole_max_m": 0.613924026489258,
+	"left_outsole_min_m": 0.00399993872269988,
+	"max_step_degrees": 12.0181788824064,
+	"outsole_max_m": 0.074060246348381,
+	"outsole_min_m": 0.00399939529597759,
+	"right_outsole_max_m": 0.665262341499329,
+	"right_outsole_min_m": 0.00399939529597759,
+	"runtime_length": 0.866666666666667,
+	"samples": [
+		{
+			"frame": 0,
+			"left_outsole_y": 0.0118866395205259,
+			"right_outsole_y": 0.665262341499329
+		},
+		{
+			"frame": 1,
+			"left_outsole_y": 0.00923908222466707,
+			"right_outsole_y": 0.6411092877388
+		},
+		{
+			"frame": 2,
+			"left_outsole_y": 0.00747627718374133,
+			"right_outsole_y": 0.623992383480072
+		},
+		{
+			"frame": 3,
+			"left_outsole_y": 0.00781675335019827,
+			"right_outsole_y": 0.614784777164459
+		},
+		{
+			"frame": 4,
+			"left_outsole_y": 0.00819468963891268,
+			"right_outsole_y": 0.606252670288086
+		},
+		{
+			"frame": 5,
+			"left_outsole_y": 0.00456116208806634,
+			"right_outsole_y": 0.585017740726471
+		},
+		{
+			"frame": 6,
+			"left_outsole_y": 0.00563083635643125,
+			"right_outsole_y": 0.570845723152161
+		},
+		{
+			"frame": 7,
+			"left_outsole_y": 0.0136063480749726,
+			"right_outsole_y": 0.565698683261871
+		},
+		{
+			"frame": 8,
+			"left_outsole_y": 0.00975871551781893,
+			"right_outsole_y": 0.559071362018585
+		},
+		{
+			"frame": 9,
+			"left_outsole_y": 0.00400012964382768,
+			"right_outsole_y": 0.552700817584991
+		},
+		{
+			"frame": 10,
+			"left_outsole_y": 0.00400011986494064,
+			"right_outsole_y": 0.546294569969177
+		},
+		{
+			"frame": 11,
+			"left_outsole_y": 0.00400024885311723,
+			"right_outsole_y": 0.534133613109589
+		},
+		{
+			"frame": 12,
+			"left_outsole_y": 0.00400009145960212,
+			"right_outsole_y": 0.50167852640152
+		},
+		{
+			"frame": 13,
+			"left_outsole_y": 0.00399993872269988,
+			"right_outsole_y": 0.447431623935699
+		},
+		{
+			"frame": 14,
+			"left_outsole_y": 0.00399995781481266,
+			"right_outsole_y": 0.373174339532852
+		},
+		{
+			"frame": 15,
+			"left_outsole_y": 0.0040001580491662,
+			"right_outsole_y": 0.276436984539032
+		},
+		{
+			"frame": 16,
+			"left_outsole_y": 0.0234485995024443,
+			"right_outsole_y": 0.169775307178497
+		},
+		{
+			"frame": 17,
+			"left_outsole_y": 0.074060246348381,
+			"right_outsole_y": 0.0978092551231384
+		},
+		{
+			"frame": 18,
+			"left_outsole_y": 0.164159536361694,
+			"right_outsole_y": 0.0718877986073494
+		},
+		{
+			"frame": 19,
+			"left_outsole_y": 0.252051115036011,
+			"right_outsole_y": 0.0653973668813705
+		},
+		{
+			"frame": 20,
+			"left_outsole_y": 0.309101849794388,
+			"right_outsole_y": 0.051098708063364
+		},
+		{
+			"frame": 21,
+			"left_outsole_y": 0.370918840169907,
+			"right_outsole_y": 0.0478707402944565
+		},
+		{
+			"frame": 22,
+			"left_outsole_y": 0.435435175895691,
+			"right_outsole_y": 0.0536347180604935
+		},
+		{
+			"frame": 23,
+			"left_outsole_y": 0.47039321064949,
+			"right_outsole_y": 0.0488584190607071
+		},
+		{
+			"frame": 24,
+			"left_outsole_y": 0.499418705701828,
+			"right_outsole_y": 0.0407317914068699
+		},
+		{
+			"frame": 25,
+			"left_outsole_y": 0.534711539745331,
+			"right_outsole_y": 0.0322845466434956
+		},
+		{
+			"frame": 26,
+			"left_outsole_y": 0.574444770812988,
+			"right_outsole_y": 0.0248373597860336
+		},
+		{
+			"frame": 27,
+			"left_outsole_y": 0.576515555381775,
+			"right_outsole_y": 0.02297124825418
+		},
+		{
+			"frame": 28,
+			"left_outsole_y": 0.586377143859863,
+			"right_outsole_y": 0.0166587345302105
+		},
+		{
+			"frame": 29,
+			"left_outsole_y": 0.603026390075684,
+			"right_outsole_y": 0.00909774284809828
+		},
+		{
+			"frame": 30,
+			"left_outsole_y": 0.613924026489258,
+			"right_outsole_y": 0.00399939529597759
+		},
+		{
+			"frame": 31,
+			"left_outsole_y": 0.599433481693268,
+			"right_outsole_y": 0.00476269703358412
+		},
+		{
+			"frame": 32,
+			"left_outsole_y": 0.591547787189484,
+			"right_outsole_y": 0.00654727453365922
+		},
+		{
+			"frame": 33,
+			"left_outsole_y": 0.592332541942596,
+			"right_outsole_y": 0.0122366948053241
+		},
+		{
+			"frame": 34,
+			"left_outsole_y": 0.58015114068985,
+			"right_outsole_y": 0.00801309105008841
+		},
+		{
+			"frame": 35,
+			"left_outsole_y": 0.55824613571167,
+			"right_outsole_y": 0.00399979576468468
+		},
+		{
+			"frame": 36,
+			"left_outsole_y": 0.533729135990143,
+			"right_outsole_y": 0.00408843997865915
+		},
+		{
+			"frame": 37,
+			"left_outsole_y": 0.516959488391876,
+			"right_outsole_y": 0.0184073876589537
+		},
+		{
+			"frame": 38,
+			"left_outsole_y": 0.487260550260544,
+			"right_outsole_y": 0.003999681212008
+		},
+		{
+			"frame": 39,
+			"left_outsole_y": 0.454257428646088,
+			"right_outsole_y": 0.00399995781481266
+		},
+		{
+			"frame": 40,
+			"left_outsole_y": 0.397818446159363,
+			"right_outsole_y": 0.00400003418326378
+		},
+		{
+			"frame": 41,
+			"left_outsole_y": 0.313488394021988,
+			"right_outsole_y": 0.00400046352297068
+		},
+		{
+			"frame": 42,
+			"left_outsole_y": 0.198381453752518,
+			"right_outsole_y": 0.0138119217008352
+		},
+		{
+			"frame": 43,
+			"left_outsole_y": 0.112325198948383,
+			"right_outsole_y": 0.0558002851903439
+		},
+		{
+			"frame": 44,
+			"left_outsole_y": 0.0584863275289536,
+			"right_outsole_y": 0.131596013903618
+		},
+		{
+			"frame": 45,
+			"left_outsole_y": 0.0331445671617985,
+			"right_outsole_y": 0.221026495099068
+		},
+		{
+			"frame": 46,
+			"left_outsole_y": 0.023214053362608,
+			"right_outsole_y": 0.301377594470978
+		},
+		{
+			"frame": 47,
+			"left_outsole_y": 0.0249826703220606,
+			"right_outsole_y": 0.385351866483688
+		},
+		{
+			"frame": 48,
+			"left_outsole_y": 0.0380361080169678,
+			"right_outsole_y": 0.471605032682419
+		},
+		{
+			"frame": 49,
+			"left_outsole_y": 0.0310734640806913,
+			"right_outsole_y": 0.520179152488709
+		},
+		{
+			"frame": 50,
+			"left_outsole_y": 0.0191590115427971,
+			"right_outsole_y": 0.562050640583038
+		},
+		{
+			"frame": 51,
+			"left_outsole_y": 0.0135425804182887,
+			"right_outsole_y": 0.611708760261536
+		}
+	],
+	"source": "Meshy_AI_Monje_del_Eclipse_Rig_funcional_20261130_animated_mixamo_60fps_RunFast.fbx",
+	"source_fps": 60,
+	"track_count": 162
+}

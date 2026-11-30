@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsri5naa5f3yo"
-path="res://.godot/imported/centinela_Image_0.jpg-df6cdeb2b8f29990c206811ea56a9245.ctex"
+path.bptc="res://.godot/imported/centinela_Image_0.jpg-df6cdeb2b8f29990c206811ea56a9245.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "96991b493ff8395c7eb4c9cdcda260a2"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/demo-almas/class_models/roster_v7/centinela_Image_0.jpg"
-dest_files=["res://.godot/imported/centinela_Image_0.jpg-df6cdeb2b8f29990c206811ea56a9245.ctex"]
+dest_files=["res://.godot/imported/centinela_Image_0.jpg-df6cdeb2b8f29990c206811ea56a9245.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=2
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

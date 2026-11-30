@@ -35,7 +35,7 @@ var hud_heading: ColorRect
 var hud_last_readout := ""
 var interface_scale := 1.0
 const HUD_SIZE := Vector2(352,192)
-const COMPACT_HELP := "WASD  Mover · Shift  Sprint · Espacio/F  Planeo · J/K  Combo · C  Personaje · U  Habilidades · H  Controles"
+const COMPACT_HELP := "WASD Correr · Alt Caminar · Ctrl RunFast/descenso · Shift Sprint · F Planeo · Soltar Frenar · J/K Combo · L Lab · H Controles"
 var full_help_text := ""
 var controls_expanded := false
 var chain_slots: Array[Panel] = []
@@ -182,6 +182,7 @@ func _ready() -> void:
 	lab_shortcut.add_theme_stylebox_override("hover",lab_hover)
 	lab_shortcut.add_theme_stylebox_override("pressed",lab_hover)
 	lab_shortcut.add_theme_color_override("font_color",Color("dce7e5"))
+	lab_shortcut.tooltip_text="Abrir laboratorio de animaciones (L)"
 	lab_shortcut.pressed.connect(_open_animation_lab)
 	add_child(lab_shortcut)
 	motion_shortcut=Button.new()
@@ -190,11 +191,12 @@ func _ready() -> void:
 	motion_shortcut.add_theme_stylebox_override("hover",lab_hover.duplicate())
 	motion_shortcut.add_theme_stylebox_override("pressed",lab_hover.duplicate())
 	motion_shortcut.add_theme_color_override("font_color",Color("e7cf98"))
+	motion_shortcut.tooltip_text="Asignar movimientos a la clase (V)"
 	motion_shortcut.pressed.connect(func():_open_motion_picker())
 	add_child(motion_shortcut)
 	class_shortcut=Button.new()
 	class_shortcut.name="CambiarPersonaje"
-	class_shortcut.text="C   CAMBIAR PERSONAJE"
+	class_shortcut.text="C   PERSONAJE"
 	var class_normal:=lab_normal.duplicate() as StyleBoxFlat
 	class_normal.bg_color=Color("3a3025")
 	class_normal.border_color=Color("c5a16e")
@@ -261,21 +263,6 @@ func _update_presentation() -> void:
 		ui_hud.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ui_hud.size.x = minf(510.0*interface_scale,display.size.x-padding*4.0)
 	_layout_native_interface()
-	if is_instance_valid(lab_shortcut):
-		lab_shortcut.add_theme_font_size_override("font_size",maxi(11,roundi(13*interface_scale)))
-		lab_shortcut.size=Vector2(roundf(150*interface_scale),roundf(28*interface_scale))
-	if is_instance_valid(motion_shortcut):
-		motion_shortcut.add_theme_font_size_override("font_size",maxi(11,roundi(13*interface_scale)))
-		motion_shortcut.size=Vector2(roundf(160*interface_scale),roundf(28*interface_scale))
-		motion_shortcut.position=lab_shortcut.position+Vector2(lab_shortcut.size.x+roundf(8*interface_scale),0)
-	if is_instance_valid(graphics_shortcut):
-		graphics_shortcut.size=Vector2(roundf(185*interface_scale),roundf(28*interface_scale))
-		graphics_shortcut.position=motion_shortcut.position+Vector2(motion_shortcut.size.x+roundf(8*interface_scale),0)
-		graphics_shortcut.add_theme_font_size_override("font_size",maxi(10,roundi(12*interface_scale)))
-	_layout_class_shortcut()
-	_layout_skill_bar()
-	if is_instance_valid(native_fps):
-		_layout_fps_overlay()
 	if is_instance_valid(ui_help):
 		var help_pad := maxf(6.0,roundf(9.0*interface_scale))
 		ui_help.size.x = minf(1100.0*interface_scale,maxf(220,display.size.x-padding*2-help_pad*2))
@@ -287,6 +274,11 @@ func _update_presentation() -> void:
 		if is_instance_valid(help_card):
 			help_card.position = Vector2.ONE*-help_pad
 			help_card.size = ui_help.size+Vector2.ONE*help_pad*2
+	# The control card may grow by several wrapped lines when H is toggled.
+	# Position the skill bar only after the final help rectangle is known.
+	_layout_skill_bar()
+	if is_instance_valid(native_fps):
+		_layout_fps_overlay()
 
 func _card_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -313,7 +305,9 @@ func _build_native_interface() -> void:
 	hud_card = Panel.new()
 	hud_card.name = "EclipseStatusCard"
 	hud_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	hud_card.add_theme_stylebox_override("panel",_card_style())
+	var hud_style:=_card_style()
+	hud_style.bg_color=Color(0.025,0.040,0.061,0.99)
+	hud_card.add_theme_stylebox_override("panel",hud_style)
 	ui_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui_panel.add_child(hud_card)
 	hud_heading=ColorRect.new()
@@ -338,7 +332,7 @@ func _build_native_interface() -> void:
 	_build_chain_widget()
 	_build_fantasy_status_widgets()
 	if is_instance_valid(ui_help):
-		full_help_text=ui_help.text+"\nL: Laboratorio | V: Movimientos | U: Editar habilidades | 4/5/6: Habilidades asignadas | 1/2/3: Alma"
+		full_help_text=ui_help.text+"\nL: Laboratorio | V: Movimientos | U: Editar habilidades | 4/5/6: Habilidades (1/2/3 alternativos)"
 		ui_help.text=COMPACT_HELP
 		help_card = Panel.new()
 		help_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -533,12 +527,7 @@ func _layout_native_interface() -> void:
 		ui_panel.size = hud_card.size
 	else:
 		ui_panel.size = Vector2(ui_hud.size.x+24*interface_scale, maxf(88.0*interface_scale,ui_hud.get_minimum_size().y+24*interface_scale))
-	if is_instance_valid(lab_shortcut):
-		lab_shortcut.position=ui_panel.position+Vector2(0,ui_panel.size.y+roundf(8*interface_scale))
-		if is_instance_valid(motion_shortcut):motion_shortcut.position=lab_shortcut.position+Vector2(lab_shortcut.size.x+roundf(8*interface_scale),0)
-		if is_instance_valid(graphics_shortcut):graphics_shortcut.position=motion_shortcut.position+Vector2(motion_shortcut.size.x+roundf(8*interface_scale),0)
-	_layout_class_shortcut()
-	_layout_skill_bar()
+	_layout_shortcuts()
 
 func _refresh_native_interface() -> void:
 	if not is_instance_valid(hud_card):
@@ -557,6 +546,7 @@ func _refresh_native_interface() -> void:
 		_layout_native_interface()
 		return
 	ui_panel.size = hud_card.size
+	_layout_shortcuts()
 	hud_labels.title.text = arena.active_class_name.to_upper()
 	hud_labels.levels.text = "BASE %d  /  JOB %d" % [arena.base_level,arena.job_level]
 	hud_labels.life.text = "VIDA  %d / 100" % int(arena.health)
@@ -791,6 +781,10 @@ func set_refined_art(enabled:bool) -> void:
 
 func _apply_desktop_graphics() -> void:
 	if desktop_graphics==null:return
+	# Restore the unmodified environment before taking/restoring the quality
+	# snapshots; the next active lunar tick will apply its cinematic to the new
+	# baseline. Otherwise finishing the cast undoes the changed graphics profile.
+	if is_instance_valid(arena):arena._update_lunar_cinematic("",0.0)
 	if not lighting_baseline.is_empty():
 		SANCTUARY_LIGHT.restore(arena,art_environment,art_sun,art_fill,lighting_baseline)
 		lighting_baseline.clear()
@@ -916,12 +910,8 @@ func _process(delta: float) -> void:
 	motion_accent=lerpf(motion_accent,target_accent,1.0-exp(-delta*8.0))
 	if is_instance_valid(smooth_screen_mat):smooth_screen_mat.set_shader_parameter("motion_accent",motion_accent)
 	if is_instance_valid(animation_lab) or is_instance_valid(motion_picker) or is_instance_valid(skill_panel):return
-	if is_instance_valid(lab_shortcut):lab_shortcut.visible=not class_picker.visible
-	if is_instance_valid(motion_shortcut):motion_shortcut.visible=not class_picker.visible
-	if is_instance_valid(graphics_shortcut):graphics_shortcut.visible=not class_picker.visible
-	if is_instance_valid(class_shortcut):class_shortcut.visible=not class_picker.visible
+	_set_gameplay_shortcuts_visible(not class_picker.visible)
 	if is_instance_valid(skill_bar):
-		skill_bar.visible=not class_picker.visible
 		skill_bar.refresh(arena.active_class_index,arena.energy,arena.active_class_name)
 	if is_instance_valid(arena) and _last_render_class!=arena.active_class_index:_refresh_character_presentation()
 	_update_ground_shadow()
@@ -1139,8 +1129,12 @@ func _layout_skill_bar()->void:
 	var f:=clampf(interface_scale,0.55,1.30)
 	f=minf(f,maxf(0.50,(display.size.x-24.0)/natural.x))
 	skill_bar.scale=Vector2.ONE*f;skill_bar.size=natural
-	# Keep a clear gap above the separate control hint strip.
-	var bottom:=display.position.y+display.size.y-64.0*f
+	# Use the actual help-card top, not a fixed margin. The expanded controls
+	# are taller at small window sizes and must never cover the skill buttons.
+	var gap:=maxf(6.0,roundf(8.0*interface_scale))
+	var bottom:=display.position.y+display.size.y-roundf(16.0*interface_scale)
+	if is_instance_valid(ui_help) and is_instance_valid(help_card) and ui_help.is_visible_in_tree():
+		bottom=minf(bottom,ui_help.position.y+help_card.position.y-gap)
 	skill_bar.position=Vector2(display.position.x+(display.size.x-natural.x*f)*0.5,bottom-natural.y*f)
 
 func _cast_skill_from_bar(slot:int)->void:
@@ -1161,9 +1155,11 @@ func _play_class_from_lab(class_id:int)->void:
 	_play_selected_class(class_id)
 
 func _open_skills_from_lab(class_id:int)->void:
+	var luna:bool=is_instance_valid(animation_lab) and animation_lab.selected_clip=="meshy_skill/monje_luna_2"
 	_motion_preview_return=false
 	_close_animation_lab()
-	_open_skill_panel(class_id)
+	_open_skill_panel(3 if luna else class_id)
+	if luna and is_instance_valid(skill_panel):skill_panel.select_skill("eclipse_luna_2")
 
 func _open_skill_panel(class_id:int=-1)->void:
 	if is_instance_valid(skill_panel) or is_instance_valid(animation_lab) or is_instance_valid(motion_picker) or class_picker.visible:return
@@ -1308,12 +1304,27 @@ func _layout_class_cards():
 	for i in range(class_card_labels.size()):
 		class_card_labels[i].add_theme_font_size_override("font_size",maxi(10,roundi((17.0 if i%2==0 else 12.0)*factor)))
 
-func _layout_class_shortcut()->void:
-	if not is_instance_valid(class_shortcut):return
-	class_shortcut.add_theme_font_size_override("font_size",maxi(11,roundi(13*interface_scale)))
-	class_shortcut.size=Vector2(roundf(208*interface_scale),roundf(28*interface_scale))
-	var previous:Button=graphics_shortcut if is_instance_valid(graphics_shortcut) else motion_shortcut
-	if is_instance_valid(previous):class_shortcut.position=previous.position+Vector2(previous.size.x+roundf(8*interface_scale),0)
+func _layout_shortcuts()->void:
+	if not is_instance_valid(ui_panel):return
+	# Keep the navigation under the status card in two compact columns.
+	# A single long row used to cover world labels near the middle of the screen.
+	var buttons:Array[Button]=[]
+	for button in [lab_shortcut,motion_shortcut,graphics_shortcut,class_shortcut]:
+		if is_instance_valid(button):buttons.append(button)
+	var gap:=maxf(4.0,roundf(6.0*interface_scale))
+	var width:=floorf((HUD_SIZE.x*interface_scale-gap)*0.5)
+	var height:=roundf(28.0*interface_scale)
+	var origin:=ui_panel.position+Vector2(0,ui_panel.size.y+gap)
+	for i in range(buttons.size()):
+		var button:=buttons[i]
+		button.clip_text=true
+		button.add_theme_font_size_override("font_size",maxi(9,roundi(12.0*interface_scale)))
+		button.size=Vector2(width,height)
+		button.position=origin+Vector2((i%2)*(width+gap),floorf(float(i)*0.5)*(height+gap))
+
+func _set_gameplay_shortcuts_visible(enabled:bool)->void:
+	for control in [lab_shortcut,motion_shortcut,graphics_shortcut,class_shortcut,skill_bar]:
+		if is_instance_valid(control):control.visible=enabled
 
 func _open_class_picker() -> void:
 	if class_picker.visible or is_instance_valid(animation_lab) or is_instance_valid(motion_picker) or is_instance_valid(skill_panel):return
@@ -1336,8 +1347,7 @@ func _open_class_picker() -> void:
 		var title:Label=class_card_labels[j*2]
 		title.text="%d · %s%s" % [j+1,DEMO_CLASSES.CLASSES[int(btn.get_meta("class_id"))].name,"\nACTUAL" if active else ""]
 	class_picker.show()
-	if is_instance_valid(class_shortcut):class_shortcut.hide()
-	if is_instance_valid(skill_bar):skill_bar.hide()
+	_set_gameplay_shortcuts_visible(false)
 	_refresh_fps_overlay(true)
 
 func _close_class_picker() -> void:
@@ -1345,8 +1355,8 @@ func _close_class_picker() -> void:
 	ui_panel.visible=_picker_ui_visibility[0]
 	ui_hud.visible=_picker_ui_visibility[1]
 	ui_help.visible=_picker_ui_visibility[2]
-	if is_instance_valid(class_shortcut):class_shortcut.show()
-	if is_instance_valid(skill_bar):skill_bar.show()
+	_set_gameplay_shortcuts_visible(true)
+	_layout_skill_bar()
 	arena.set_physics_process(_picker_was_processing)
 	_refresh_fps_overlay(true)
 

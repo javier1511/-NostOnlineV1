@@ -26,12 +26,12 @@ func run()->void:
 	for class_id in SYSTEM.CLASS_IDS:
 		assert(system.get_slots(class_id).size()==3)
 		var candidates:=system.get_catalogue(class_id)
-		assert(candidates.size()==4)
+		assert(candidates.size()==(5 if class_id==3 else 4))
 		for spec in candidates:
 			assert(not ids.has(spec.id));ids[spec.id]=true
 			assert(spec.cast_time>0.0 and spec.cooldown>spec.cast_time and spec.cooldown>spec.duration and spec.cost>=0.0)
-			assert(FX.STATES.has(spec.visual) or FX.IMPACTS.has(spec.visual))
-	assert(ids.size()==20)
+			assert(FX.STATES.has(spec.visual) or FX.IMPACTS.has(spec.visual) or spec.visual==FX.LUNAR_SKILL)
+	assert(ids.size()==21)
 	var spark_defaults:=system.get_slots(4)
 	var original:=system.get_slots(3)
 	assert(system.assign(3,0,"eclipse_orbita"))
@@ -72,13 +72,14 @@ func run()->void:
 			match String(spec.effect):
 				"heal":assert(event.health_delta==spec.amount and event.soul_delta==-spec.cost)
 				"guard":assert(event.guard_delta==int(spec.amount))
-				"meter":assert(event.meter_delta==spec.amount)
+				"meter":assert(event.meter_delta==(0.0 if spec.id==SYSTEM.LUNAR_ID else spec.amount))
 				"soul":assert(event.soul_delta==spec.amount-spec.cost)
 				"speed":assert(is_equal_approx(one.get_speed_multiplier(class_id),float(spec.amount)))
 				"heal_flow","soul_flow":assert(event.health_delta==0.0 and event.soul_delta==-spec.cost)
-			var healed:=0.0;var charged:=0.0
+			var healed:=0.0;var charged:=0.0;var timed_meter:=0.0
 			for i in range(ceili(maxf(float(spec.duration),float(spec.cast_time))*60.0)+2):
-				var d:=one.advance(1.0/60.0,class_id);healed+=float(d.health_delta);charged+=float(d.soul_delta)
+				var d:=one.advance(1.0/60.0,class_id);healed+=float(d.health_delta);charged+=float(d.soul_delta);timed_meter+=float(d.meter_delta)
+			if spec.id==SYSTEM.LUNAR_ID:assert(is_equal_approx(timed_meter,float(spec.amount)))
 			if spec.effect=="heal_flow":assert(absf(healed-float(spec.amount)*float(spec.duration))<0.01)
 			if spec.effect=="soul_flow":assert(absf(charged-float(spec.amount)*float(spec.duration))<0.01)
 			assert(is_equal_approx(one.get_speed_multiplier(class_id),1.0) and not one.is_casting())
@@ -98,7 +99,7 @@ func run()->void:
 		assert(clip.loop_mode==Animation.LOOP_NONE and is_equal_approx(clip.length,float(system.get_skill(id).cast_time)))
 		assert(clip.get_track_count()>=20)
 		assert(system.resolve_animation(animator,id)==alias)
-	assert(animator.get_animation_list().size()==old_count+20)
+	assert(animator.get_animation_list().size()==old_count+21)
 	model.free()
 	# Real simple UI and its own 3D preview, rendered into an offscreen canvas.
 	var screen:=SubViewport.new();screen.size=Vector2i(1280,720);screen.render_target_update_mode=SubViewport.UPDATE_ALWAYS;root.add_child(screen)
@@ -111,12 +112,12 @@ func run()->void:
 	panel.set_process(false)
 	print("SKILL PANEL INITIAL ",panel.size," layout ",panel.layout.size," scale ",panel.layout.scale," footer ",panel.feedback.get_global_rect())
 	assert(panel.feedback.get_global_rect().end.y<=721.0,"Skill panel overflows initial 1280 viewport")
-	assert(panel.catalogue_list.item_count==4 and panel.class_select.item_count==5 and panel.slot_labels.size()==3)
+	assert(panel.catalogue_list.item_count==5 and panel.class_select.item_count==5 and panel.slot_labels.size()==3)
 	assert(panel.play_class_button.visible)
 	var out:=ProjectSettings.globalize_path(OUT);assert(DirAccess.make_dir_recursive_absolute(out)==OK)
 	for class_id in SYSTEM.CLASS_IDS:
 		panel.select_class(class_id)
-		assert(panel.selected_class==class_id and panel.catalogue_list.item_count==4)
+		assert(panel.selected_class==class_id and panel.catalogue_list.item_count==(5 if class_id==3 else 4))
 		var spec:Dictionary=recovered.get_catalogue(class_id)[0]
 		panel.select_skill(spec.id);panel.preview_selected()
 		assert(panel.preview_playing and panel.preview_anim.assigned_animation==SYSTEM.VISUAL_LIBRARY+"/"+spec.id)
@@ -144,7 +145,7 @@ func run()->void:
 	assert(DirAccess.remove_absolute(ProjectSettings.globalize_path(path))==OK)
 	var report:=FileAccess.open(out.path_join("qa-class-skills.json"),FileAccess.WRITE)
 	report.store_string(JSON.stringify({"classes":5,"skills":20,"keys":[4,5,6],"effects":events,"persistence":true,"no_cooldown_bypass":true,"private_visual_aliases":20,"preview_classes":5,"compact_960":true,"actual_preferences_untouched":true,"captures":captures},"  "));report.close()
-	print("SKILLS QA PASS | 5 classes / 20 skills / 3 assignable slots | deterministic effects | persistence / cooldown | native 3D previews | compact UI")
+	print("SKILLS QA PASS | 5 classes / 21 skills / 3 assignable slots | deterministic effects | persistence / cooldown | native 3D previews | compact UI")
 	quit(0)
 
 func _real_prefs()->Dictionary:

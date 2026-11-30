@@ -1,0 +1,74 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "models": [
+    {
+      "albedo": {
+        "compressed_readback": true,
+        "format": "22 BPTC_RGBA",
+        "height": 4096,
+        "path": "res://assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_0.jpg",
+        "readback_bytes": 22369648,
+        "sample_mae": 0.00244970385529086,
+        "sample_max": 0.0183006525039673,
+        "width": 4096
+      },
+      "metallic_roughness": {
+        "compressed_readback": true,
+        "format": "22 BPTC_RGBA",
+        "height": 2048,
+        "path": "res://assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_1.png",
+        "readback_bytes": 5592432,
+        "sample_mae": 0.00122676677832108,
+        "sample_max": 0.0261437917749087,
+        "width": 2048
+      },
+      "model": "res://assets/demo-almas/class_models/roster_v7/monje_eclipse.glb",
+      "normal": {
+        "compressed_readback": true,
+        "format": "21 RGTC_RG",
+        "height": 4096,
+        "path": "res://assets/demo-almas/class_models/roster_v7/monje_eclipse_normal.png",
+        "readback_bytes": 22369648,
+        "sample_mae": 0.00292777413415024,
+        "sample_max": 0.0176470577716827,
+        "width": 4096
+      }
+    },
+    {
+      "albedo": {
+        "compressed_readback": true,
+        "format": "22 BPTC_RGBA",
+        "height": 2048,
+        "path": "res://assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_0.png",
+        "readback_bytes": 5592432,
+        "sample_mae": 0.00423432405295898,
+        "sample_max": 0.0235294128457705,
+        "width": 2048
+      },
+      "metallic_roughness": {
+        "compressed_readback": true,
+        "format": "22 BPTC_RGBA",
+        "height": 2048,
+        "path": "res://assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_1.png",
+        "readback_bytes": 5592432,
+        "sample_mae": 0.0021420547903593,
+        "sample_max": 0.0352941254774729,
+        "width": 2048
+      },
+      "model": "res://assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba.glb",
+      "normal": {
+        "compressed_readback": true,
+        "format": "21 RGTC_RG",
+        "height": 2048,
+        "path": "res://assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_normal.png",
+        "readback_bytes": 5592432,
+        "sample_mae": 0.00502451087231748,
+        "sample_max": 0.0392156839370728,
+        "width": 2048
+      }
+    }
+  ],
+  "renderer": "gl_compatibility",
+  "texture_mem": 70582835,
+  "video_mem": 95512511
+}

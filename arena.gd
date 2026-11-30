@@ -11,6 +11,7 @@ var soul_cast_remaining := 0.0
 var class_soul_visual_remaining := 0.0
 var soul_cast_fx: Node3D
 var selected_monster := -1
+var bestiary_inspecting := false
 var use_running_arc := false
 ## F5 compares current locomotion continuity with retained playback. The
 ## physics, travel speeds, user inputs and authored clips stay identical.
@@ -54,6 +55,7 @@ const STYLE_SCRIPT = preload("res://mobility_style.gd")
 const LEAF_SHADER = preload("res://arcade_foliage.gdshader")
 const COMBO_SCRIPT = preload("res://eclipse_combo.gd")
 const MESHY_COMBAT = preload("res://meshy_combat_runtime.gd")
+const MESHY_SKILL = preload("res://meshy_skill_runtime.gd")
 const MESHY_MOBILITY = preload("res://meshy_mobility_runtime.gd")
 const COMBO_FX_SCRIPT = preload("res://eclipse_combo_fx.gd")
 const FANTASY_PRESENTATION = preload("res://fantasy_combat_presentation.gd")
@@ -85,6 +87,8 @@ var fantasy_visual_remaining:=0.0
 var fantasy_visual_duration:=0.0
 var fantasy_visual_clock:=0.0
 var fantasy_visual_state:=""
+var _lunar_environment:Environment
+var _lunar_environment_original:Array=[]
 var combat_echo: Node3D
 var combo_audio: Node
 var combo_target: Dictionary = {}
@@ -121,6 +125,11 @@ const MAP_LIMIT := 47.0
 const LIFT_HEIGHT := 1.35
 const GLIDE_DESCENT_SPEED := 2.6
 const GLIDE_SPEED := 5.5
+const WALK_SPEED := 1.3
+const FAST_RUN_SPEED := 6.8
+const SPRINT_ENTRY_SPEED := 8.5
+const AUTHORED_BRAKE_TRAVEL_FRACTION := 0.70
+const GROUND_GAIT_CLIPS := ["style/walk","style/normal","style/fast_run","style/sprint"]
 const GLIDE_SINK_RATE := 0.22
 const BOOST_SINK_RATE := 0.30
 const HOVER_SINK_RATE := 0.42
@@ -154,6 +163,7 @@ var emitter_bones: Array[int] = []
 var vertical_velocity := 0.0
 var actual_horizontal_speed := 0.0
 var transition_remaining := 0.0
+var brake_deceleration := 0.0
 var ground_level := 0.0
 var practice_pads: Array[Dictionary] = []
 var mobility_state := "ground"
@@ -298,11 +308,13 @@ func _ready() -> void:
 		MESHY_MOBILITY.install(anim,hero_skeleton)
 		anim.add_animation_library("custom",GROUND_ACTIONS.duplicate(true))
 		STYLE_SCRIPT.install(anim)
+		MESHY_MOBILITY.install_uploaded(anim)
 		COMBO_POSES.install(anim)
 		anim.add_animation_library("j_motion", J_MOTION.duplicate(true))
 		original_combo_library = anim.get_animation_library("combo").duplicate(true)
 		set_combat_animation_set(true)
 		MESHY_COMBAT.install(anim)
+		MESHY_SKILL.install(anim)
 		sprint_foot_plant.bind(hero_skeleton)
 		anim.mixer_applied.connect(_apply_sprint_foot_plant)
 		for clip in anim.get_animation_list():
@@ -376,8 +388,10 @@ func _ready() -> void:
 				else:
 					assert(first_pose.is_equal_approx(final_pose),"Translation/scale seam: "+loop_name)
 		print("LOOP TEST: all five refined loops have matching endpoint poses")
+		actual_horizontal_speed=12.0
 		update_mobility_animation(true,true,false)
 		assert(last_clip == "style/sprint")
+		actual_horizontal_speed=0.0
 		update_mobility_animation(false,false,false)
 		assert(last_clip == "Idle")
 		set_flight(true)
@@ -478,7 +492,7 @@ func _ready() -> void:
 	hud.add_theme_font_size_override("font_size",17)
 	ui.add_child(hud)
 	var help := Label.new()
-	help.text = "C: Cambiar personaje | B: Bestiario | J/K: Combos | G: Bloqueo (2) | Q/T: Tiempo | M: Sonido | Z: Detalle | F9: Calidad | F11: Pantalla completa | F8: FPS\nWASD: mover/girar | SHIFT: impulso | ESPACIO/F: planeo | CTRL: bajar rápido | R: reiniciar"
+	help.text = "C: Cambiar personaje | B: Bestiario | J/K: Combos | G: Bloqueo (2) | Q/T: Tiempo | M: Sonido | Z: Detalle | F9: Calidad | F11: Pantalla completa | F8: FPS\nALT + WASD: caminar | WASD: correr | CTRL + WASD: carrera rápida / CTRL: descenso en vuelo | SHIFT: sprint | ESPACIO/F: planeo | Soltar WASD: detenerse | R: reiniciar"
 	help.position = Vector2(24,670)
 	help.add_theme_font_size_override("font_size",16)
 	ui.add_child(help)
@@ -515,9 +529,16 @@ func setup_combo_practice() -> void:
 		spawn_training_echo(Vector3(-3.8,0,-5.2),1,map_kind==WORLD_RULES.MapKind.TEST)
 		spawn_training_echo(Vector3(3.0,0,-0.1),2,true)
 		if map_kind == WORLD_RULES.MapKind.TEST:
+			# The test gallery uses three staggered rows in the original southern
+			# practice court. Explicit stations avoid the authored V2 lamps,
+			# pillars, reliefs and tree beds, including the B inspection offset.
+			var homes:Array[Vector3]=[
+				Vector3(-15,0,13.5),Vector3(-9,0,13.5),Vector3(-3,0,13.5),Vector3(3,0,13.5),Vector3(9,0,13.5),Vector3(15,0,13.5),
+				Vector3(-18,0,18.5),Vector3(-13,0,18.5),Vector3(-3,0,18.5),Vector3(3,0,18.5),Vector3(11.5,0,18.5),Vector3(18,0,18.5),
+				Vector3(-19,0,24.5),Vector3(-7.5,0,23.0),Vector3(-2,0,24.5),Vector3(3,0,24.5),Vector3(7,0,23.0),Vector3(17,0,24.5)
+			]
 			for i in range(DEMO_MONSTERS.MONSTERS.size()):
-				var home := Vector3(-15.0+float(i%6)*6.0,0,12.0+float(i/6)*6.0)
-				spawn_demo_monster(home,i)
+				spawn_demo_monster(homes[i],i)
 
 func spawn_demo_monster(home:Vector3,index:int) -> void:
 	# Lightweight atlas target: no hidden automaton mesh or skeletal overhead.
@@ -672,7 +693,10 @@ func _update_combat_hands(delta: float) -> void:
 	# These imported clips articulate the digits themselves. The old reference
 	# mesh's closed-hand morph would not reach the visible retarget, and its
 	# neutralizer would erase the user's new finger animation.
-	if combo and anim and anim.has_animation(combo_visual_clip) and (combo.is_executing() or combo_hold_pose) and MESHY_COMBAT.is_imported(anim.get_animation(combo_visual_clip)):
+	var authored_skill:=false
+	if anim and skill_loadout.is_casting() and anim.has_animation(anim.assigned_animation):
+		authored_skill=String(anim.get_animation(anim.assigned_animation).get_meta("class_skill_source","")).begins_with("meshy_skill/")
+	if authored_skill or (combo and anim and anim.has_animation(combo_visual_clip) and (combo.is_executing() or combo_hold_pose) and MESHY_COMBAT.is_imported(anim.get_animation(combo_visual_clip))):
 		combat_hand_weight=0.0
 		for i in range(combat_hand_meshes.size()):
 			combat_hand_meshes[i].set_blend_shape_value(combat_hand_shapes[i],0.0)
@@ -833,6 +857,7 @@ func request_combo(action: String) -> bool:
 		message = "Falta la animación Meshy de este combo"
 		return false
 	var accepted: bool = combo.request_action(action)
+	if accepted and action in ["light","heavy"]:bestiary_inspecting=false
 	if not accepted and action == "time_stop":
 		message = "Instante detenido en recarga"
 	if not accepted and action == "slow":
@@ -857,6 +882,7 @@ func update_guard(held: bool, delta: float) -> void:
 		combo_fx.set_guard_visual(guarding,hero.position,hero.global_basis.z,guard_charges)
 
 func receive_practice_pulse(origin: Vector3) -> void:
+	if bestiary_inspecting:return
 	if guarding and guard_charges > 0:
 		guard_charges -= 1
 		_presentation_event("guard_confirm" if guard_charges>0 else "guard_depleted",0.52)
@@ -874,11 +900,15 @@ func receive_practice_pulse(origin: Vector3) -> void:
 		combo_fx.set_guard_visual(guarding,hero.position,hero.global_basis.z,guard_charges)
 	else:
 		practice_received += 1
-		health = maxf(1.0,health-8.0)
-		message = "Impacto de entrenamiento | -8 vida"
+		var damage:=2.0 if skill_loadout.is_lunar_casting() else 8.0
+		health = maxf(1.0,health-damage)
+		message = "Velo lunar | -2 vida" if skill_loadout.is_lunar_casting() else "Impacto de entrenamiento | -8 vida"
 		combo_fx.trigger(2,hero.position+Vector3.UP*0.95,(hero.position-origin).normalized(),false)
 
 func _presentation_event(id:String,seconds:float):
+	# Short passive events may still play their own guard/time cues, but never
+	# replace the active long-form lunar visual or its animation clock.
+	if skill_loadout.is_lunar_casting() and id!=MESHY_SKILL.LUNA:return
 	fantasy_visual_event=id
 	fantasy_visual_duration=seconds
 	fantasy_visual_remaining=seconds
@@ -895,7 +925,10 @@ func _update_fantasy_presentation(delta:float):
 	var state:=""
 	var phase:=0.0
 	var assigned_impact := _assigned_impact_style() if combo != null and combo.is_executing() else ""
-	if not assigned_impact.is_empty():
+	if skill_loadout.is_lunar_casting():
+		state=MESHY_SKILL.LUNA
+		phase=skill_loadout.cast_phase()
+	elif not assigned_impact.is_empty():
 		state=assigned_impact
 		phase=clampf(combo.current_action_elapsed()/maxf(combo.current_action_duration(),0.001),0.0,1.0)
 	elif fantasy_visual_remaining>0.0:
@@ -918,6 +951,26 @@ func _update_fantasy_presentation(delta:float):
 	if fantasy_visual_remaining<=0.0 and (state in ["time_hold","time_frozen","shield_hold"]):phase=fposmod(fantasy_visual_clock,2.4)/2.4
 	fantasy_visual_state=state
 	fantasy_presentation.show_state(state,phase,guard_charges)
+	_update_lunar_cinematic(state,phase)
+
+func _update_lunar_cinematic(state:String,phase:float)->void:
+	var on:=state==MESHY_SKILL.LUNA
+	if on:
+		var env:=get_world_3d().environment
+		if not is_instance_valid(env):return
+		if _lunar_environment!=env:
+			_lunar_environment=env
+			_lunar_environment_original=[env.adjustment_enabled,env.adjustment_brightness,env.adjustment_saturation]
+		var weight:=smoothstep(0.05,0.27,phase)*(1.0-smoothstep(0.68,0.96,phase))
+		var accent:=exp(-pow((phase-0.60)/0.055,2.0))
+		env.adjustment_enabled=true
+		env.adjustment_brightness=lerpf(float(_lunar_environment_original[1]),0.62,weight*(1.0-0.65*accent))
+		env.adjustment_saturation=lerpf(float(_lunar_environment_original[2]),0.78,weight)
+	elif is_instance_valid(_lunar_environment) and _lunar_environment_original.size()==3:
+		_lunar_environment.adjustment_enabled=bool(_lunar_environment_original[0])
+		_lunar_environment.adjustment_brightness=float(_lunar_environment_original[1])
+		_lunar_environment.adjustment_saturation=float(_lunar_environment_original[2])
+		_lunar_environment=null;_lunar_environment_original.clear()
 
 func advance_combo(delta: float) -> float:
 	if combo == null:
@@ -925,6 +978,10 @@ func advance_combo(delta: float) -> float:
 	var boons:Dictionary=skill_loadout.advance(delta,active_class_index)
 	energy=clampf(energy+float(boons.get("soul_delta",0.0)),0.0,100.0)
 	health=clampf(health+float(boons.get("health_delta",0.0)),0.0,100.0)
+	var pulse:=float(boons.get("meter_delta",0.0))
+	if pulse>0.0:
+		combo.meter=clampf(combo.meter+pulse,0.0,100.0)
+		message="Eclipse culminado | +%d Ritmo"%roundi(pulse)
 	time_cast_remaining = maxf(0.0,time_cast_remaining-delta)
 	class_soul_visual_remaining=maxf(0.0,class_soul_visual_remaining-delta)
 	if soul_cast_remaining>0.0:
@@ -966,7 +1023,7 @@ func advance_combo(delta: float) -> float:
 				target.body.position.z = -float(target.recoil)*0.18
 			target.gem.rotation.y += world_delta*0.85
 			# Deliberately simple telegraphed fantasy practice pulse, paused with the world.
-			if hero.position.distance_to(target.node.position) < 2.15 and not flying:
+			if hero.position.distance_to(target.node.position) < 2.15 and not flying and not bestiary_inspecting:
 				target.pulse_clock = maxf(0.0,float(target.pulse_clock)-world_delta)
 				target.pulse_warning = target.pulse_clock < 0.40
 				if target.pulse_clock <= 0.0 and world_delta > 0.0:
@@ -1086,9 +1143,9 @@ func _apply_sprint_foot_plant() -> void:
 	# A brake must release the previous world-space anchors once standing.
 	# Keeping them active indefinitely stretched the idle stance after running.
 	var settled_support := false
-	var gait := last_clip in ["style/step_start","style/normal","style/sprint"] or mobility_state == "braking" or settled_support
+	var gait := last_clip in GROUND_GAIT_CLIPS or last_clip=="style/step_start" or mobility_state == "braking" or settled_support
 	var active := grounded and gait and not combo_pose_locked() and not guarding
-	var ground_blend := last_clip in ["style/step_start","style/normal","style/sprint"] and transition_remaining > 0.0
+	var ground_blend := (last_clip in GROUND_GAIT_CLIPS or last_clip=="style/step_start") and transition_remaining > 0.0
 	var long_support := mobility_state == "braking" or settled_support or ground_blend
 	var arc_contacts:Array[float]=[]
 	if arc_transition_mode and last_clip=="style/step_start" and anim.current_animation.begins_with("style/arc_start"):
@@ -1097,13 +1154,25 @@ func _apply_sprint_foot_plant() -> void:
 		# swing support smoothly into the same contact used by the source loop.
 		arc_contacts=[1.0-smoothstep(0.26,0.68,phase),1.0]
 		if arc_turn_right:arc_contacts.reverse()
-	elif use_running_arc and last_clip=="style/normal" and anim.current_animation_length>0.1 and transition_remaining<=0.0 and not motion_assignments.is_override_animation(anim.current_animation):
+	elif use_running_arc and last_clip=="style/normal" and anim.current_animation.begins_with("style/running_arc") and anim.current_animation_length>0.1 and transition_remaining<=0.0:
 		# Contact windows measured from the user-supplied FBX at 60 samples/s.
 		var f:=anim.current_animation_position/anim.current_animation_length*36.0
 		arc_contacts=[smoothstep(8.0,11.0,f)*(1.0-smoothstep(24.0,27.0,f)),maxf(1.0-smoothstep(6.0,9.0,f),smoothstep(26.0,29.0,f))]
 		if arc_turn_right:arc_contacts.reverse()
-	var authored_gait := anim.has_animation(anim.current_animation) and (MESHY_COMBAT.is_imported(anim.get_animation(anim.current_animation)) or anim.get_animation(anim.current_animation).has_meta("meshy_provenance") or anim.current_animation=="style/normal" or anim.current_animation.begins_with("class_motion/"))
-	sprint_foot_plant.apply(active,ground_level,sprint_corner,sprint_recover,long_support,settled_support,arc_contacts,authored_gait)
+	var authored_gait := anim.has_animation(anim.current_animation) and (MESHY_COMBAT.is_imported(anim.get_animation(anim.current_animation)) or anim.get_animation(anim.current_animation).has_meta("meshy_provenance") or anim.current_animation.begins_with("meshy_mobility/") or anim.current_animation in ["style/normal","style/runfast","style/fast_run"] or anim.current_animation.begins_with("class_motion/"))
+	if active and authored_gait and (last_clip=="style/walk" or (mobility_state=="braking" and _uses_uploaded_stop())):
+		# A walk and brake always have visible support. The tiny transient
+		# crossfade/continuity cushion must not make both soles float together.
+		var lowest:=minf(sprint_foot_plant.outsole_world(0).y,sprint_foot_plant.outsole_world(1).y)
+		var drop:=clampf(ground_level+0.005-lowest,-0.14,0.0)
+		if drop < -0.012:
+			var hips:=hero_skeleton.find_bone("Hips")
+			var parent:=hero_skeleton.get_bone_parent(hips)
+			var basis:=hero_skeleton.global_basis*(hero_skeleton.get_bone_global_pose(parent).basis if parent>=0 else Basis.IDENTITY)
+			hero_skeleton.set_bone_pose_position(hips,hero_skeleton.get_bone_pose_position(hips)+basis.inverse()*Vector3.UP*drop)
+			hero_skeleton.force_update_all_bone_transforms()
+	var gentle_contact:=anim.current_animation in ["meshy_mobility/walk","meshy_mobility/run"] and last_clip in ["style/walk","style/normal"]
+	sprint_foot_plant.apply(active,ground_level,sprint_corner,sprint_recover,long_support,settled_support,arc_contacts,authored_gait,gentle_contact)
 	for foot in range(sprint_foot_plant.legs.size()):
 		var contact: Vector3 = sprint_foot_plant.toe_world(foot)
 		var height := contact.y-ground_level
@@ -1162,7 +1231,33 @@ func _sprint_playback_rate()->float:
 			rate*=source.length/maxf(0.001,float(source.get_meta("source_duration")))
 	return clampf(rate,0.19,2.10)
 
-func update_mobility_animation(running: bool, moving: bool, airborne: bool, delta := 0.016667, landing_speed := 0.0, has_direction := true) -> void:
+func _ground_playback_rate(nominal_speed: float) -> float:
+	if not anim.has_animation(anim.current_animation):return 1.0
+	var source:=anim.get_animation(anim.current_animation)
+	# Uploaded clips retain authored timing; adjust cadence to the measured
+	# stride rather than stretching the gait by the old procedural clock.
+	if source.has_meta("nominal_stride_mps"):
+		return clampf(actual_horizontal_speed/maxf(0.15,float(source.get_meta("nominal_stride_mps"))),0.19,2.1)
+	if anim.current_animation in ["style/runfast","style/fast_run"]:
+		return _sprint_playback_rate()
+	return clampf(actual_horizontal_speed/nominal_speed,0.19,2.1)
+
+func _play_ground_gait(clip: String, state: String, nominal_speed: float) -> void:
+	var previous:=last_clip
+	mobility_state=state
+	brake_deceleration=0.0
+	if previous!=clip:
+		play(clip,0.18)
+		if previous in GROUND_GAIT_CLIPS:transition_remaining=0.20
+	anim.speed_scale=_ground_playback_rate(nominal_speed)
+
+func _uses_uploaded_stop()->bool:
+	return motion_assignments.get_effective_clip(active_class_index,"brake")=="meshy_mobility/stop" and anim.has_animation("meshy_mobility/stop")
+
+func _uploaded_stop_duration()->float:
+	return clampf(anim.get_animation("meshy_mobility/stop").length*0.75,0.48,0.90) if _uses_uploaded_stop() else 0.0
+
+func update_mobility_animation(running: bool, moving: bool, airborne: bool, delta := 0.016667, landing_speed := 0.0, has_direction := true, walking := false, fast_running := false) -> void:
 	if not anim:
 		return
 	if combo != null and combo.is_executing() and not combo_visual_clip.is_empty():
@@ -1250,23 +1345,31 @@ func update_mobility_animation(running: bool, moving: bool, airborne: bool, delt
 	if mobility_state == "landing" and transition_remaining > 0.0:
 		anim.speed_scale = anim.get_animation(last_clip).length/(LAND_RUN_DURATION if last_clip == "style/land_run" else LAND_IDLE_DURATION)
 		return
-	if not has_direction and last_clip == "style/sprint" and actual_horizontal_speed > 5.8:
-		anim.speed_scale = _sprint_playback_rate()
+	if not has_direction and last_clip == "style/sprint" and actual_horizontal_speed > 5.8 and not _uses_uploaded_stop():
+		anim.speed_scale = _ground_playback_rate(12.0)
 		return
-	if not has_direction and last_clip in ["style/normal","style/sprint"] and actual_horizontal_speed > 1.0:
-		var sprint_stop := last_clip == "style/sprint"
-		var phase := anim.current_animation_position/anim.current_animation_length
+	if not has_direction and last_clip in ["style/normal","style/fast_run","style/sprint"] and actual_horizontal_speed > 0.4:
+		var sprint_stop := last_clip in ["style/fast_run","style/sprint"]
+		var phase := anim.current_animation_position/maxf(0.001,anim.current_animation_length)
 		var left := fposmod(phase+(0.0 if sprint_stop else 0.10),1.0) < 0.5
 		mobility_state = "braking"
 		transition_remaining = clampf(actual_horizontal_speed/30.0+(0.33 if sprint_stop else 0.29),0.35,0.56)
 		arc_transition_mode=use_running_arc and not sprint_stop
 		var brake := "style/brake_sprint_" if sprint_stop else "style/brake_"
 		play(brake+("left" if left else "right"),0.16)
+		if _uses_uploaded_stop():
+			transition_remaining=maxf(transition_remaining,_uploaded_stop_duration())
+			brake_deceleration=actual_horizontal_speed/maxf(0.01,transition_remaining*AUTHORED_BRAKE_TRAVEL_FRACTION)
 		anim.speed_scale = anim.current_animation_length/transition_remaining
 		return
 	if mobility_state == "braking" and not has_direction and transition_remaining > 0.0:
 		return
-	if has_direction and last_clip == "Idle" and actual_horizontal_speed > 0.01:
+	if not has_direction and last_clip=="style/walk":
+		mobility_state="ground"
+		play("Idle",0.16)
+		anim.speed_scale=1.0
+		return
+	if has_direction and last_clip == "Idle" and actual_horizontal_speed > 0.01 and not walking:
 		mobility_state = "starting"
 		arc_transition_mode=use_running_arc and not running
 		transition_remaining = STYLE_SCRIPT.ARC_START_DURATION if arc_transition_mode else STYLE_SCRIPT.START_STEP_DURATION
@@ -1277,32 +1380,32 @@ func update_mobility_animation(running: bool, moving: bool, airborne: bool, delt
 		if transition_remaining > 0.0:
 			return
 		mobility_state = "ground"
-		play("style/normal",0.17)
-		anim.speed_scale = actual_horizontal_speed/3.2
+		_play_ground_gait("style/walk" if walking else "style/normal","walk" if walking else "ground",WALK_SPEED if walking else 3.2)
 		return
-	var entering_sprint := running and (last_clip != "style/normal" or actual_horizontal_speed >= 4.7)
-	if has_direction and not moving and last_clip in ["style/normal","style/sprint"]:
+	if has_direction and not moving and last_clip in GROUND_GAIT_CLIPS:
 		# During a reversal physical velocity crosses zero for one or two ticks.
 		# Do not start an idle/brake/launch sequence while input is continuous.
 		anim.speed_scale=maxf(0.60,anim.speed_scale)
 		return
-	if moving and (entering_sprint or (mobility_state == "sprint" and actual_horizontal_speed > 5.25)):
-		mobility_state = "sprint"
-		var from_jog := last_clip == "style/normal"
-		play("style/sprint",0.19 if from_jog else 0.15)
-		if from_jog:
-			transition_remaining = 0.34
-		anim.speed_scale = _sprint_playback_rate()
+	if moving and running and (actual_horizontal_speed>=SPRINT_ENTRY_SPEED or (last_clip=="style/sprint" and actual_horizontal_speed>7.3)):
+		_play_ground_gait("style/sprint","sprint",12.0)
+		return
+	if moving and ((running or fast_running) and actual_horizontal_speed>=4.7 or last_clip in ["style/fast_run","style/sprint"] and actual_horizontal_speed>5.0):
+		_play_ground_gait("style/fast_run","runfast",FAST_RUN_SPEED)
+		return
+	if has_direction and moving and walking and actual_horizontal_speed<2.0:
+		_play_ground_gait("style/walk","walk",WALK_SPEED)
 		return
 	if mobility_state == "braking" and not moving and not has_direction:
 		keep_brake_support = false
 		sprint_foot_plant.weights.fill(0.0)
-	mobility_state = "ground"
-	var from_sprint := moving and last_clip == "style/sprint"
-	play("style/normal" if moving else "Idle",0.19 if from_sprint else 0.18)
-	if from_sprint:
-		transition_remaining = 0.38
-	anim.speed_scale = clampf(actual_horizontal_speed/3.2,0.12,1.25) if moving else 1.0
+		brake_deceleration=0.0
+	if moving:
+		_play_ground_gait("style/normal","ground",3.2)
+	else:
+		mobility_state="ground"
+		play("Idle",0.18)
+		anim.speed_scale=1.0
 
 func set_flight(enabled: bool) -> void:
 	if enabled == flying:
@@ -1365,10 +1468,11 @@ func _separate_platform_sides(previous:Vector3)->void:
 		var inward:=velocity.dot(world_normal)
 		if inward<0.0:velocity-=world_normal*inward
 
-func step_mobility(delta: float, direction: Vector3, running: bool, vertical_input: float) -> void:
+func step_mobility(delta: float, direction: Vector3, running: bool, vertical_input: float, walking:=false, fast_running:=false) -> void:
+	if direction.length_squared()>0.001:bestiary_inspecting=false
 	mobility_visual_delta = delta
 	var travel_boost:float=skill_loadout.get_speed_multiplier(active_class_index)
-	var speed := 12.0 if running else 3.2
+	var speed := 12.0 if running else (FAST_RUN_SPEED if fast_running else (WALK_SPEED if walking else 3.2))
 	var aerial := flying or flight_height-ground_level > 0.08
 	var steering_turn := 0.0
 	if aerial:
@@ -1396,7 +1500,7 @@ func step_mobility(delta: float, direction: Vector3, running: bool, vertical_inp
 	else:
 		var acceleration := 22.0 if direction.length()>0.1 else 30.0
 		if direction.length_squared() > 0.01 and last_clip in ["Idle","style/step_start"]:
-			speed = 3.2
+			speed = WALK_SPEED if walking and not running and not fast_running else 3.2
 			if last_clip == "Idle" or transition_remaining > STYLE_SCRIPT.START_STEP_DURATION-0.07:
 				acceleration = 7.0
 		elif direction.length_squared()>0.01:speed*=travel_boost
@@ -1406,11 +1510,17 @@ func step_mobility(delta: float, direction: Vector3, running: bool, vertical_inp
 		if running and speed > 3.2 and ground_speed >= 3.0 and direction.dot(velocity) > ground_speed*0.85:
 			var effort := clampf((ground_speed-3.2)/8.8,0.0,1.0)
 			acceleration = 11.5+15.5*sin(PI*effort)
-		if direction.length_squared() < 0.01 and last_clip == "style/sprint" and ground_speed > 5.8:
+		if direction.length_squared()<0.01 and _uses_uploaded_stop() and last_clip in ["style/normal","style/fast_run","style/sprint"]:
+			# Begin the brake at release, with inertia through the authored loaded
+			# part of the take. Remaining frames recover to standing in place.
+			acceleration=maxf(2.0,ground_speed/maxf(0.01,_uploaded_stop_duration()*AUTHORED_BRAKE_TRAVEL_FRACTION))
+		elif direction.length_squared()<0.01 and mobility_state=="braking" and brake_deceleration>0.0:
+			acceleration=brake_deceleration
+		elif direction.length_squared() < 0.01 and last_clip == "style/sprint" and ground_speed > 5.8:
 			acceleration = 15.0+ground_speed*0.55
 		elif direction.length_squared() < 0.01 and mobility_state == "braking":
 			acceleration = lerpf(23.0,30.0,smoothstep(0.0,5.8,ground_speed))
-		elif not running and last_clip == "style/sprint" and direction.length_squared() >= 0.01:
+		elif not running and last_clip in ["style/fast_run","style/sprint"] and direction.length_squared() >= 0.01:
 			acceleration = 12.0+ground_speed*0.45
 		var steer_sprint := running and ground_speed > 6.0 and direction.dot(velocity/ground_speed) > 0.0
 		if steer_sprint:
@@ -1524,7 +1634,7 @@ func step_mobility(delta: float, direction: Vector3, running: bool, vertical_inp
 				var aphase:=anim.current_animation_position/anim.current_animation_length
 				anim.play(_resolve_motion_clip("style/step_start","style/arc_start_"+("right" if arc_turn_right else "left")),0.11)
 				_seek_locomotion_phase(aphase)
-	update_mobility_animation(running and vertical_input >= 0.0,moving,airborne,delta,landing_speed,direction.length_squared() > 0.01)
+	update_mobility_animation(running and (not airborne or vertical_input>=0.0),moving,airborne,delta,landing_speed,direction.length_squared() > 0.01,walking and not running and not fast_running,fast_running and not running)
 	_update_combat_hands(delta)
 	# Additional presentation lean makes the two flight silhouettes distinct
 	# even in the isometric view. This never modifies physical altitude.
@@ -1532,22 +1642,29 @@ func step_mobility(delta: float, direction: Vector3, running: bool, vertical_inp
 	if airborne and moving:
 		match mobility_state:
 			"takeoff": flight_pitch = deg_to_rad(9.0)
-			"air_glide": flight_pitch = deg_to_rad(26.0)
+			"air_glide": flight_pitch = 0.0 if anim.current_animation=="meshy_mobility/glide" else deg_to_rad(26.0)
 			# Meshy's boost is already a horizontal flight pose. Adding the old
 			# synthetic 39-degree lean made the head and chest roll over.
 			"boost_entry", "air_boost": flight_pitch = 0.0 if anim.current_animation=="v4_monk_flight_boost" else deg_to_rad(39.0)
-			"boost_exit": flight_pitch = deg_to_rad(25.0)
+			"boost_exit": flight_pitch = 0.0 if anim.current_animation=="meshy_mobility/glide" else deg_to_rad(25.0)
 			"land_prepare": flight_pitch = deg_to_rad(-4.0)
 	var pitch_weight := 1.0-exp(-delta*(8.5 if airborne else 17.0))
 	hero_visual.rotation.x = lerpf(hero_visual.rotation.x,flight_pitch,pitch_weight)
 	var bank := clampf(-(steering_turn*0.42+turn*0.16),-0.55,0.55) if airborne and moving else 0.0
 	hero_visual.rotation.z = lerpf(hero_visual.rotation.z,bank,minf(delta*6.0,1.0))
-	var fast_ground := (running or last_clip == "style/sprint") and actual_horizontal_speed > 4.7
+	var fast_ground := not airborne and (running or fast_running or last_clip in ["style/fast_run","style/sprint"]) and actual_horizontal_speed > 4.7
 	var released_sprint := not airborne and not running and last_clip == "style/sprint"
 	var angular_speed := absf(angle_difference(heading_before,hero.rotation.y))/maxf(delta,0.00001)
 	var sharp_ground_turn := not airborne and fast_ground and angular_speed > deg_to_rad(45.0)
-	mobility_trail.update_trail(hero.position+Vector3.UP*(0.8 if airborne else 0.66),(fast_ground or airborne) and moving,airborne,delta,airborne and running,trail_emitters(),released_sprint,sharp_ground_turn)
-	mobility_trail.update_cinematic(hero.global_position,travel_direction(),actual_horizontal_speed,moving,airborne,airborne and running,delta)
+	var fx_motion_state: String = "idle"
+	if airborne:fx_motion_state="air_boost" if mobility_state in ["boost_entry","air_boost"] else ("glide" if moving else "hover")
+	elif mobility_state=="braking":fx_motion_state="stop"
+	elif last_clip=="style/walk":fx_motion_state="walk"
+	elif last_clip=="style/normal":fx_motion_state="run"
+	elif last_clip=="style/fast_run":fx_motion_state="runfast"
+	elif last_clip=="style/sprint":fx_motion_state="sprint"
+	mobility_trail.update_trail(hero.position+Vector3.UP*(0.8 if airborne else 0.66),(fast_ground or airborne) and moving,airborne,delta,airborne and running,trail_emitters(),released_sprint,sharp_ground_turn,fx_motion_state)
+	mobility_trail.update_cinematic(hero.global_position,travel_direction(),actual_horizontal_speed,moving,airborne,airborne and running,delta,fx_motion_state)
 	# Original isometric framing: a little look-ahead and mild zoom convey motion,
 	# while the fixed 35-degree view keeps the silhouette readable.
 	var lead := velocity*(0.075 if airborne else 0.055)
@@ -1577,16 +1694,22 @@ func _physics_process(delta: float) -> void:
 	var vertical := float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W))
 	var direction := Vector3(horizontal+vertical,0,vertical-horizontal).normalized()
 	var running := Input.is_physical_key_pressed(KEY_SHIFT)
+	var walking := Input.is_physical_key_pressed(KEY_ALT) and not running
+	var fast_running := Input.is_physical_key_pressed(KEY_CTRL) and not running and not flying and flight_height-ground_level<0.05
 	var vertical_input := -float(Input.is_physical_key_pressed(KEY_CTRL))
 	update_guard(Input.is_physical_key_pressed(KEY_G),delta)
 	var world_delta := advance_combo(delta)
 	if combo_pose_locked() and not flying:
 		direction *= 0.0 if soul_cast_remaining>0.0 or skill_loadout.is_casting() else 0.25
 		running = false
+		fast_running=false
+		walking=false
 	if guarding:
 		direction *= 0.15
 		running = false
-	step_mobility(delta,direction,running,vertical_input)
+		fast_running=false
+		walking=false
+	step_mobility(delta,direction,running,vertical_input,walking,fast_running)
 	if is_instance_valid(sentinel):
 		sentinel_time += world_delta
 		sentinel.position.x = sin(sentinel_time*0.22)*3.0
@@ -1642,6 +1765,7 @@ func request_class_skill(slot:int)->bool:
 	var result:Dictionary=skill_loadout.activate(active_class_index,slot,energy,allowed)
 	message=String(result.get("message","Habilidad no disponible"))
 	if not bool(result.get("ok",false)):return false
+	bestiary_inspecting=false
 	class_soul_visual_remaining=0.0
 	energy=clampf(energy+float(result.soul_delta),0.0,100.0)
 	health=clampf(health+float(result.health_delta),0.0,100.0)
@@ -1658,6 +1782,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	var skill_slot:int=skill_loadout.slot_for_key(event.physical_keycode)
+	# 1/2/3 are compatibility aliases of the visible 4/5/6 loadout.
+	# The class picker consumes its own number keys before forwarding here.
+	if event.physical_keycode in [KEY_1,KEY_2,KEY_3]:
+		skill_slot=event.physical_keycode-KEY_1
 	if skill_slot>=0:
 		request_class_skill(skill_slot)
 		return
@@ -1666,11 +1794,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			selected_monster=(selected_monster+1) % DEMO_MONSTERS.MONSTERS.size()
 			var target:Dictionary=training_echoes[selected_monster+3]
 			hero.position=target.node.position+Vector3(0,0,1.12)
+			bestiary_inspecting=true
 			flight_height=0.0
 			ground_level=0.0
 			vertical_velocity=0.0
 			camera.position=hero.position+CAMERA_OFFSET
-			message="%s | Inmortal" % target.monster_name
+			message="%s | B: seguro" % target.monster_name
 		return
 	if event.physical_keycode == KEY_J:
 		request_combo("light")
@@ -1710,9 +1839,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.physical_keycode == KEY_R:
 		get_tree().reload_current_scene()
 		return
+
+func _request_legacy_soul(key:int)->void:
+	# Historical private comparison effect. No gameplay key binds to it.
 	var cost := 0.0
 	var label := ""
-	match event.physical_keycode:
+	match key:
 		KEY_1: cost = 20.0; label = "Circulo del Vacio"; effect_kind = 1
 		KEY_2: cost = 35.0; label = "Juicio Celestial"; effect_kind = 2
 		KEY_3: cost = 50.0; label = "Ultimo Eclipse (prueba visual)"; effect_kind = 3

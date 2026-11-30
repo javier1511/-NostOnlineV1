@@ -24,7 +24,7 @@ func still(filename:String)->void:
 	assert(root.get_texture().get_image().save_png(out.path_join(filename))==OK)
 
 func wait_skill()->void:
-	for i in range(120):
+	for i in range(maxi(120,ceili(a.skill_loadout.cast_remaining*60.0)+2)):
 		a.advance_combo(1.0/60.0);a.anim.advance(1.0/60.0)
 	assert(not a.skill_loadout.is_casting())
 	a.step_mobility(1.0/60.0,Vector3.ZERO,false,0.0)
@@ -46,7 +46,7 @@ func test_effect(class_id:int,spec:Dictionary)->void:
 		"heal":assert(is_equal_approx(a.health,before_health+float(spec.amount)))
 		"guard":assert(a.guard_charges==int(spec.amount))
 		"soul":assert(is_equal_approx(a.energy,before_energy+float(spec.amount)-float(spec.cost)))
-		"meter":assert(is_equal_approx(a.combo.meter,before_meter+float(spec.amount)))
+		"meter":assert(is_equal_approx(a.combo.meter,before_meter+(0.0 if spec.id==SKILLS.LUNAR_ID else float(spec.amount))))
 		"speed":assert(a.skill_loadout.get_speed_multiplier(class_id)>1.0)
 		"heal_flow":
 			a.advance_combo(0.5);assert(a.health>=before_health+float(spec.amount)*0.49)
@@ -54,6 +54,7 @@ func test_effect(class_id:int,spec:Dictionary)->void:
 			var spent:float=a.energy;a.advance_combo(0.5);assert(a.energy>=spent+float(spec.amount)*0.49)
 	tested.append({"class":class_id,"skill":spec.id,"effect":spec.effect,"clip":a.anim.assigned_animation})
 	wait_skill()
+	if spec.id==SKILLS.LUNAR_ID:assert(is_equal_approx(a.combo.meter,before_meter+float(spec.amount)))
 
 func run()->void:
 	root.size=Vector2i(1280,720)
@@ -75,7 +76,7 @@ func run()->void:
 	# Actual hotkeys, movement effects, and virtual skill animation aliases.
 	for id in CLASSES.ACTIVE_IDS:
 		for spec in a.skill_loadout.get_catalogue(id):test_effect(id,spec)
-	assert(tested.size()==20)
+	assert(tested.size()==21)
 	a.skill_loadout.setup(skill_profile);assert(a.switch_demo_class(4));a.energy=100.0
 	assert(a.skill_loadout.assign(4,0,"spark_aurora"));assert(a.request_class_skill(0));wait_skill()
 	var peak:=0.0
@@ -104,7 +105,7 @@ func run()->void:
 	await still("04-juego-arcanista.png")
 	key(KEY_L);assert(is_instance_valid(view.animation_lab))
 	var lab=view.animation_lab
-	assert(lab.class_choices.item_count==5 and lab.clips.size()==22 and not lab.advanced_toggle.button_pressed and not lab.status.visible)
+	assert(lab.class_choices.item_count==5 and lab.clips.size()==23 and not lab.advanced_toggle.button_pressed and not lab.status.visible)
 	assert(lab.clips.has("style/runfast") and lab.player.get_animation("style/runfast").get_meta("source_fps")==60)
 	lab.select_clip("style/runfast");assert(not lab.assign_button.disabled)
 	lab.assign_button.pressed.emit();assert(a.motion_assignments.get_assignment(6,"ground")=="style/runfast")
@@ -117,5 +118,5 @@ func run()->void:
 	assert(not is_instance_valid(view.animation_lab) and a.active_class_index==7 and view.skill_bar.visible)
 	var f:=FileAccess.open(out.path_join("qa.json"),FileAccess.WRITE);f.store_string(JSON.stringify({"effects":tested,"peak_speed":peak,"classes":CLASSES.ACTIVE_IDS,"clips":22,"meshy_only":true,"runfast_catalogue":true,"hotbar":true,"lab_assignment":true,"actual_skill_panel":true},"  "));f.close()
 	for path in [skill_profile,motion_profile]:DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-	print("PLAYABLE V7 PASS | five selectable classes, 20 actual fantasy skills, real movement boon, clickable bar, simplified lab and persisted assignments")
+	print("PLAYABLE V7 PASS | five selectable classes, 21 actual fantasy skills, real movement boon, clickable bar, simplified lab and persisted assignments")
 	quit(0)

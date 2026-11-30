@@ -1,0 +1,1255 @@
+{
+  "scope": "5 class models + 18 monster models, 69 material maps; portraits excluded; original textures and GLBs untouched",
+  "imported": true,
+  "estimated_vram_maps_mib": 528.0017547607422,
+  "settings": [
+    {
+      "model": "arcanista",
+      "role": "albedo",
+      "texture": "assets/demo-almas/class_models/roster_v7/arcanista_Image_0.jpg",
+      "source_sha256": "a104cd5139140ba919ac990d0557ec8a9b8cd29ffc24051722398395eba10778",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/arcanista_Image_0.jpg.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/arcanista_Image_0.jpg-100d46ec02e5b324ab913a1497466b34.bptc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "arcanista",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/class_models/roster_v7/arcanista_Image_1.png",
+      "source_sha256": "c4374cddc6657c56049b67dbcb908ae6e958260a68216187929cd58f7740e8ba",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/arcanista_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/arcanista_Image_1.png-768480a3c6e414a4dcc96646235159ea.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "arcanista",
+      "role": "normal",
+      "texture": "assets/demo-almas/class_models/roster_v7/arcanista_normal.png",
+      "source_sha256": "7d1ddff012e6531d0393389f82444137a91cdb48e21e89ab2ba6d7cc2446bac5",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/arcanista_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/arcanista_normal.png-cd4a212dfc5dba196b35b36a4b056f52.s3tc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "centinela",
+      "role": "albedo",
+      "texture": "assets/demo-almas/class_models/roster_v7/centinela_Image_0.jpg",
+      "source_sha256": "f85ba81e5f32d3c5a30e096fe089bc0ee66add34b50b83249ecc230fbf6a72d8",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/centinela_Image_0.jpg.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/centinela_Image_0.jpg-df6cdeb2b8f29990c206811ea56a9245.bptc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "centinela",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/class_models/roster_v7/centinela_Image_1.png",
+      "source_sha256": "47948c0d3d1141ebb27947918d15088d1853efb3d1aba7a90c320e7cfe8ef81e",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/centinela_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/centinela_Image_1.png-10c93d9b812fcef979b6667e9b1a5e2e.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "centinela",
+      "role": "normal",
+      "texture": "assets/demo-almas/class_models/roster_v7/centinela_normal.png",
+      "source_sha256": "258c28d833bd3df03e22c3aae66ec19d14aadc62ca67b1063b69a95c7f3f20d7",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/centinela_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/centinela_normal.png-453fce48c8b5773e038d8710de8b45c8.s3tc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "espectro",
+      "role": "albedo",
+      "texture": "assets/demo-almas/class_models/roster_v7/espectro_Image_0.jpg",
+      "source_sha256": "2e9a3d68c08fa4c81ff173d5ef40071e38b9c91d0d0fbcf69c844819e796824d",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/espectro_Image_0.jpg.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/espectro_Image_0.jpg-bbcfb6d132aa0622511d10f35a9b91fe.bptc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "espectro",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/class_models/roster_v7/espectro_Image_1.png",
+      "source_sha256": "16e1da0eea68c94cd1df557e0b1215c7cf8488241854a577340a6470406c4705",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/espectro_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/espectro_Image_1.png-80da81e9feb967b712601e52f50f69ed.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "espectro",
+      "role": "normal",
+      "texture": "assets/demo-almas/class_models/roster_v7/espectro_normal.png",
+      "source_sha256": "b7066c5e51d73fe70589a3d91d0e0dc87d3a87e1f163532a6e9ae62344239ebc",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/espectro_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/espectro_normal.png-6b3323b205bd4550e3668e03b77bac21.s3tc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "impulso",
+      "role": "albedo",
+      "texture": "assets/demo-almas/class_models/roster_v7/impulso_Image_0.jpg",
+      "source_sha256": "62a29b7f6deb48328b96c80069f8267ff75ddc3c3ecd7153ea108dd927eb5637",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/impulso_Image_0.jpg.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/impulso_Image_0.jpg-e1784b21f44c633af335db5414e7fe46.bptc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "impulso",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/class_models/roster_v7/impulso_Image_1.png",
+      "source_sha256": "9696fb037740195788eec985463d5cfa1e55ae93be542d06e0e1acab30521fef",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/impulso_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/impulso_Image_1.png-ee51e78ba5226d431f112bfcd71bd6c4.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "impulso",
+      "role": "normal",
+      "texture": "assets/demo-almas/class_models/roster_v7/impulso_normal.png",
+      "source_sha256": "b0553d964e768980ab9464a26723462406ad5a3f34cdabc3ae8534d73e6d4c70",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/impulso_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/impulso_normal.png-1415ab876227e4b4af06f37ff631f87b.s3tc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "monje_eclipse",
+      "role": "albedo",
+      "texture": "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_0.jpg",
+      "source_sha256": "60e549a40d8ed5583a200d30b1efcbac1c2b1851c0e870fdfacc596c50ebae2d",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_0.jpg.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/monje_eclipse_Image_0.jpg-4ed87b1b7073d35288cf737581bdae3b.bptc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "monje_eclipse",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_1.png",
+      "source_sha256": "6ef94ee36e04d17ae70bd74219f675733af6c67d33defc2291ad1d90b83b216d",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/monje_eclipse_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/monje_eclipse_Image_1.png-bcb2d8de5a28deb159c4ffe1c1565a6c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "monje_eclipse",
+      "role": "normal",
+      "texture": "assets/demo-almas/class_models/roster_v7/monje_eclipse_normal.png",
+      "source_sha256": "a3469befcc553c45ab499c32304004374a367a599bfb604e5c9efbdf429e6744",
+      "source_dimensions": [
+        4096,
+        4096
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/class_models/roster_v7/monje_eclipse_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 22369648,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/monje_eclipse_normal.png-32091df4d1ca0be1eab43c9471e2123c.s3tc.ctex",
+      "compressed_resource_bytes": 22369700,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "01_litoptero_de_alba",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_0.png",
+      "source_sha256": "79dcffa445765b76c7de0a617735b442bcb1f1d7a884efcf9ec465b964b23630",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/01_litoptero_de_alba_Image_0.png-752c98c2f8a761d070fc979c22905cb0.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "01_litoptero_de_alba",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_1.png",
+      "source_sha256": "f7db324d5e52fe0b4b08635e1576d6fed90867067386ae39762ead3980a6da6b",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/01_litoptero_de_alba_Image_1.png-b4d180426647b479969999a933b15efc.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "01_litoptero_de_alba",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_normal.png",
+      "source_sha256": "22238afede6c6286c3d58b09d4c3155b0e138c43b9c66d258a4a12399d718472",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/01_litoptero_de_alba_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/01_litoptero_de_alba_normal.png-419065afc36155830f1c15f505fd03b8.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "02_zancudo_de_brisa",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_0.png",
+      "source_sha256": "c98c558bdc8eca0f9ff42deeada428e2dc28a4b6c1dac0b91eb064061cbfb219",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/02_zancudo_de_brisa_Image_0.png-e196afa36a2c37231b992317e0298f1e.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "02_zancudo_de_brisa",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_1.png",
+      "source_sha256": "ed8515f63a4c29fc8cd7650f47bf7dea210a846bc33ace8f13bf34fe0a4023a3",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/02_zancudo_de_brisa_Image_1.png-984d1ead81a1d07f31f931720dcb53b3.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "02_zancudo_de_brisa",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_normal.png",
+      "source_sha256": "23008877471005fb09fb739b08261ca7862cf6f9721c2858f0a801f74f0d0998",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/02_zancudo_de_brisa_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/02_zancudo_de_brisa_normal.png-a810793faf82b95d20113b8c02b61ed1.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "03_brote_caminante",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_0.png",
+      "source_sha256": "dc513a982cd4b74d6b06cdca1d4f34fc8ac6edea7712de1f13050c7de48a8bf0",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/03_brote_caminante_Image_0.png-7a87ba7cd278f508cd56e82d6e6a222a.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "03_brote_caminante",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_1.png",
+      "source_sha256": "781cee6b8f9a44e13c3a493a35690967edf0308c7579903f90457d962cbcfb9b",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/03_brote_caminante_Image_1.png-0a4b837abe85339f6c5f4ef49f7fc549.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "03_brote_caminante",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_normal.png",
+      "source_sha256": "ed9d0b7d0a8eb0ac1615b8b083d8e0a7a738d9bac873ef85d0b8f3b896d5498c",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/03_brote_caminante_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/03_brote_caminante_normal.png-63823ee28a260987b5d5d4bf7603c51d.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "04_rescoldo_errante",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_0.png",
+      "source_sha256": "9f12f16e70245836c3b30c19914ee9e503e5a4aa41a37a5118d54db31e793d47",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/04_rescoldo_errante_Image_0.png-9b78263a376ca7695fb36854637cbeb9.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "04_rescoldo_errante",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_1.png",
+      "source_sha256": "d8a25693f4613a9ea6ebad577827910fd8c9781740802256eea81f83035b5ae6",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/04_rescoldo_errante_Image_1.png-144f93f0f8e4633528ba139655c88a6d.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "04_rescoldo_errante",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_normal.png",
+      "source_sha256": "76a00a0e60e6dbd60a63b3e4560f494c5d8923c732efdf7bb146aef574f2cc57",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/04_rescoldo_errante_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/04_rescoldo_errante_normal.png-b033ee2d040e3f7529017168e9169975.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "05_escarabajo_de_coraza",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_0.png",
+      "source_sha256": "0a5cc82901ba14ab3d26be937512fed2df5de5499420a7dd8e6663eebf9ff413",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/05_escarabajo_de_coraza_Image_0.png-169f2460836a29d9c8825b62d89502b7.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "05_escarabajo_de_coraza",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_1.png",
+      "source_sha256": "5dc05d26e661beb15184b3016a2c33a96b0be597e22f8e795d3459691d0c539c",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/05_escarabajo_de_coraza_Image_1.png-bf68fe2351d761485a663aea535e2dbb.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "05_escarabajo_de_coraza",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_normal.png",
+      "source_sha256": "4a8049db5ea682426870b5d5a9a6629e403e52b6bd2c13c7d177a902f1000bcc",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/05_escarabajo_de_coraza_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/05_escarabajo_de_coraza_normal.png-feb2ad9dd016b015b12322b026d59119.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "06_automata_de_relojeria",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_0.png",
+      "source_sha256": "f90bf1cdab3502c8744e986c5ef194aa19618cd931555d8060de92a7e674a787",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/06_automata_de_relojeria_Image_0.png-1906ffccf14168f94210dfcf0ce52e72.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "06_automata_de_relojeria",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_1.png",
+      "source_sha256": "df0a73ab91b03b2854f417c1f823a84013111c330bd7a8bf7f0e0dbf0881e662",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/06_automata_de_relojeria_Image_1.png-daf5cb4025a32b0c9686a608ea7227c3.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "06_automata_de_relojeria",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_normal.png",
+      "source_sha256": "8e61d263694fee4e2f6d81d2618fd340622c967404db916279bf961bc2b36f85",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/06_automata_de_relojeria_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/06_automata_de_relojeria_normal.png-c6710f72270fb63de28c7c680e52de45.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "07_silfo_de_resina",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_0.png",
+      "source_sha256": "a85313174efc7c8ad479433148b3663f0ab0e272c51f210693f075a6f9471ae2",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/07_silfo_de_resina_Image_0.png-99a276d7e0f0a78cec79b2b193b6a7a3.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "07_silfo_de_resina",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_1.png",
+      "source_sha256": "5da5930f4c0bfffa80027d9c2d706983d9573811536f9ee81adc0ec1abfae6ad",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/07_silfo_de_resina_Image_1.png-510eaebb17e7c8aa9624bca05a2dec43.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "07_silfo_de_resina",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_normal.png",
+      "source_sha256": "93bcac866fbf4b63808f1214389d4986e19e06ec1a28f825f5072dda707db7d5",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/07_silfo_de_resina_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/07_silfo_de_resina_normal.png-58efacfe23c0757e65fd2a450fcabba8.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "08_mastin_de_ceniza",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_0.png",
+      "source_sha256": "05c523d5eabd6971b14279c7024ab5f1d220c78312b4b7bb862cac14bbd78e23",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/08_mastin_de_ceniza_Image_0.png-e8b9c354abe73cf9c23200006372e553.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "08_mastin_de_ceniza",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_1.png",
+      "source_sha256": "25b226f6bdfae43170268b79ea11c2edec91cf926a001993fb0ac9420307b75e",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/08_mastin_de_ceniza_Image_1.png-7288471f7e601bd9a269c9ecd3f8518a.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "08_mastin_de_ceniza",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_normal.png",
+      "source_sha256": "30da17d3ed3925532800d940c7fcfa44beaf441a14c11e2199c2eed7adc076df",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/08_mastin_de_ceniza_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/08_mastin_de_ceniza_normal.png-1b6538f0c7311147718d59968558cf3c.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "09_espora_nocturna",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_0.png",
+      "source_sha256": "3af62cd5dea27c7aef77a582ca7f29c78cf4ae05990d8f9aedcbb3adcb96e123",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/09_espora_nocturna_Image_0.png-adbef888693e6948e93b1ddedf3f2bcd.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "09_espora_nocturna",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_1.png",
+      "source_sha256": "747d55d2b0818f2af88769a08d9c559e22450a945017f3bb306d3c587fe937d5",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/09_espora_nocturna_Image_1.png-a1b08beca04e86cb4608b22e2a29147c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "09_espora_nocturna",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_normal.png",
+      "source_sha256": "4f0b629b9aa4757c6941d4559a5d3f464c1e265e486881a98ef6c88760fb7921",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/09_espora_nocturna_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/09_espora_nocturna_normal.png-cba5cba6a265f15fc1a4fc6138b21e0d.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "10_golem_de_mica",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_0.png",
+      "source_sha256": "a62f10d9661595a66bc9ccb38eee6e6a48da2d210f9c13d549f67fa633b1ba8c",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/10_golem_de_mica_Image_0.png-08760d2640b8ac3973702ee96e38e900.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "10_golem_de_mica",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_1.png",
+      "source_sha256": "4cf433311ad827311f27ac8824d6f82475b218eb8b6fe21c1f56a507d918fe55",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/10_golem_de_mica_Image_1.png-676f8db2b500236ac9a5d54c70dbea8c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "10_golem_de_mica",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_normal.png",
+      "source_sha256": "7ff1f8c53c08ee720b6da88712cd9233250e25428e88a0df381e68a874ff73f2",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/10_golem_de_mica_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/10_golem_de_mica_normal.png-821b0b19a9f69658cda5d650d3d1f113.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "11_mantis_de_pantano",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_0.png",
+      "source_sha256": "9ac41c8fccc8a407c45ae75a62a8139ab719ad16e3052a682a69e1743fdf19dd",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/11_mantis_de_pantano_Image_0.png-3db78a1e287b4e54cb010da01af0667b.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "11_mantis_de_pantano",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_1.png",
+      "source_sha256": "b83798e9d55f9b35e283ca72429fcc97d4237f048c0997096e188e9c6ab41cc1",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/11_mantis_de_pantano_Image_1.png-7d1fb2649c02ee932bff1602f96ebd44.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "11_mantis_de_pantano",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_normal.png",
+      "source_sha256": "cfa6ea0dc1080b720be99e5a24b18abe63bd8ef36ed71b1cc6b8662cd6dfc1a1",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/11_mantis_de_pantano_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/11_mantis_de_pantano_normal.png-7936c9b020f9eb8da1846d32e57464a6.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "12_centinela_de_escarcha",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_0.png",
+      "source_sha256": "9482a7348f36797dfe941e3cdd28c094cb09e8cd31c462676a49e0ac73381a8f",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/12_centinela_de_escarcha_Image_0.png-02a78d2438187e229d536d9bf8012499.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "12_centinela_de_escarcha",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_1.png",
+      "source_sha256": "f2b3b7f9046ea99049c355684442ec778660cdca459678098e42f4f800aeaed7",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/12_centinela_de_escarcha_Image_1.png-6d91c229ad7039c50524bbd5b7bdf623.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "12_centinela_de_escarcha",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_normal.png",
+      "source_sha256": "67176d3e5bce049d62845620237a3305d004714aa2343da3e4ae79a869d6d423",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/12_centinela_de_escarcha_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/12_centinela_de_escarcha_normal.png-4bc58ecd1186841ddbcf15f49049d7ac.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "13_salamandra_de_escoria",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_0.png",
+      "source_sha256": "b8009e878685a5509d9878694730e9d4e1cf685cf55ecce531f01d2d1ffaa581",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/13_salamandra_de_escoria_Image_0.png-eaf1f5fc832af73367f161638ee53cf7.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "13_salamandra_de_escoria",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_1.png",
+      "source_sha256": "fec5d522d6c78b678cb87a0b5dea2c4094d3717d980804c2e8b0ff197e8746cd",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/13_salamandra_de_escoria_Image_1.png-e4455af3c03c71c77fb7767034ef2897.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "13_salamandra_de_escoria",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_normal.png",
+      "source_sha256": "c9ed10b9088cb3e93007276051dc2faadbf0e325697de2375fc89c54bc20edff",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/13_salamandra_de_escoria_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/13_salamandra_de_escoria_normal.png-2d4deb6050edef2ccfa6b52ff444badd.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "14_espectro_de_marea",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_0.png",
+      "source_sha256": "493a2a24f2441dce9fbb043d415aafbfec3940fe47f8ec715dbda0bd41bbde6b",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/14_espectro_de_marea_Image_0.png-c3860a6da3ecbea22b78e29677f1b652.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "14_espectro_de_marea",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_1.png",
+      "source_sha256": "07ea2c6a7211ed3f175277370dfc82e9e3014f7046282f5e3c8fb9482338ed7f",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/14_espectro_de_marea_Image_1.png-4c9e099ef56996a51429d4c685f1676c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "14_espectro_de_marea",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_normal.png",
+      "source_sha256": "d98094b2c71185072a683f3281277349a09bb64e29d1c7ffaaff5d9a9bd8d0cf",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/14_espectro_de_marea_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/14_espectro_de_marea_normal.png-097a598307275ea2443bc1a762e4cb29.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "15_avispon_de_cumbre",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_0.png",
+      "source_sha256": "4cdbdea9660b372413e1f3500521f4ff725d7bc7d4f8773126e5239c09a83bc3",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/15_avispon_de_cumbre_Image_0.png-d1f59d824569801b2df6353c493d051b.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "15_avispon_de_cumbre",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_1.png",
+      "source_sha256": "89d8850ec3df917a28564195b8e693265b6c9902a9518890fba9fb42be5e5512",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/15_avispon_de_cumbre_Image_1.png-67e13cc629add8798e1c6e3941fb055c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "15_avispon_de_cumbre",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_normal.png",
+      "source_sha256": "ec46eff3171198a1ec88af727f648c08e4e4d9605cec022397b768f2c958661f",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/15_avispon_de_cumbre_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/15_avispon_de_cumbre_normal.png-e86e52574eff7e4e3e052075b44a8bf9.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "16_arbolario_de_esporas",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_0.png",
+      "source_sha256": "fd39486d62c805114d31874db20d6b3e4b4fa51b6744d407f05c7451c3aee1ef",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/16_arbolario_de_esporas_Image_0.png-dc632622e01a303c6db5449fc695577c.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "16_arbolario_de_esporas",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_1.png",
+      "source_sha256": "ae4294a16d6562ab09acb7b87eb2004b64f64321793906269b104305cc1bf259",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/16_arbolario_de_esporas_Image_1.png-7c9e67d6fbb8620fc6b386e9065bcc33.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "16_arbolario_de_esporas",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_normal.png",
+      "source_sha256": "599ff8875b8c9168cdc2ccfa2675fadcff66fcd6c915bb273c4967149261f921",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/16_arbolario_de_esporas_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/16_arbolario_de_esporas_normal.png-171024b08a7911ed0ea9f6ed8528e267.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "17_titan_de_obsidiana",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_0.png",
+      "source_sha256": "d4d12c90cda2011480f67a957af5b7b9011b022c3e1fa92e6d4538cd009b9b9f",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/17_titan_de_obsidiana_Image_0.png-1451597fa4c4c0034da16eb6123cdfcc.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "17_titan_de_obsidiana",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_1.png",
+      "source_sha256": "f1480b3f15b25a3f089269c35181678f3c455b888569e4d8b97efa3bb766059d",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/17_titan_de_obsidiana_Image_1.png-1702f066ec65498408555a2b85d28a53.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "17_titan_de_obsidiana",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_normal.png",
+      "source_sha256": "42af58bc9959188ec7164235e58c956fa17394c20a71b40e77df7b2434a2dc68",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/17_titan_de_obsidiana_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/17_titan_de_obsidiana_normal.png-bc7810a6d18c244a7e35f31ea6da3d67.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "18_coloso_de_forja",
+      "role": "albedo",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_0.png",
+      "source_sha256": "2311d47857b3e34bdb324b4a850563f8f66c496b2f7db3f9d5beac3b60948db3",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_0.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/18_coloso_de_forja_Image_0.png-9024dfcd010545ed63b34b2b4e807787.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "18_coloso_de_forja",
+      "role": "metallic_roughness",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_1.png",
+      "source_sha256": "b7311b936312c061304d8252146a08da719c24e9da29dcfdbf65fc98340e486b",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_Image_1.png.import",
+      "target_format": "BC7_BPTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "bptc",
+      "compressed_resource": ".godot/imported/18_coloso_de_forja_Image_1.png-6e3a87d0e656a9060550d97ec5edece0.bptc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    },
+    {
+      "model": "18_coloso_de_forja",
+      "role": "normal",
+      "texture": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_normal.png",
+      "source_sha256": "94e18b8d08d88284d91e0ce4eeac410cd11411dea8c0e1ce71650ecb57de29d2",
+      "source_dimensions": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "import_config": "assets/demo-almas/bestiary_models/roster_v7/18_coloso_de_forja_normal.png.import",
+      "target_format": "BC5_RGTC",
+      "estimated_gpu_block_bytes_with_mips": 5592432,
+      "imported_variant": "s3tc",
+      "compressed_resource": ".godot/imported/18_coloso_de_forja_normal.png-ecb5dd85bbaaf739126378cb2c8352b3.s3tc.ctex",
+      "compressed_resource_bytes": 5592484,
+      "metadata_vram_texture": true
+    }
+  ],
+  "import_log": "tmp/qa-texturas-vram-import-global.log",
+  "remap_variant_counts": {
+    "bptc": 46,
+    "s3tc": 23
+  },
+  "compressed_disk_mib": 528.0051765441895
+}

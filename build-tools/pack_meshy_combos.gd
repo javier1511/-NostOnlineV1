@@ -15,6 +15,10 @@ func quat(data: Array) -> Quaternion:
 	return Quaternion(float(data[0]), float(data[1]), float(data[2]), float(data[3])).normalized()
 
 func run() -> void:
+	var skill_mode := "--luna-skill" in OS.get_cmdline_user_args()
+	var data_root := "res://design/animation-lab/monje-luna-skill/" if skill_mode else DATA
+	var output_path := "res://assets/characters/eclipse-monk/combat/meshy_skill.res" if skill_mode else OUTPUT
+	var clip_ids := ["monje_luna_2"] if skill_mode else CLIPS
 	var model: Node = MODEL.instantiate()
 	root.add_child(model)
 	var rig: Skeleton3D = model.find_children("*", "Skeleton3D", true, false)[0]
@@ -28,8 +32,8 @@ func run() -> void:
 	assert(hip_track >= 0)
 	var skeleton_path := String(idle.track_get_path(hip_track)).get_slice(":", 0)
 	var library := AnimationLibrary.new()
-	for id in CLIPS:
-		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA + id + ".json"))
+	for id in clip_ids:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(data_root + id + ".json"))
 		var clip := Animation.new()
 		clip.resource_name = "Meshy | " + id
 		clip.length = float(data.duration_seconds)
@@ -74,6 +78,6 @@ func run() -> void:
 			clip.set_meta("visual_event_frames", data.visual_event_frames)
 		library.add_animation(id, clip)
 		print("MESHY COMBO PACK OK: ", id, " | ", clip.length, " s | ", clip.get_track_count(), " tracks")
-	assert(ResourceSaver.save(library, OUTPUT) == OK)
-	print("Saved ", OUTPUT)
+	assert(ResourceSaver.save(library, output_path) == OK)
+	print("Saved ", output_path)
 	quit()
