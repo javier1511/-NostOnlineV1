@@ -950,8 +950,12 @@ func _update_fantasy_presentation(delta:float):
 	else:fantasy_visual_clock+=delta
 	if fantasy_visual_remaining<=0.0 and (state in ["time_hold","time_frozen","shield_hold"]):phase=fposmod(fantasy_visual_clock,2.4)/2.4
 	fantasy_visual_state=state
-	fantasy_presentation.show_state(state,phase,guard_charges)
-	_update_lunar_cinematic(state,phase)
+	var defer_lunar_to_pose:=state==MESHY_SKILL.LUNA and is_physics_processing() and is_instance_valid(anim) and anim.callback_mode_process!=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL and anim.is_playing()
+	if not defer_lunar_to_pose:
+		if state==MESHY_SKILL.LUNA:
+			fantasy_presentation.bind_lunar_rig(avatar_display.target if is_instance_valid(avatar_display.target) else hero_skeleton)
+		fantasy_presentation.show_state(state,phase,guard_charges)
+		_update_lunar_cinematic(state,phase)
 
 func _update_lunar_cinematic(state:String,phase:float)->void:
 	var on:=state==MESHY_SKILL.LUNA
@@ -1185,6 +1189,12 @@ func _apply_sprint_foot_plant() -> void:
 			mobility_trail.emit_footfall(Vector3(outsole.x,ground_level+0.025,outsole.z),travel_direction(),clampf(actual_horizontal_speed/8.0,0.30,1.4))
 		sprint_step_down[foot] = planted
 	avatar_display.sync(last_clip=="Idle",sprint_foot_plant.weights,ground_level if grounded else NAN)
+	if skill_loadout.is_lunar_casting() and is_physics_processing() and anim.callback_mode_process!=AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL and is_instance_valid(fantasy_presentation):
+		var lunar_phase:float=skill_loadout.cast_phase()
+		fantasy_visual_state=MESHY_SKILL.LUNA
+		fantasy_presentation.bind_lunar_rig(avatar_display.target if is_instance_valid(avatar_display.target) else hero_skeleton)
+		fantasy_presentation.show_state(MESHY_SKILL.LUNA,lunar_phase,guard_charges)
+		_update_lunar_cinematic(MESHY_SKILL.LUNA,lunar_phase)
 
 func set_combat_animation_set(catalog_mode: bool,fantasy_aliases:=true) -> void:
 	if not anim or original_combo_library==null:
@@ -1736,6 +1746,10 @@ func _physics_process(delta: float) -> void:
 				xp -= 30
 			energy = minf(100,energy+20)
 			message = "Esencia astral recuperada"
+	refresh_hud_readout()
+
+func refresh_hud_readout() -> void:
+	if not is_instance_valid(hud):return
 	hud.text = "%s  |  Base %d / Job %d\nVida: %d/100  Alma: %d/100 | XP: %d\nEsencias: %d/3   |  SP: %d  | Altura: %.1f m\n%s\n%s" % [active_class_name.to_upper(),base_level,job_level,health,energy,xp,scores,skill_points,flight_height,combo_status_text(),(message + " | VUELO" if flying else message)]
 
 func can_switch_class() -> bool:

@@ -1,50 +1,39 @@
-NOSTONLINE - CINCO PERSONAJES Y HABILIDADES - WINDOWS 64 BITS
+NOSTONLINE V10 - LUNA II Y MOVILIDAD MESHY - WINDOWS X64
 
 1. Extrae todos los archivos del ZIP en una carpeta.
 2. Abre NostOnline.exe. No requiere instalar Godot.
 3. Si hay problemas graficos, cierra el juego y usa JugarCompatible.cmd.
 
-COMO JUGAR
-C o CAMBIAR PERSONAJE: elige Monje del Eclipse, Impulso, Espectro,
-Arcanista o Centinela. Dentro del selector usa clic o las teclas 1 a 5.
+MOVILIDAD (V9/V10)
+Alt + WASD       Caminar (Stage Walk)
+WASD             Correr natural de Meshy (Run)
+Ctrl + WASD      Carrera rapida (RunFast), solo en tierra
+Shift + WASD     Sprint terrestre
+Soltar WASD      Detenerse tras correr, con frenada automatica
+Espacio / F      Despegue / planeo
+Shift en vuelo   Sprint aereo
+Ctrl en vuelo    Descender
 
-U o EDITAR HABILIDADES: elige personaje y una habilidad, pulsa Probar
-efecto y asigna a 4, 5 o 6. Pulsa Jugar con esta clase para volver al
-juego con el personaje seleccionado. Las elecciones se guardan por clase.
-4/5/6: usar las habilidades. Tambien se pueden pulsar las tarjetas de
-la barra inferior. La vista previa no consume Alma ni activa recargas.
+LABORATORIO Y CLASES
+C: Elige Monje del Eclipse, Impulso, Espectro, Arcanista o Centinela.
+L: Laboratorio de animaciones. Selecciona personaje, prueba movimiento y asigna;
+   tambien permite archivar o restaurar clips de forma reversible.
+   Pulsa "Usar Running.zip" para aplicar los seis movimientos del paquete
+   a esa clase sin alterar habilidades, combos ni las demas clases.
+V: Lista completa de movimientos asignables.
+U: Editar/probar habilidades con vista previa 3D y asignar a 4, 5 o 6.
 
-L: laboratorio simplificado. Elige personaje y movimiento, pulsa Usar
-este movimiento para asignarlo a una accion. Correr/Sprint/Planear son
-pruebas rapidas. Avanzado abre las herramientas de revision anteriores.
-V: lista completa de movimientos asignables.
+COMBATE Y CONTROLES
+J/K: combos de fantasia de Meshy. G: proteccion. 4/5/6: habilidades activas.
+1/2/3: alias directos de las ranuras 4/5/6. B: galeria segura del bestiario.
+H: mostrar controles. Z: vista de detalle. F9: calidad. F8: FPS. F11: pantalla completa.
 
-WASD: mover. Shift: sprint. Espacio/F: vuelo. J/K: combos de fantasia.
-1/2/3: acciones de Alma anteriores. G: proteccion. H: controles.
-Z: vista de detalle. F9: calidad. F8: FPS. F11: pantalla completa.
+LUNA II V10 (MONJE DEL ECLIPSE)
+En U, selecciona Monje del Eclipse -> Monje de Luna II y asigna a 4, 5 o 6.
+Canalizacion de 7.2 s (coste 25 Alma, +30 Ritmo en el climax a 4.32 s y 75% de
+mitigacion frente a pulsos de practica), con carga palmar violeta/dorada y
+descarga organica hacia delante sincronizada en vivo con las manos del rig.
 
-El Monje usa el nuevo modelo proporcionado por el usuario, con texturas
-originales conservadas y la malla optimizada para animacion.
-Las clases retiradas se conservan como recursos archivados, no jugables.
-Los guardados previos por clase permanecen compatibles.
-
-Motor: Godot Engine 4.7.2. Version de desarrollo portable.
-
-MESHY COMBAT V6
-J: Combo 1 2 de Meshy. K: Pata combo Matrix de Meshy.
-Los clips de combate se reproducen completos, con sus eventos sincronizados.
-L: laboratorio de animaciones Meshy; V: asignaciones compatibles por clase.
-El catalogo publico solo contiene animaciones de procedencia Meshy comprobada.
-Las animaciones tecnicas necesarias sin equivalente Meshy no aparecen en el catalogo.
-Los efectos de movilidad originales mantienen sus fuentes editables en Blender.
-WASD: carrera natural de Meshy (postura apropiada para movimiento normal).
-Shift en suelo: RunFast del usuario. Ambos son reasignables en L y V.
-Los movimientos sin una fuente Meshy comprobada no se muestran.
-El jugador ya no mantiene los pies anclados al dejar de correr.
-
-MESHY ROSTER V7 (30 NOV 2026)
-Cinco clases renovadas y dieciocho monstruos humanoides de fantasia mecanica.
-Modelos generados y riggeados en Meshy; clases PBR 4K, monstruos optimizados PBR 2K.
-Todos los originales de alta calidad se conservan aparte en el proyecto.
-Animaciones de movilidad, combate, selector de clases y laboratorio conservados.
-Esta carpeta contiene la nueva version portable; no modifica los guardados anteriores.
+Cinco clases PBR 4K y 18 criaturas humanoides PBR 2K con VFX organicos V8/V10.
+Motor: Godot Engine 4.7.2. Version portable de desarrollo; las preferencias del
+usuario se guardan por separado y no se sobrescriben al extraer este paquete.

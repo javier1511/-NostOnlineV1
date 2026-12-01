@@ -2,7 +2,13 @@
 
 Prototipo local Godot 4.7.2. Personaje original, modelo y clips Meshy existentes.
 
-## Entrega actual — V9 Movilidad Meshy
+## Entrega actual — V10 Sync: Monje de Luna II
+
+Luna II incorpora carga de energía desde las manos, brasa durante la preparación y descarga frontal de plasma violeta y dorado. Se preservan la animación Meshy de 7,2 s, el rumbo manual, el coste de 25 Alma, la entrega única de 30 Ritmo y la protección durante la canalización. La descarga es visual y no añade daño.
+
+La revalidación independiente de Codex aprobó la entrega de Antigravity: 910 mediciones con física y animación automáticas a 30 y 60 FPS de simulación, sin desfases de anclaje superiores a 4 cm; regresiones orgánicas y de las 21 habilidades aprobadas. Calificación artística independiente: 8,8/10. [Vídeo de Luna II](design/animation-lab/luna-energy-v10-sync/Luna-II-energia.mp4) · [Auditoría QA-010](design/qa/codex/luna-v10-polish/QA_CODEX_LUNA_V10_SYNC.md).
+
+## Movilidad Meshy — V9, conservada en V10
 
 Cinco clases jugables, 18 criaturas humanoides y 28 animaciones Meshy en el catálogo. El paquete `Running.zip` aporta cinco clips retargeteados a 60 FPS; RunFast y Luna II se conservan sin duplicar sus fuentes. La movilidad incluye efectos orgánicos, estelas graduadas por velocidad y frenado automático.
 
@@ -11,7 +17,7 @@ Cinco clases jugables, 18 criaturas humanoides y 28 animaciones Meshy en el cat�
 - **L:** laboratorio; selecciona una clase y pulsa **Usar Running.zip** para aplicar sus seis movimientos de movilidad sin cambiar habilidades, combos ni otras clases. **V:** asignaciones individuales. **U:** habilidades. **C:** cambiar clase.
 - [Demostración real de la movilidad](design/animation-lab/meshy-mobility-v9/NostOnline-movilidad-v9.mp4), [entrega y pruebas V9](design/animation-lab/meshy-mobility-v9/ENTREGA_V9.md), [VFX V8](design/animation-lab/organic-vfx-v8/ENTREGA_V8.md).
 
-Para desarrollar, importa `project.godot` en Godot 4.7.2. Los recursos nativos incluidos en el repositorio son suficientes para ejecutar el juego; Blender solo es necesario para editar o generar nuevas animaciones/mallas. Para exportar en Windows usa `python build-tools/build_windows.py --output meshy-mobility-v9` (requiere el ejecutable y las plantillas de exportación de Godot; ver el script). Los EXE y ZIP de distribución se mantienen fuera de Git.
+Para desarrollar, importa `project.godot` en Godot 4.7.2. Los recursos nativos incluidos en el repositorio son suficientes para ejecutar el juego; Blender solo es necesario para editar o generar nuevas animaciones/mallas. Para exportar en Windows usa `python build-tools/build_windows.py --output luna-energy-v10-sync` (requiere el ejecutable y las plantillas de exportación de Godot; ver el script). Los EXE y ZIP de distribución se mantienen fuera de Git.
 
 ## Ejecutable Windows — versión principal
 

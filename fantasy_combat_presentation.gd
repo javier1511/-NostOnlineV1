@@ -52,6 +52,16 @@ var _lunar_flare:MeshInstance3D
 var _lunar_flare_mat:StandardMaterial3D
 var _lunar_motes:Array[MeshInstance3D]=[]
 var _lunar_mote_mat:StandardMaterial3D
+var _lunar_rig: Skeleton3D
+var _active_rig_id: int = 0
+var _active_palm_sig := Vector3.INF
+var _lunar_palm_glows: Array[MeshInstance3D] = []
+var _lunar_stream_motes: Array[MeshInstance3D] = []
+var _lunar_palm_mat: StandardMaterial3D
+var _lunar_stream_mats: Array[StandardMaterial3D] = []
+var _lunar_energy_mesh: ImmediateMesh
+var _lunar_energy_instance: MeshInstance3D
+var _lunar_energy_material: StandardMaterial3D
 var _organic_floor: MeshInstance3D
 var _organic_floor_mat: ShaderMaterial
 var _organic_shell: MeshInstance3D
@@ -65,6 +75,12 @@ const SPARK_LIMIT := 38
 const MIST_LIMIT := 16
 const LUNAR_SKILL := "meshy_skill/monje_luna_2"
 
+func bind_lunar_rig(rig: Skeleton3D) -> void:
+	if _lunar_rig != rig:
+		_lunar_rig = rig
+		active_phase = -1.0
+		_active_palm_sig = Vector3.INF
+
 
 func _ready() -> void:
 	_initialize_mesh()
@@ -74,15 +90,24 @@ func show_state(state: String, phase: float, charges: int = -1) -> void:
 	_initialize_mesh()
 	var resolved: String = ALIASES.get(state, state)
 	var p := clampf(phase, 0.0, 1.0)
-	if resolved == active_state and is_equal_approx(p, active_phase) and charges == active_charges:
+	var rig_id := _lunar_rig.get_instance_id() if is_instance_valid(_lunar_rig) else 0
+	var palm_sig := Vector3.ZERO
+	if resolved == LUNAR_SKILL and is_instance_valid(_lunar_rig):
+		palm_sig = _lunar_bone("LeftHand", Vector3.ZERO) + _lunar_bone("RightHand", Vector3.ZERO) * 0.73
+	if resolved == active_state and is_equal_approx(p, active_phase) and charges == active_charges and rig_id == _active_rig_id and (resolved != LUNAR_SKILL or palm_sig.distance_squared_to(_active_palm_sig) < 0.00000025):
 		return
 	active_state = resolved
 	active_phase = p
 	active_charges = charges
+	_active_rig_id = rig_id
+	_active_palm_sig = palm_sig
 	_mesh.clear_surfaces()
+	_lunar_energy_mesh.clear_surfaces();_lunar_energy_instance.hide()
 	_lunar_light.visible=false
 	_lunar_floor.hide();_lunar_flare.hide()
 	for mote in _lunar_motes:mote.hide()
+	for glow in _lunar_palm_glows:glow.hide()
+	for mote in _lunar_stream_motes:mote.hide()
 	_organic_floor.hide()
 	_organic_shell.hide()
 	_mist.hide()
@@ -93,6 +118,8 @@ func show_state(state: String, phase: float, charges: int = -1) -> void:
 		if p<=0.001 or p>=0.995:
 			_instance.hide();return
 		_instance.show()
+		_lunar_light.position=Vector3(0,1.35,0)
+		_lunar_light.light_color=Color("b2a5ff")
 		_lunar_light.visible=true
 		_lunar_light.light_energy=0.42*sin(PI*p)+1.32*exp(-pow((p-0.60)/0.065,2.0))
 		_update_lunar_glow(p)
@@ -268,6 +295,22 @@ func _initialize_mesh() -> void:
 	_lunar_mote_mat=_lunar_sprite_material(tex,Color("b5b6ff"))
 	_lunar_flare=_lunar_sprite(_lunar_flare_mat)
 	for i in range(24):_lunar_motes.append(_lunar_sprite(_lunar_mote_mat))
+	_lunar_palm_mat=_lunar_sprite_material(tex,Color("eae4ff"))
+	for i in range(2):_lunar_palm_glows.append(_lunar_sprite(_lunar_palm_mat))
+	for tint in [Color("9a75fa"),Color("ffc47c"),Color("ecf4ff")]:
+		_lunar_stream_mats.append(_lunar_sprite_material(_soft_particle_texture(true),tint))
+	for i in range(36):_lunar_stream_motes.append(_lunar_sprite(_lunar_stream_mats[i%3]))
+	_lunar_energy_mesh=ImmediateMesh.new()
+	_lunar_energy_material=StandardMaterial3D.new()
+	_lunar_energy_material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	_lunar_energy_material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	_lunar_energy_material.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+	_lunar_energy_material.vertex_color_use_as_albedo=true
+	_lunar_energy_material.cull_mode=BaseMaterial3D.CULL_DISABLED
+	_lunar_energy_material.depth_draw_mode=BaseMaterial3D.DEPTH_DRAW_DISABLED
+	_lunar_energy_instance=MeshInstance3D.new();_lunar_energy_instance.name="LunarPalmPlasma"
+	_lunar_energy_instance.mesh=_lunar_energy_mesh;_lunar_energy_instance.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_lunar_energy_instance);_lunar_energy_instance.hide()
 	# One reusable floor surface, one optional shield, and two particle batches.
 	# All are phase-driven; no timers, spawning/deleting or screen-space passes.
 	_organic_floor = MeshInstance3D.new()
@@ -537,10 +580,10 @@ func _update_lunar_glow(p: float) -> void:
 	_lunar_floor_mat.set_shader_parameter("opacity", opacity)
 	# The single diffuse flare catches the lower body and terrain, not the face.
 	_lunar_flare.position = Vector3(0, 0.34, -0.12)
-	_lunar_flare.scale = Vector3.ONE * (0.36 + 1.32 * burst)
-	_lunar_flare_mat.albedo_color = Color(1, 0.80, 0.48, opacity * (0.13 * charge + 0.39 * burst))
+	_lunar_flare.scale = Vector3.ONE * (0.34 + 1.08 * burst)
+	_lunar_flare_mat.albedo_color = Color(1.0, 0.72, 0.32, opacity * (0.10 * charge + 0.22 * burst))
 	_lunar_flare.visible = charge > 0.03
-	_lunar_mote_mat.albedo_color = Color(0.58, 0.67, 1.0, opacity * 0.61)
+	_lunar_mote_mat.albedo_color = Color(0.62, 0.50, 1.0, opacity * 0.64)
 	for i in range(_lunar_motes.size()):
 		var seed := _seed(i, 0.0)
 		var jitter := _seed(i, 1.0)
@@ -556,10 +599,134 @@ func _update_lunar_glow(p: float) -> void:
 		node.show()
 
 
+# A palm-space source is shared by gameplay, the lab and the skill preview.
+# Only visual coordinates are sampled; no bone, target or combat state is changed.
+func _lunar_bone(name: String, fallback: Vector3) -> Vector3:
+	if not is_instance_valid(_lunar_rig):return fallback
+	var id := _lunar_rig.find_bone(name)
+	if id < 0:return fallback
+	return to_local(_lunar_rig.to_global(_lunar_rig.get_bone_global_pose(id).origin))
+
+
+func _lunar_stream_point(origin: Vector3, axis: Vector3, side: Vector3, up: Vector3, t: float, length: float, spread: float, seed: float, phase: float) -> Vector3:
+	var bloom := pow(t,0.74)
+	var twist := seed*TAU+t*4.6+phase*15.0
+	var curl := sin(t*9.0+seed*7.0-phase*19.0)*0.10*sin(t*PI)
+	return origin+axis*(length*t)+side*(cos(twist)*spread*bloom+curl)+up*(sin(twist)*spread*bloom*0.77+0.24*t*t)
+
+func _lunar_energy_vertex(point:Vector3,color:Color)->void:
+	_lunar_energy_mesh.surface_set_color(color);_lunar_energy_mesh.surface_add_vertex(point)
+
+func _lunar_energy_quad(a:Vector3,b:Vector3,c:Vector3,d:Vector3,ca:Color,cb:Color,cc:Color,cd:Color)->void:
+	_lunar_energy_vertex(a,ca);_lunar_energy_vertex(b,cb);_lunar_energy_vertex(c,cc)
+	_lunar_energy_vertex(a,ca);_lunar_energy_vertex(c,cc);_lunar_energy_vertex(d,cd)
+
+
+func _lunar_stream(origin: Vector3, axis: Vector3, length: float, spread: float, width: float, tint: Color, strength: float, seed: float, phase: float) -> void:
+	if strength<0.012:return
+	var side:=axis.cross(Vector3.UP).normalized()
+	if side.length_squared()<0.01:side=Vector3.RIGHT
+	var up:=side.cross(axis).normalized()
+	var normal:=Vector3(0.45,0.68,0.57).normalized()
+	var camera:=get_viewport().get_camera_3d()
+	if is_instance_valid(camera):normal=(global_basis.inverse()*camera.global_basis.z).normalized()
+	var previous:=PackedVector3Array();var previous_colors:=PackedColorArray()
+	for i in range(29):
+		var t:=float(i)/28.0
+		var center:=_lunar_stream_point(origin,axis,side,up,t,length,spread,seed,phase)
+		var tangent:=_lunar_stream_point(origin,axis,side,up,minf(t+0.035,1.0),length,spread,seed,phase)-_lunar_stream_point(origin,axis,side,up,maxf(t-0.035,0.0),length,spread,seed,phase)
+		var cross:=tangent.cross(normal).normalized()
+		if cross.length_squared()<0.01:cross=side
+		var taper:=1.0-smoothstep(0.63,1.0,t)
+		var veil:=strength*taper*(0.34+0.66*smoothstep(0.0,0.13,t))*(0.84+0.16*sin(t*19.0+seed*7.0+phase*31.0))
+		var w:=width*(0.48+0.52*sin(t*PI))*taper*(0.78+0.22*sin(t*13.0+seed*8.0))
+		var points:=PackedVector3Array([center-cross*w,center-cross*w*0.38,center,center+cross*w*0.38,center+cross*w])
+		# Preserve saturated plasma sheaths against light paving instead of letting
+		# overlapping additive ribbons cancel complementary hues into grey-white.
+		var core_highlight:=Color("ffd06b") if tint.r>tint.b else Color("b985ff")
+		var colors:=PackedColorArray([_ink(tint,0.0),_ink(tint,veil*0.48),_ink(tint.lerp(core_highlight,0.16),veil*0.72),_ink(tint,veil*0.48),_ink(tint,0.0)])
+		if i>0:
+			for lane in range(4):_lunar_energy_quad(previous[lane],previous[lane+1],points[lane+1],points[lane],previous_colors[lane],previous_colors[lane+1],colors[lane+1],colors[lane])
+		previous=points;previous_colors=colors
+
+
+func _lunar_palm_energy(p: float) -> void:
+	var charge:=smoothstep(0.10,0.21,p)*(1.0-smoothstep(0.34,0.53,p))
+	var carry:=0.42*smoothstep(0.20,0.30,p)*(1.0-smoothstep(0.54,0.60,p))
+	var palm_charge:=maxf(charge,carry)
+	var ignition:=exp(-pow((p-0.265)/0.052,2.0))
+	var release:=smoothstep(0.535,0.593,p)*(1.0-smoothstep(0.645,0.83,p))
+	var strength:=maxf(palm_charge,release)
+	if strength<0.026:return
+	var left:=_lunar_bone("LeftHand",Vector3(-0.28,1.20,0.35))
+	var right:=_lunar_bone("RightHand",Vector3(0.28,1.20,0.35))
+	var left_dir:=(left-_lunar_bone("LeftForeArm",left-Vector3.BACK*0.20)).normalized()
+	var right_dir:=(right-_lunar_bone("RightForeArm",right-Vector3.BACK*0.20)).normalized()
+	left+=left_dir*0.065;right+=right_dir*0.065
+	var lead:=left if left.z>right.z else right
+	var lead_dir:=left_dir if left.z>right.z else right_dir
+	var axis:=(Vector3.BACK*0.85+Vector3(lead_dir.x,0.0,lead_dir.z)*0.35+Vector3.UP*0.12).normalized()
+	var charge_palette:Array[Color]=[Color("6a24ff"),Color("ffa024"),Color("8c32ff"),Color("ffba42")]
+	var release_sheaths:Array[Color]=[Color("5b1fff"),Color("7b26ff"),Color("461ee8"),Color("8e2eff"),Color("6822ff"),Color("4f28f0")]
+	var gold_accent:=Color("ff9d1c")
+	_lunar_energy_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,_lunar_energy_material)
+	var bridge_warmth:=clampf(carry*1.4*(1.0-release),0.0,1.0)
+	_lunar_palm_mat.albedo_color=Color(0.76,0.58,1.0,1.0).lerp(Color(1.0,0.76,0.42,1.0),bridge_warmth*0.42)
+	_lunar_palm_mat.albedo_color.a=minf(0.84,palm_charge*0.72+release*0.74+ignition*0.14)
+	for i in range(2):
+		var palm:=left if i==0 else right
+		var glow:=_lunar_palm_glows[i]
+		glow.position=palm;glow.scale=Vector3.ONE*(0.25+palm_charge*0.20+ignition*0.18+release*0.22);glow.show()
+		var side_sign:=-1.0 if i==0 else 1.0
+		for j in range(4):
+			var seed:=float(i*4+j)*0.137
+			# Sweep gathering wisps forward and outward below chin level across any
+			# heading, then hold vivid violet-gold palm embers until release.
+			var rise:=(Vector3.UP*0.72+Vector3.BACK*0.60+Vector3.RIGHT*(side_sign*0.36)+Vector3(cos(seed*TAU),0.0,sin(seed*TAU))*0.24).normalized()
+			var reach:=smoothstep(0.22,0.85,charge)
+			_lunar_stream(palm,rise,lerpf(0.24,0.46+ignition*0.36,reach),lerpf(0.065,0.16+ignition*0.09,reach),lerpf(0.058,0.084,reach),charge_palette[j%4],palm_charge*0.92,seed,p)
+	# Spatially separated royal-violet sheaths and outer-braided golden arcs avoid
+	# additive R+G+B pastel cancellation over grey Sanctuary stone.
+	if release>0.015:
+		var travel:=smoothstep(0.55,0.70,p)
+		for i in range(6):
+			var seed:=_seed(i,22.6)
+			_lunar_stream(lead,axis,(1.14+travel*2.44)*(0.72+seed*0.36),0.26+travel*(0.48+seed*0.34),0.132+seed*0.058,release_sheaths[i],release*(0.66+seed*0.16),seed,p)
+		for i in range(2):
+			var seed:=_seed(i+6,29.4)
+			var braid_origin:=lead+Vector3((-1.0 if i==0 else 1.0)*0.09,0.04*(1.0 if i==0 else -1.0),0.0)
+			_lunar_stream(braid_origin,axis,(1.06+travel*2.32)*(0.74+seed*0.28),0.32+travel*(0.42+seed*0.22),0.076+seed*0.030,gold_accent,release*(0.84+seed*0.12),seed+0.47,p)
+	_lunar_energy_mesh.surface_end();_lunar_energy_instance.show()
+	var side:=axis.cross(Vector3.UP).normalized()
+	var up:=side.cross(axis).normalized()
+	for i in range(_lunar_stream_motes.size()):
+		var seed:=_seed(i,34.0)
+		var age:=fposmod(p*9.6+seed,1.0)
+		var mote:=_lunar_stream_motes[i]
+		var fade:=sin(age*PI)*strength
+		var origin:=left if i%2==0 else right
+		if release>palm_charge:
+			mote.position=_lunar_stream_point(lead,axis,side,up,age,1.25+smoothstep(0.55,0.70,p)*2.3,0.45+seed*0.52,seed,p)
+		else:
+			mote.position=origin+Vector3(cos(age*TAU+seed*TAU)*0.27,age*(0.18+charge*(0.28+ignition*0.68)),sin(age*TAU+seed*TAU)*0.23+age*charge*0.24)
+		mote.scale=Vector3.ONE*((0.11+seed*0.24)*fade)
+		mote.visible=fade>0.07
+	var mote_tints:Array[Color]=[Color("7d52ff"),Color("ffb04a"),Color("9f78ff")]
+	for i in range(3):
+		var color:=mote_tints[i];color.a=strength*(0.66 if i==1 else 0.56)
+		_lunar_stream_mats[i].albedo_color=color
+	_lunar_light.position=lead if release>palm_charge else (left+right)*0.5
+	_lunar_light.light_color=Color("ffcf9c") if release>palm_charge else Color("b5a0ff")
+	# Keep the V8 lighting ceiling so the bright plasma does not bleach skin,
+	# armor or the environment; the visible filaments carry the extra energy.
+	_lunar_light.light_energy=minf(1.8,_lunar_light.light_energy+charge*0.55+ignition*0.7+release*0.85)
+
+
 # Original three-act invocation, locked to the supplied 7.2-second clip.
 # The visual arc is an inward draw, a single luminous release, and drifting ash.
 # No permanent sigil, rigid crown, or across-the-face strobe is required.
 func _lunar_skill(p: float) -> void:
+	_lunar_palm_energy(p)
 	var alpha := minf(smoothstep(0.0, 0.13, p), 1.0 - smoothstep(0.83, 1.0, p))
 	var charge := smoothstep(0.08, 0.54, p)
 	var burst := exp(-pow((p - 0.60) / 0.065, 2.0))

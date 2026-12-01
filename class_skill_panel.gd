@@ -306,6 +306,8 @@ func _process(delta:float)->void:
 		var phase:=clampf(preview_elapsed/duration,0.0,1.0)
 		preview_anim.seek(minf(preview_elapsed,duration-0.00001),true)
 		preview_avatar.sync(false)
+		if String(preview_spec.visual)=="meshy_skill/monje_luna_2":
+			preview_fx.bind_lunar_rig(preview_avatar.target if is_instance_valid(preview_avatar.target) else preview_rig)
 		preview_fx.show_state(String(preview_spec.visual),phase,2 if String(preview_spec.effect)=="guard" else -1)
 		if String(preview_spec.visual)=="meshy_skill/monje_luna_2" and is_instance_valid(preview_camera):preview_camera.size=lerpf(3.34,4.2,smoothstep(0.12,0.72,phase))
 		if phase>=1.0:

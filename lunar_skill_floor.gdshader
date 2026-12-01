@@ -59,12 +59,12 @@ void fragment() {
 	float ribbons = plume * ragged * (0.33 + 0.28 * charge);
 	float accents = filament * (0.25 + 0.58 * burst);
 	float ember = smoothstep(0.66, 0.88, grain) * plume * burst * 0.24;
-	vec3 deep = vec3(0.19, 0.085, 0.60);
-	vec3 aqua = vec3(0.21, 0.68, 0.96);
-	vec3 silver = vec3(0.82, 0.91, 1.0);
-	vec3 gold = vec3(1.0, 0.72, 0.34);
-	vec3 glow = deep * (haze + ribbons * 0.48) + aqua * ribbons * 0.78 + silver * accents + gold * ember;
-	ALBEDO = glow * (1.1 + burst * 0.32);
-	EMISSION = glow * 0.24;
-	ALPHA = clamp((haze + ribbons + accents + ember) * clear_core * fading * opacity, 0.0, 0.8);
+	vec3 deep = vec3(0.28, 0.07, 0.76);
+	vec3 aqua = mix(vec3(0.34, 0.24, 0.94), vec3(0.48, 0.16, 0.96), smoothstep(0.44, 0.64, phase));
+	vec3 silver = vec3(0.76, 0.60, 1.0);
+	vec3 gold = vec3(1.0, 0.68, 0.22);
+	vec3 glow = deep * (haze + ribbons * 0.62) + aqua * ribbons * 0.68 + silver * accents * 0.72 + gold * ember * 1.25;
+	ALBEDO = glow * (1.04 + burst * 0.24);
+	EMISSION = glow * 0.20;
+	ALPHA = clamp((haze + ribbons + accents + ember) * clear_core * fading * opacity, 0.0, 0.64);
 }

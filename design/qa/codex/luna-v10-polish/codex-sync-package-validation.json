@@ -1,0 +1,20 @@
+{
+  "exe": {
+    "bytes": 869899032,
+    "hash": "5af1f20bf70866fb404cd3ab08cc9c626f44ac968249ba1009ac0ecb9ac21142",
+    "manifest_match": true
+  },
+  "zip": {
+    "bytes": 688283585,
+    "hash": "c259c0323bb4091eaca8463aa6eb4c50fb4d98f6c4dafb790cdcf7631741a510",
+    "manifest_match": true
+  },
+  "zip_members": [
+    "NostOnline.exe",
+    "JugarCompatible.cmd",
+    "LEEME.txt"
+  ],
+  "readme_matches_disk": true,
+  "readme_correct_runfast": true,
+  "pe_x64_pck": true
+}

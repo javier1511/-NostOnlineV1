@@ -487,6 +487,8 @@ func _update_fantasy_preview():
 	if not is_instance_valid(preview_fx) or not is_instance_valid(stage_floor) or not is_instance_valid(camera):return
 	var id=selected_clip if selected_clip.begins_with("class_impact/") or selected_clip.begins_with("meshy_skill/") else (selected_clip.get_file() if selected_clip.begins_with("fantasy_combat/") else "")
 	var enabled=fx_toggle.button_pressed if is_instance_valid(fx_toggle) else true
+	if enabled and id=="meshy_skill/monje_luna_2":
+		preview_fx.bind_lunar_rig(avatar.target if is_instance_valid(avatar.target) else rig)
 	preview_fx.show_state(id if enabled else "",phase,FANTASY_HUD.charges_for_state(id,phase) if enabled else -1)
 	preview_hud.set_state(id,phase,enabled)
 	var amount:=0.0
@@ -503,7 +505,7 @@ func _update_fantasy_preview():
 	stage_disk.albedo_color=stage_base_disk.lerp(Color("596b82"),amount*0.5)
 	var sizes:=[2.45,2.05,3.35] if smooth_render else [2.85,2.28,3.55]
 	camera.size=float(sizes[zoom.selected])*(1.0-0.075*amount)
-	if enabled and id=="meshy_skill/monje_luna_2":camera.size=lerpf(3.0,5.5,smoothstep(0.12,0.72,phase))
+	if enabled and id=="meshy_skill/monje_luna_2":camera.size=maxf(lerpf(3.0,5.5,smoothstep(0.12,0.72,phase)),3.0+1.40*exp(-pow((phase-0.26)/0.11,2.0)))
 	if enabled and PREVIEW_MOBILITY.has(selected_clip) and selected_clip!="meshy_mobility/walk":camera.size*=1.05
 	_sync_sprite_prototype()
 func _update_mobility_preview(delta:float)->void:
